@@ -1,0 +1,84 @@
+<p-dialog
+  header="Entidades del grupo"
+  [visible]="!!grupo()"
+  (visibleChange)="!$event && closed.emit()"
+  [modal]="true"
+  [style]="{ width: '60rem' }"
+>
+  <p-toolbar>
+    <div class="dialog-toolbar">
+      <div class="dialog-toolbar__field">
+        <label for="entidad-select">Entidad</label>
+        <p-select
+          inputId="entidad-select"
+          [options]="entidadesNoAsignadas()"
+          optionLabel="display"
+          [ngModel]="entidadSeleccionada()"
+          (ngModelChange)="entidadSeleccionada.set($event)"
+          placeholder="Seleccione entidad"
+          appendTo="body"
+          [filter]="true"
+          filterBy="display,descripcion,id"
+          [showClear]="true"
+        />
+      </div>
+
+      <p-button
+        label="Agregar"
+        icon="pi pi-plus"
+        severity="success"
+        [disabled]="!entidadSeleccionada()"
+        (onClick)="agregarEntidad()"
+      />
+    </div>
+  </p-toolbar>
+
+  <p-table
+    #dt
+    [value]="entidades()"
+    [paginator]="true"
+    [rows]="10"
+    [globalFilterFields]="['descripcion', 'entidadId', 'display']"
+  >
+    <ng-template #caption>
+      <div class="dialog-caption">
+        <span class="dialog-caption__search">
+          <i class="pi pi-search"></i>
+          <input
+            pInputText
+            type="text"
+            placeholder="Buscar entidad..."
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </span>
+
+        <p-select
+          [options]="estadoOptions"
+          placeholder="Estado"
+          [showClear]="true"
+          (onChange)="dt.filter($event.value, 'activo', 'equals')"
+        />
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th>ID</th>
+        <th>Entidad</th>
+        <th>Estado</th>
+        <th>Asignación</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-item>
+      <tr>
+        <td>{{ item.entidadId }}</td>
+        <td>{{ item.descripcion }}</td>
+        <td><app-estado-tag [activo]="item.activo" /></td>
+        <td>
+          <p-toggleswitch [ngModel]="item.activo" (onChange)="toggleEntidad(item, $event.checked)" />
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

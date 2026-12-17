@@ -1,0 +1,29 @@
+// Estilos de formulario compartidos (formularios de usuario y grupo).
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}

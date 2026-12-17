@@ -1,0 +1,40 @@
+<form class="filter-row" [formGroup]="form" (ngSubmit)="aplicar()">
+  <input pInputText type="text" placeholder="Solicitud ID" formControlName="solicitudId" />
+
+  <input pInputText type="text" placeholder="Identificación" formControlName="identificacion" />
+
+  <p-datePicker
+    formControlName="rangoFechas"
+    selectionMode="range"
+    dateFormat="dd/mm/yy"
+    placeholder="Rango de fechas"
+    [showIcon]="true"
+    [showClear]="true"
+  />
+
+  <p-select
+    class="filter-select"
+    [options]="estados()"
+    optionLabel="label"
+    optionValue="value"
+    placeholder="Estado"
+    formControlName="estadoId"
+    [showClear]="true"
+  />
+
+  <p-select
+    class="filter-select"
+    [options]="entidades()"
+    optionLabel="label"
+    optionValue="value"
+    placeholder="Entidad"
+    formControlName="entidadId"
+    [showClear]="true"
+    [filter]="true"
+    filterMatchMode="contains"
+    filterPlaceholder="Buscar entidad"
+  />
+
+  <p-button type="submit" label="Buscar" icon="pi pi-search" size="small" />
+  <p-button type="button" label="Limpiar" icon="pi pi-times" severity="secondary" size="small" (onClick)="limpiar()" />
+</form>

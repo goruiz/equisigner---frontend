@@ -1,0 +1,34 @@
+@if (infoMensaje(); as info) {
+  <div>
+    <h3>Información del Mensaje</h3>
+    <p><strong>ID Solicitud:</strong> {{ info.guid }}</p>
+    <p><strong>Agente:</strong> {{ info.agente }}</p>
+    <p><strong>Nombres:</strong> {{ info.nombres }}</p>
+    <p><strong>Póliza:</strong> {{ info.poliza }}</p>
+    <p><strong>Endoso:</strong> {{ info.endoso }}</p>
+    <p><strong>Ramo:</strong> {{ info.ramo }}</p>
+  </div>
+  <hr />
+}
+
+@if (loading()) {
+  <div class="estado">
+    <h2>⏳ Cargando información de la solicitud...</h2>
+  </div>
+}
+
+@if (!loading() && error(); as mensaje) {
+  <div class="estado estado--error">
+    <h2>⚠️ {{ mensaje }}</h2>
+  </div>
+}
+
+@if (!loading() && solicitud(); as sol) {
+  <div class="detalle">
+    <h3>Información de la Solicitud</h3>
+    <p><strong>Estado:</strong> {{ sol.estado }}</p>
+    <p><strong>Entidad:</strong> {{ sol.entidad }}</p>
+    <p><strong>Fecha Ingreso:</strong> {{ sol.fechaIngreso }}</p>
+    <p><strong>URL Firma:</strong> {{ sol.urlFirma }}</p>
+  </div>
+}

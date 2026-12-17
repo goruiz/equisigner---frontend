@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'primeicons/primeicons.css';
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--p-font-family, 'Inter', 'Segoe UI', Roboto, sans-serif);
+  color: var(--p-text-color, #334155);
+  background: var(--p-surface-100, #f1f5f9);
+}
+
+// Ajustes de color corporativo heredados del portal de origen (tokens PrimeNG).
+:root {
+  --p-primary-color: #027361;
+  --p-primary-hover-color: #027361;
+  --p-button-text-primary-color: #027361;
+  --p-focus-ring-shadow: 0 0 0 0.2rem #f4ffeb;
+  --p-highlight-background: #f4ffeb;
+  --p-paginator-nav-button-selected-color: #027361;
+  --p-progressspinner-color-1: #027361;
+  --p-progressspinner-color-2: #027361;
+  --p-progressspinner-color-3: #027361;
+  --p-progressspinner-color-4: #027361;
+}
+
+// Separación entre bloques consecutivos de un panel (toolbar, tabla, filtros).
+p-panel p-toolbar,
+p-panel app-solicitudes-table,
+p-panel app-usuarios-table,
+p-panel app-grupos-table {
+  display: block;
+  margin-top: 1rem;
+}

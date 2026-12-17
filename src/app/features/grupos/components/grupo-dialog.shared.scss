@@ -1,0 +1,33 @@
+.dialog-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+.dialog-caption {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  &__search {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    i {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--p-text-muted-color);
+    }
+
+    input {
+      padding-left: 2.25rem;
+    }
+  }
+}

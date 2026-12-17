@@ -1,0 +1,86 @@
+<p-dialog
+  header="Usuarios del grupo"
+  [visible]="!!grupo()"
+  (visibleChange)="!$event && closed.emit()"
+  [modal]="true"
+  [style]="{ width: '60rem' }"
+>
+  <p-toolbar>
+    <div class="dialog-toolbar">
+      <div class="dialog-toolbar__field">
+        <label for="usuario-select">Usuario</label>
+        <p-select
+          inputId="usuario-select"
+          [options]="usuariosNoAsignados()"
+          optionLabel="nombreCompleto"
+          [ngModel]="usuarioSeleccionado()"
+          (ngModelChange)="usuarioSeleccionado.set($event)"
+          placeholder="Seleccione usuario"
+          appendTo="body"
+          [filter]="true"
+          filterBy="nombreCompleto,email"
+          [showClear]="true"
+        />
+      </div>
+
+      <p-button
+        label="Agregar"
+        icon="pi pi-plus"
+        severity="success"
+        [disabled]="!usuarioSeleccionado()"
+        (onClick)="agregarUsuario()"
+      />
+    </div>
+  </p-toolbar>
+
+  <p-table
+    #dt
+    [value]="usuarios()"
+    [paginator]="true"
+    [rows]="10"
+    [globalFilterFields]="['nombreCompleto', 'apellidos', 'email', 'activo']"
+  >
+    <ng-template #caption>
+      <div class="dialog-caption">
+        <span class="dialog-caption__search">
+          <i class="pi pi-search"></i>
+          <input
+            pInputText
+            type="text"
+            placeholder="Buscar usuario..."
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </span>
+
+        <p-select
+          [options]="estadoOptions"
+          placeholder="Estado"
+          [showClear]="true"
+          (onChange)="dt.filter($event.value, 'activo', 'equals')"
+        />
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th>Usuario</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Estado</th>
+        <th>Asignación</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-item>
+      <tr>
+        <td>{{ item.nombres }}</td>
+        <td>{{ item.apellidos }}</td>
+        <td>{{ item.email }}</td>
+        <td><app-estado-tag [activo]="item.activo" /></td>
+        <td>
+          <p-toggleswitch [ngModel]="item.activo" (onChange)="toggleUsuario(item, $event.checked)" />
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

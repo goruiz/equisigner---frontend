@@ -1,0 +1,14 @@
+.estado {
+  text-align: center;
+  padding: 2rem;
+
+  &--error {
+    color: #d32f2f;
+  }
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

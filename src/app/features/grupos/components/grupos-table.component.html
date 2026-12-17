@@ -1,0 +1,78 @@
+<p-table
+  #dt
+  [value]="grupos()"
+  [lazy]="true"
+  (onLazyLoad)="onLazyLoad($event)"
+  [paginator]="true"
+  [rows]="defaultRows"
+  [totalRecords]="totalRecords()"
+  [loading]="loading()"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  styleClass="p-datatable-sm"
+>
+  <ng-template #header>
+    <tr>
+      <th>Nombre</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+
+    <tr>
+      <th><p-columnFilter field="nombreGrupo" type="text" placeholder="Filtrar" /></th>
+      <th>
+        <p-select
+          [options]="estadoOptions"
+          placeholder="Estado"
+          [showClear]="true"
+          (onChange)="dt.filter($event.value, 'estaActivo', 'equals')"
+        />
+      </th>
+      <th></th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-grupo>
+    <tr>
+      <td>{{ grupo.nombreGrupo }}</td>
+      <td><app-estado-tag [activo]="grupo.estaActivo" /></td>
+      <td>
+        <p-button
+          icon="pi pi-sitemap"
+          [text]="true"
+          severity="help"
+          pTooltip="Gestionar entidades"
+          tooltipPosition="top"
+          ariaLabel="Gestionar entidades"
+          (onClick)="manageEntities.emit(grupo)"
+        />
+        <p-button
+          icon="pi pi-users"
+          [text]="true"
+          severity="warn"
+          pTooltip="Gestionar usuarios"
+          tooltipPosition="top"
+          ariaLabel="Gestionar usuarios"
+          (onClick)="manageUsers.emit(grupo)"
+        />
+        <p-button
+          icon="pi pi-pencil"
+          [text]="true"
+          severity="info"
+          pTooltip="Editar grupo"
+          tooltipPosition="top"
+          ariaLabel="Editar grupo"
+          (onClick)="edit.emit(grupo.id)"
+        />
+        <p-button
+          icon="pi pi-trash"
+          [text]="true"
+          severity="danger"
+          pTooltip="Eliminar grupo"
+          tooltipPosition="top"
+          ariaLabel="Eliminar grupo"
+          (onClick)="remove.emit(grupo.id)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

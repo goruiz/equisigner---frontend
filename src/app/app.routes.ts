@@ -1,3 +1,31 @@
 import { Routes } from '@angular/router';
+import { ShellComponent } from './layout/shell.component';
 
-export const routes: Routes = [];
+/** Rutas conservadas del portal de origen para mantener las URL existentes. */
+export const routes: Routes = [
+  {
+    path: '',
+    component: ShellComponent,
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'visualizador-solicitudes-equisigner' },
+      {
+        path: 'visualizador-solicitudes-equisigner',
+        title: 'Consulta de Solicitudes | Equisigner',
+        loadChildren: () =>
+          import('./features/solicitudes/solicitudes.routes').then((m) => m.SOLICITUDES_ROUTES),
+      },
+      {
+        path: 'gestion-usuarios-entidad-equisigner',
+        title: 'Usuarios Entidad | Equisigner',
+        loadChildren: () =>
+          import('./features/usuarios-entidad/usuarios-entidad.routes').then((m) => m.USUARIOS_ENTIDAD_ROUTES),
+      },
+      {
+        path: 'gestion-grupos-equisigner',
+        title: 'Grupos | Equisigner',
+        loadChildren: () => import('./features/grupos/grupos.routes').then((m) => m.GRUPOS_ROUTES),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

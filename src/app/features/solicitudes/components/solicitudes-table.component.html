@@ -1,0 +1,44 @@
+<p-table
+  [value]="items()"
+  [lazy]="true"
+  [lazyLoadOnInit]="false"
+  [paginator]="true"
+  [rows]="rows()"
+  [first]="first()"
+  [totalRecords]="totalRecords()"
+  [loading]="loading()"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  (onLazyLoad)="onLazyLoad($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th>ID</th>
+      <th>Identificación</th>
+      <th>Email</th>
+      <th>Entidad</th>
+      <th>Estado</th>
+      <th>Fecha Ingreso</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-row>
+    <tr>
+      <td>{{ row.solicitudId }}</td>
+      <td>{{ row.solicitud.identificacion }}</td>
+      <td>{{ row.solicitud.email }}</td>
+      <td>{{ row.solicitud.entidad.descipcion }}</td>
+      <td>{{ row.solicitud.estado.descipcion }}</td>
+      <td>{{ row.solicitud.fechaIngreso | date: 'short' }}</td>
+      <td>
+        <p-button
+          label="Descargar"
+          icon="pi pi-download"
+          severity="secondary"
+          size="small"
+          (onClick)="descargarDocumento(row.solicitudId)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
