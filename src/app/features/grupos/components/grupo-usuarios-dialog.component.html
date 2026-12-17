@@ -78,7 +78,10 @@
         <td>{{ item.email }}</td>
         <td><app-estado-tag [activo]="item.activo" /></td>
         <td>
-          <p-toggleswitch [ngModel]="item.activo" (onChange)="toggleUsuario(item, $event.checked)" />
+          <p-toggleswitch
+            [ngModel]="item.activo"
+            (onChange)="toggleUsuario(item, $event.checked)"
+          />
         </td>
       </tr>
     </ng-template>

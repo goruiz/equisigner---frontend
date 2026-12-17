@@ -26,7 +26,14 @@ describe('SolicitudDetalleDialogComponent', () => {
   it('consulta la solicitud por GUID y muestra estado, entidad, fecha y URL de firma', async () => {
     const fixture = create({
       guid: 'g-1',
-      parametros: { IDFIRMA: 'g-1', AGENTE: 'Agente X', NOMBRES: 'Juan', POLIZA: 'P-9', ENDOSO: '3', RAMO: 'Vida' },
+      parametros: {
+        IDFIRMA: 'g-1',
+        AGENTE: 'Agente X',
+        NOMBRES: 'Juan',
+        POLIZA: 'P-9',
+        ENDOSO: '3',
+        RAMO: 'Vida',
+      },
     });
 
     expect(text(fixture)).toContain('Cargando información de la solicitud');

@@ -53,7 +53,11 @@ export class CurrentUserService {
       const raw = localStorage.getItem(USER_STORAGE_KEY);
       if (!raw) return null;
       const parsed: unknown = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && typeof (parsed as CurrentUser).email === 'string') {
+      if (
+        parsed &&
+        typeof parsed === 'object' &&
+        typeof (parsed as CurrentUser).email === 'string'
+      ) {
         return parsed as CurrentUser;
       }
       return null;

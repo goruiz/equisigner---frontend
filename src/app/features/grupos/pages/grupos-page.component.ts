@@ -49,7 +49,9 @@ import { GruposService } from '../services/grupos.service';
         [style]="{ width: '35rem' }"
         [closable]="false"
       >
-        <app-grupo-form [idGrupo]="idGrupo()" (closed)="cerrarModal()" />
+        @if (displayModal()) {
+          <app-grupo-form [idGrupo]="idGrupo()" (closed)="cerrarModal()" />
+        }
       </p-dialog>
     </p-panel>
   `,
@@ -83,7 +85,8 @@ export class GruposPageComponent {
   protected eliminar(id: number): void {
     this.service.eliminar(id).subscribe({
       next: () => this.table().loadData(),
-      error: (err) => this.notifications.error('Error', errorDetail(err, 'No se pudo eliminar el grupo')),
+      error: (err) =>
+        this.notifications.error('Error', errorDetail(err, 'No se pudo eliminar el grupo')),
     });
   }
 }

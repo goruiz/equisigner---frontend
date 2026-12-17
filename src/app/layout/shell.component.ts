@@ -21,8 +21,16 @@ export class ShellComponent {
   protected readonly toastKey = TOAST_KEY;
 
   protected readonly navItems: readonly NavItem[] = [
-    { label: 'Consulta de Solicitudes', icon: 'pi pi-search', path: '/visualizador-solicitudes-equisigner' },
-    { label: 'Usuarios Entidad', icon: 'pi pi-id-card', path: '/gestion-usuarios-entidad-equisigner' },
+    {
+      label: 'Consulta de Solicitudes',
+      icon: 'pi pi-search',
+      path: '/visualizador-solicitudes-equisigner',
+    },
+    {
+      label: 'Usuarios Entidad',
+      icon: 'pi pi-id-card',
+      path: '/gestion-usuarios-entidad-equisigner',
+    },
     { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-equisigner' },
   ];
 }

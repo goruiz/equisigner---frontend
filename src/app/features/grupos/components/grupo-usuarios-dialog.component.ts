@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -99,14 +108,16 @@ export class GrupoUsuariosDialogComponent {
         this.usuarios.set(this.mapAsignados(asignados?.datos));
         this.usuariosNoAsignados.set(this.mapNoAsignados(noAsignados?.datos));
       },
-      error: (err) => this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar los usuarios')),
+      error: (err) =>
+        this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar los usuarios')),
     });
   }
 
   private cargarUsuarios(grupoId: number): void {
     this.service.obtenerUsuariosPorGrupo(grupoId).subscribe({
       next: (resp) => this.usuarios.set(this.mapAsignados(resp?.datos)),
-      error: (err) => this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar los usuarios')),
+      error: (err) =>
+        this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar los usuarios')),
     });
   }
 
@@ -128,6 +139,8 @@ export class GrupoUsuariosDialogComponent {
   }
 
   private mapNoAsignados(datos: UsuarioNoAsignado[] | undefined): UsuarioOpcionVM[] {
-    return Array.isArray(datos) ? datos.map((u) => ({ ...u, nombreCompleto: `${u.nombres} ${u.apellidos}` })) : [];
+    return Array.isArray(datos)
+      ? datos.map((u) => ({ ...u, nombreCompleto: `${u.nombres} ${u.apellidos}` }))
+      : [];
   }
 }

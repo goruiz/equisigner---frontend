@@ -23,7 +23,13 @@ describe('UsuariosEntidadService', () => {
   });
 
   it('crear: POST y actualizar: PUT', () => {
-    const dto = { nombres: 'A', apellidos: 'B', email: 'a@b.c', permisoVisualizacionId: 1, estaActivo: true };
+    const dto = {
+      nombres: 'A',
+      apellidos: 'B',
+      email: 'a@b.c',
+      permisoVisualizacionId: 1,
+      estaActivo: true,
+    };
     service.crear(dto).subscribe();
     const post = http.expectOne(`${TEST_API_URL}/UsuarioEntidad/Crear`);
     expect(post.request.method).toBe('POST');

@@ -16,7 +16,10 @@ describe('CurrentUserService', () => {
   });
 
   it('prefiere el usuario guardado en localStorage (clave userLogged)', () => {
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ email: 'sso@test.example', nombres: 'Ana' }));
+    localStorage.setItem(
+      USER_STORAGE_KEY,
+      JSON.stringify({ email: 'sso@test.example', nombres: 'Ana' }),
+    );
     const service = create('env@test.example');
     expect(service.email).toBe('sso@test.example');
     expect(service.user?.nombres).toBe('Ana');

@@ -28,10 +28,15 @@ describe('SolicitudesFilterBoxComponent', () => {
     component.aplicarFiltros.subscribe((f) => emitted.push(f));
     component.limpiarFiltros.subscribe(() => cleared++);
     fixture.detectChanges();
+    http.expectOne(`${TEST_API_URL}/Estado/Buscar`).flush(
+      envelope([
+        { id: 1, descipcion: 'Pendiente' },
+        { id: 2, descipcion: 'Firmado' },
+      ]),
+    );
     http
-      .expectOne(`${TEST_API_URL}/Estado/Buscar`)
-      .flush(envelope([{ id: 1, descipcion: 'Pendiente' }, { id: 2, descipcion: 'Firmado' }]));
-    http.expectOne(`${TEST_API_URL}/Entidad/Buscar`).flush(envelope([{ id: 10, descipcion: 'Entidad A' }]));
+      .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
+      .flush(envelope([{ id: 10, descipcion: 'Entidad A' }]));
     await fixture.whenStable();
   });
 
@@ -66,7 +71,12 @@ describe('SolicitudesFilterBoxComponent', () => {
     form().patchValue({ rangoFechas: [inicio, fin], solicitudId: 'S-1', entidadId: 10 });
     component.aplicar();
     expect(emitted).toEqual([
-      { solicitudId: 'S-1', entidadId: 10, fechaInicio: inicio.toISOString(), fechaFin: fin.toISOString() },
+      {
+        solicitudId: 'S-1',
+        entidadId: 10,
+        fechaInicio: inicio.toISOString(),
+        fechaFin: fin.toISOString(),
+      },
     ]);
   });
 
@@ -113,10 +123,15 @@ describe('SolicitudesFilterBoxComponent (errores de catálogo)', () => {
     fixture.detectChanges();
 
     http.expectOne(`${TEST_API_URL}/Estado/Buscar`).flush({}, { status: 500, statusText: 'Error' });
-    http.expectOne(`${TEST_API_URL}/Entidad/Buscar`).flush({}, { status: 500, statusText: 'Error' });
+    http
+      .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
+      .flush({}, { status: 500, statusText: 'Error' });
 
     expect(add).toHaveBeenCalledTimes(2);
-    expect(add.mock.calls[0][0]).toMatchObject({ severity: 'error', detail: 'No se pudieron cargar los estados' });
+    expect(add.mock.calls[0][0]).toMatchObject({
+      severity: 'error',
+      detail: 'No se pudieron cargar los estados',
+    });
     expect(add.mock.calls[1][0]).toMatchObject({ detail: 'No se pudieron cargar las entidades' });
   });
 });

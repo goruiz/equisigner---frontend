@@ -18,7 +18,9 @@ export const routes: Routes = [
         path: 'gestion-usuarios-entidad-equisigner',
         title: 'Usuarios Entidad | Equisigner',
         loadChildren: () =>
-          import('./features/usuarios-entidad/usuarios-entidad.routes').then((m) => m.USUARIOS_ENTIDAD_ROUTES),
+          import('./features/usuarios-entidad/usuarios-entidad.routes').then(
+            (m) => m.USUARIOS_ENTIDAD_ROUTES,
+          ),
       },
       {
         path: 'gestion-grupos-equisigner',

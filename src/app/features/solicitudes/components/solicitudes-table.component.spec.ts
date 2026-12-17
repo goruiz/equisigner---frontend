@@ -49,7 +49,8 @@ describe('SolicitudesTableComponent', () => {
 
   const QUERY_URL = `${TEST_API_URL}/Solicitud/GetByFilters`;
   const expectQuery = (): TestRequest => http.expectOne(QUERY_URL);
-  const lastToast = () => toasts.mock.calls.at(-1)?.[0] as { severity: string; summary: string; detail: string };
+  const lastToast = () =>
+    toasts.mock.calls.at(-1)?.[0] as { severity: string; summary: string; detail: string };
   const host = () => fixture.nativeElement as HTMLElement;
 
   async function settle(): Promise<void> {
@@ -86,11 +87,25 @@ describe('SolicitudesTableComponent', () => {
     await settle();
 
     const headers = [...host().querySelectorAll('th')].map((th) => th.textContent?.trim());
-    expect(headers).toEqual(['ID', 'Identificación', 'Email', 'Entidad', 'Estado', 'Fecha Ingreso', 'Acciones']);
+    expect(headers).toEqual([
+      'ID',
+      'Identificación',
+      'Email',
+      'Entidad',
+      'Estado',
+      'Fecha Ingreso',
+      'Acciones',
+    ]);
     const rows = host().querySelectorAll('tbody tr');
     expect(rows.length).toBe(2);
     const cells = [...rows[0].querySelectorAll('td')].map((td) => td.textContent?.trim());
-    expect(cells.slice(0, 5)).toEqual(['guid-1', '0102030405', 'guid-1@cliente.example', 'Entidad Uno', 'Firmado']);
+    expect(cells.slice(0, 5)).toEqual([
+      'guid-1',
+      '0102030405',
+      'guid-1@cliente.example',
+      'Entidad Uno',
+      'Firmado',
+    ]);
     expect(cells[5]).toMatch(/3\/10\/26/);
     expect(rows[0].querySelector('button')?.textContent).toContain('Descargar');
     expect(host().querySelector('.p-paginator, p-paginator')).not.toBeNull();
@@ -152,7 +167,9 @@ describe('SolicitudesTableComponent', () => {
     fixture.componentRef.setInput('access', ADMIN);
     await settle();
     expectQuery().flush(page([item('a'), item('b')], null));
-    expect((fixture.componentInstance as unknown as { totalRecords: () => number }).totalRecords()).toBe(2);
+    expect(
+      (fixture.componentInstance as unknown as { totalRecords: () => number }).totalRecords(),
+    ).toBe(2);
   });
 
   it('error de la API: toast con el mensaje del servidor y tabla vacía', async () => {
@@ -176,7 +193,11 @@ describe('SolicitudesTableComponent', () => {
   });
 
   it('acceso no autorizado: no consulta la API y deja la tabla vacía', async () => {
-    fixture.componentRef.setInput('access', { status: 'sin-permisos', isAdmin: false, securityFilters: {} });
+    fixture.componentRef.setInput('access', {
+      status: 'sin-permisos',
+      isAdmin: false,
+      securityFilters: {},
+    });
     await settle();
     http.expectNone(QUERY_URL);
   });
@@ -189,9 +210,14 @@ describe('SolicitudesTableComponent', () => {
       downloads = [];
       vi.stubGlobal(
         'URL',
-        Object.assign(globalThis.URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => undefined }),
+        Object.assign(globalThis.URL, {
+          createObjectURL: () => 'blob:x',
+          revokeObjectURL: () => undefined,
+        }),
       );
-      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+        this: HTMLAnchorElement,
+      ) {
         downloads.push(this.download);
       });
       fixture.componentRef.setInput('access', ADMIN);
@@ -205,7 +231,8 @@ describe('SolicitudesTableComponent', () => {
       vi.unstubAllGlobals();
     });
 
-    const clickDescargar = () => (host().querySelector('tbody button') as HTMLButtonElement).click();
+    const clickDescargar = () =>
+      (host().querySelector('tbody button') as HTMLButtonElement).click();
     const flushDoc = (body: unknown, opts?: { status: number; statusText: string }) => {
       const req = http.expectOne((r) => r.url === DOC_URL);
       expect(req.request.params.get('guid')).toBe('guid-1');
@@ -234,14 +261,20 @@ describe('SolicitudesTableComponent', () => {
     it('error HTTP: toast de error', () => {
       clickDescargar();
       flushDoc({}, { status: 500, statusText: 'Server Error' });
-      expect(lastToast()).toMatchObject({ severity: 'error', detail: 'No se pudo descargar el documento' });
+      expect(lastToast()).toMatchObject({
+        severity: 'error',
+        detail: 'No se pudo descargar el documento',
+      });
     });
 
     it('base64 inválido: toast de error en lugar de excepción', () => {
       clickDescargar();
       flushDoc(['***']);
       expect(downloads).toEqual([]);
-      expect(lastToast()).toMatchObject({ severity: 'error', detail: 'No se pudo descargar el documento' });
+      expect(lastToast()).toMatchObject({
+        severity: 'error',
+        detail: 'No se pudo descargar el documento',
+      });
     });
   });
 });

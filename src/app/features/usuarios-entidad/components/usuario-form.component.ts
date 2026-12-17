@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit, effect, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -35,7 +44,10 @@ export class UsuarioFormComponent implements OnInit {
   protected readonly form = new FormGroup({
     nombres: new FormControl('', { nonNullable: true, validators: Validators.required }),
     apellidos: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
     permisoVisualizacionId: new FormControl<number | null>(null, Validators.required),
     estaActivo: new FormControl(true, { nonNullable: true }),
   });

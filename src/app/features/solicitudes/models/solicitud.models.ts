@@ -53,7 +53,8 @@ export interface SolicitudFiltros {
 }
 
 /** Cuerpo de `Solicitud/GetByFilters`: paginación + filtros de usuario + filtros de seguridad. */
-export type SolicitudQuery = { page: number; pageSize: number } & SolicitudFiltros & SecurityFilters;
+export type SolicitudQuery = { page: number; pageSize: number } & SolicitudFiltros &
+  SecurityFilters;
 
 /** Información básica de una solicitud: `Solicitud/Buscar/Unico/Guid`. */
 export interface SolicitudBasica {

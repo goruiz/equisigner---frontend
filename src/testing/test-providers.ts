@@ -18,7 +18,9 @@ export const TEST_ENV: Environment = {
 };
 
 /** Proveedores comunes de las pruebas: HTTP simulado, PrimeNG sin tema, entorno de prueba. */
-export function provideTestingBase(env: Partial<Environment> = {}): Array<Provider | EnvironmentProviders> {
+export function provideTestingBase(
+  env: Partial<Environment> = {},
+): Array<Provider | EnvironmentProviders> {
   return [
     provideHttpClient(withInterceptors([errorInterceptor])),
     provideHttpClientTesting(),

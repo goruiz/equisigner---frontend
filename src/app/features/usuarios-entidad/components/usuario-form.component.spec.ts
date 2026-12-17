@@ -40,7 +40,10 @@ describe('UsuarioFormComponent', () => {
   }
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [UsuarioFormComponent], providers: provideTestingBase() });
+    TestBed.configureTestingModule({
+      imports: [UsuarioFormComponent],
+      providers: provideTestingBase(),
+    });
     http = TestBed.inject(HttpTestingController);
     toasts = vi.spyOn(TestBed.inject(MessageService), 'add');
     closed = 0;
@@ -49,7 +52,12 @@ describe('UsuarioFormComponent', () => {
   afterEach(() => http.verify());
 
   const llenar = () =>
-    form().patchValue({ nombres: 'Ana', apellidos: 'Pérez', email: 'ana@test.example', permisoVisualizacionId: 2 });
+    form().patchValue({
+      nombres: 'Ana',
+      apellidos: 'Pérez',
+      email: 'ana@test.example',
+      permisoVisualizacionId: 2,
+    });
 
   it('carga los permisos de visualización como opciones', async () => {
     await create();
@@ -64,7 +72,10 @@ describe('UsuarioFormComponent', () => {
     fixture = TestBed.createComponent(UsuarioFormComponent);
     fixture.detectChanges();
     http.expectOne(`${API}/PermisosVisualizacion`).flush({}, { status: 500, statusText: 'Error' });
-    expect(lastToast()).toMatchObject({ severity: 'error', detail: 'No se pudieron cargar los permisos' });
+    expect(lastToast()).toMatchObject({
+      severity: 'error',
+      detail: 'No se pudieron cargar los permisos',
+    });
   });
 
   describe('validaciones', () => {
@@ -111,7 +122,10 @@ describe('UsuarioFormComponent', () => {
         estaActivo: true,
       });
       req.flush(envelope(null));
-      expect(lastToast()).toMatchObject({ severity: 'success', detail: 'Usuario creado correctamente' });
+      expect(lastToast()).toMatchObject({
+        severity: 'success',
+        detail: 'Usuario creado correctamente',
+      });
       expect(closed).toBe(1);
     });
 
@@ -119,7 +133,9 @@ describe('UsuarioFormComponent', () => {
       await create();
       llenar();
       component.guardar();
-      http.expectOne(`${API}/Crear`).flush({ message: 'Email duplicado' }, { status: 400, statusText: 'Bad' });
+      http
+        .expectOne(`${API}/Crear`)
+        .flush({ message: 'Email duplicado' }, { status: 400, statusText: 'Bad' });
       expect(lastToast()).toMatchObject({ severity: 'error', detail: 'Email duplicado' });
       expect(closed).toBe(0);
     });
@@ -180,7 +196,10 @@ describe('UsuarioFormComponent', () => {
       expect(req.request.method).toBe('PUT');
       expect(req.request.body).toEqual({ id: 9, nombres: 'Luisa', estaActivo: true });
       req.flush(envelope(null));
-      expect(lastToast()).toMatchObject({ severity: 'success', detail: 'Usuario actualizado correctamente' });
+      expect(lastToast()).toMatchObject({
+        severity: 'success',
+        detail: 'Usuario actualizado correctamente',
+      });
       expect(closed).toBe(1);
     });
 
@@ -195,7 +214,9 @@ describe('UsuarioFormComponent', () => {
 
     it('error al cargar el usuario: aviso', async () => {
       await create(3);
-      http.expectOne((r) => r.url === `${API}/GetById`).flush({}, { status: 404, statusText: 'NF' });
+      http
+        .expectOne((r) => r.url === `${API}/GetById`)
+        .flush({}, { status: 404, statusText: 'NF' });
       expect(lastToast()).toMatchObject({ detail: 'No se pudo cargar la información del usuario' });
     });
   });

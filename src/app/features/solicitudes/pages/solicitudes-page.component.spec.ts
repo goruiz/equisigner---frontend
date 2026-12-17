@@ -1,7 +1,12 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MessageService } from 'primeng/api';
-import { envelope, provideTestingBase, stubMemoryLocalStorage, TEST_API_URL } from '../../../../testing/test-providers';
+import {
+  envelope,
+  provideTestingBase,
+  stubMemoryLocalStorage,
+  TEST_API_URL,
+} from '../../../../testing/test-providers';
 import { CurrentUserService } from '../../../core/user/current-user.service';
 import { SolicitudesPageComponent } from './solicitudes-page.component';
 
@@ -12,7 +17,8 @@ describe('SolicitudesPageComponent', () => {
 
   const PERMISOS = `${TEST_API_URL}/UsuarioEntidad/ObtenerPermisosByEmail`;
   const SOLICITUDES = `${TEST_API_URL}/Solicitud/GetByFilters`;
-  const calls = () => toasts.mock.calls as unknown as Array<[{ severity: string; summary: string; detail: string }]>;
+  const calls = () =>
+    toasts.mock.calls as unknown as Array<[{ severity: string; summary: string; detail: string }]>;
   const summaries = () => calls().map(([m]) => m.summary);
 
   async function settle() {
@@ -28,8 +34,12 @@ describe('SolicitudesPageComponent', () => {
   }
 
   function flushCatalogos() {
-    http.expectOne(`${TEST_API_URL}/Estado/Buscar`).flush(envelope([{ id: 1, descipcion: 'Firmado' }]));
-    http.expectOne(`${TEST_API_URL}/Entidad/Buscar`).flush(envelope([{ id: 5, descipcion: 'Entidad Cinco' }]));
+    http
+      .expectOne(`${TEST_API_URL}/Estado/Buscar`)
+      .flush(envelope([{ id: 1, descipcion: 'Firmado' }]));
+    http
+      .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
+      .flush(envelope([{ id: 5, descipcion: 'Entidad Cinco' }]));
   }
 
   beforeEach(async () => {
@@ -50,9 +60,15 @@ describe('SolicitudesPageComponent', () => {
   it('administrador: carga permisos, catálogos y la primera página sin filtros de seguridad', async () => {
     start();
     flushCatalogos();
-    http.expectOne((r) => r.url === PERMISOS).flush(
-      envelope({ usuarioId: 1, email: 'admin@test.example', permiso: { descripcion: 'Administrador' } }),
-    );
+    http
+      .expectOne((r) => r.url === PERMISOS)
+      .flush(
+        envelope({
+          usuarioId: 1,
+          email: 'admin@test.example',
+          permiso: { descripcion: 'Administrador' },
+        }),
+      );
     await settle();
     const req = http.expectOne(SOLICITUDES);
     expect(req.request.body).toEqual({ page: 1, pageSize: 10 });
@@ -63,13 +79,21 @@ describe('SolicitudesPageComponent', () => {
   it('Buscar aplica los filtros, avisa y recarga la primera página (con filtros de seguridad)', async () => {
     start();
     flushCatalogos();
-    http.expectOne((r) => r.url === PERMISOS).flush(
-      envelope({ usuarioId: 3, email: 'visor@test.example', permiso: { descripcion: 'Visualizador' } }),
-    );
+    http
+      .expectOne((r) => r.url === PERMISOS)
+      .flush(
+        envelope({
+          usuarioId: 3,
+          email: 'visor@test.example',
+          permiso: { descripcion: 'Visualizador' },
+        }),
+      );
     await settle();
     http.expectOne(SOLICITUDES).flush(envelope({ total: 0, page: 1, pageSize: 10, data: [] }));
 
-    const input = fixture.nativeElement.querySelector('input[placeholder="Identificación"]') as HTMLInputElement;
+    const input = fixture.nativeElement.querySelector(
+      'input[placeholder="Identificación"]',
+    ) as HTMLInputElement;
     input.value = '0999';
     input.dispatchEvent(new Event('input'));
     const buscar = [...fixture.nativeElement.querySelectorAll('button')].find(
@@ -93,9 +117,15 @@ describe('SolicitudesPageComponent', () => {
   it('Limpiar avisa y recarga sin filtros de usuario', async () => {
     start();
     flushCatalogos();
-    http.expectOne((r) => r.url === PERMISOS).flush(
-      envelope({ usuarioId: 1, email: 'admin@test.example', permiso: { descripcion: 'Administrador' } }),
-    );
+    http
+      .expectOne((r) => r.url === PERMISOS)
+      .flush(
+        envelope({
+          usuarioId: 1,
+          email: 'admin@test.example',
+          permiso: { descripcion: 'Administrador' },
+        }),
+      );
     await settle();
     http.expectOne(SOLICITUDES).flush(envelope({ total: 0, page: 1, pageSize: 10, data: [] }));
 

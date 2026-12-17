@@ -39,7 +39,8 @@ interface SolicitudVm {
 })
 export class SolicitudDetalleDialogComponent implements OnInit {
   private readonly service = inject(SolicitudesService);
-  private readonly config = inject<DynamicDialogConfig<SolicitudDetalleDialogData>>(DynamicDialogConfig);
+  private readonly config =
+    inject<DynamicDialogConfig<SolicitudDetalleDialogData>>(DynamicDialogConfig);
 
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);

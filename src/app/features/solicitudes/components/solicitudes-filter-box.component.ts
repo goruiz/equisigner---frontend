@@ -70,7 +70,8 @@ export class SolicitudesFilterBoxComponent implements OnInit {
 
   /** Construye los filtros omitiendo valores nulos o cadenas vacías. */
   private construirFiltros(): SolicitudFiltros {
-    const { solicitudId, identificacion, rangoFechas, estadoId, entidadId } = this.form.getRawValue();
+    const { solicitudId, identificacion, rangoFechas, estadoId, entidadId } =
+      this.form.getRawValue();
     const filtros: SolicitudFiltros = {};
 
     if (identificacion.trim()) filtros.identificacion = identificacion;

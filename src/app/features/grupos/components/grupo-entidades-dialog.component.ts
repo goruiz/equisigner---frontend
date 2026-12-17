@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -93,14 +102,16 @@ export class GrupoEntidadesDialogComponent {
         this.entidades.set(this.mapAsignadas(asignadas?.datos));
         this.entidadesNoAsignadas.set(this.mapNoAsignadas(noAsignadas?.datos));
       },
-      error: (err) => this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
+      error: (err) =>
+        this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
     });
   }
 
   private cargarEntidades(grupoId: number): void {
     this.service.obtenerEntidadesPorGrupo(grupoId).subscribe({
       next: (resp) => this.entidades.set(this.mapAsignadas(resp?.datos)),
-      error: (err) => this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
+      error: (err) =>
+        this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
     });
   }
 
@@ -110,7 +121,11 @@ export class GrupoEntidadesDialogComponent {
     this.cargarTodo(grupoId);
   }
 
-  private mapAsignadas(datos: ReadonlyArray<{ entidadId: number; descripcion: string; conexionActiva: boolean }> | undefined): GrupoEntidadVM[] {
+  private mapAsignadas(
+    datos:
+      | ReadonlyArray<{ entidadId: number; descripcion: string; conexionActiva: boolean }>
+      | undefined,
+  ): GrupoEntidadVM[] {
     return (datos ?? []).map((e) => ({
       entidadId: e.entidadId,
       descripcion: e.descripcion,
@@ -119,9 +134,15 @@ export class GrupoEntidadesDialogComponent {
     }));
   }
 
-  private mapNoAsignadas(datos: ReadonlyArray<{ id: number; descipcion: string }> | undefined): EntidadOpcionVM[] {
+  private mapNoAsignadas(
+    datos: ReadonlyArray<{ id: number; descipcion: string }> | undefined,
+  ): EntidadOpcionVM[] {
     return Array.isArray(datos)
-      ? datos.map((e) => ({ ...e, descripcion: e.descipcion, display: `${e.descipcion} - ${e.id}` }))
+      ? datos.map((e) => ({
+          ...e,
+          descripcion: e.descipcion,
+          display: `${e.descipcion} - ${e.id}`,
+        }))
       : [];
   }
 }

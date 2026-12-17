@@ -54,7 +54,10 @@ export class GrupoFormComponent {
 
     peticion.subscribe({
       next: () => {
-        this.notifications.success('Éxito', id ? 'Grupo actualizado correctamente' : 'Grupo creado correctamente');
+        this.notifications.success(
+          'Éxito',
+          id ? 'Grupo actualizado correctamente' : 'Grupo creado correctamente',
+        );
         this.cerrar();
       },
       error: (err) =>

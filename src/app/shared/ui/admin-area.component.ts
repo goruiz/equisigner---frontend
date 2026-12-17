@@ -17,7 +17,9 @@ import { PermissionsService } from '../../core/permissions/permissions.service';
       @if (isAdmin()) {
         <router-outlet />
       } @else {
-        <div class="access-denied" role="alert">Necesita ser un administrador para usar esta vista</div>
+        <div class="access-denied" role="alert">
+          Necesita ser un administrador para usar esta vista
+        </div>
       }
     }
   `,

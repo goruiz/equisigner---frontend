@@ -12,7 +12,14 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
 /** Pantalla "Usuarios Entidad" (solo administradores: ver `AdminAreaComponent`). */
 @Component({
   selector: 'app-usuarios-entidad-page',
-  imports: [PanelModule, ToolbarModule, ButtonModule, DialogModule, UsuariosTableComponent, UsuarioFormComponent],
+  imports: [
+    PanelModule,
+    ToolbarModule,
+    ButtonModule,
+    DialogModule,
+    UsuariosTableComponent,
+    UsuarioFormComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p-panel header="Usuarios Entidad">
@@ -29,7 +36,9 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
         [style]="{ width: '40rem' }"
         [closable]="false"
       >
-        <app-usuario-form [idUsuario]="idUsuario()" (closed)="cerrarModal()" />
+        @if (displayModal()) {
+          <app-usuario-form [idUsuario]="idUsuario()" (closed)="cerrarModal()" />
+        }
       </p-dialog>
     </p-panel>
   `,

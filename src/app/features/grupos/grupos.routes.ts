@@ -8,7 +8,8 @@ export const GRUPOS_ROUTES: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./pages/grupos-page.component').then((m) => m.GruposPageComponent),
+        loadComponent: () =>
+          import('./pages/grupos-page.component').then((m) => m.GruposPageComponent),
       },
     ],
   },

@@ -21,7 +21,11 @@ import {
 export class GruposService {
   private readonly api = inject(ApiClient);
 
-  getByFilters(page: number, pageSize: number, filtros: GrupoFiltros = {}): Observable<GrupoPagedResponse> {
+  getByFilters(
+    page: number,
+    pageSize: number,
+    filtros: GrupoFiltros = {},
+  ): Observable<GrupoPagedResponse> {
     return this.api.post<GrupoPagedResponse>('Grupo/GetByFilters', { page, pageSize, ...filtros });
   }
 
@@ -63,14 +67,21 @@ export class GruposService {
   }
 
   buscarEntidadesNoAsignadas(grupoId: number): Observable<ApiResponse<EntidadNoAsignada[]>> {
-    return this.api.get<ApiResponse<EntidadNoAsignada[]>>('Entidad/BuscarNoAsignadasPorGrupo', { grupoId });
+    return this.api.get<ApiResponse<EntidadNoAsignada[]>>('Entidad/BuscarNoAsignadasPorGrupo', {
+      grupoId,
+    });
   }
 
   obtenerUsuariosPorGrupo(grupoId: number): Observable<ApiResponse<UsuarioDeGrupo[]>> {
-    return this.api.get<ApiResponse<UsuarioDeGrupo[]>>('UsuarioEntidad/BuscarPorGrupo', { grupoId });
+    return this.api.get<ApiResponse<UsuarioDeGrupo[]>>('UsuarioEntidad/BuscarPorGrupo', {
+      grupoId,
+    });
   }
 
   buscarUsuariosNoAsignados(grupoId: number): Observable<ApiResponse<UsuarioNoAsignado[]>> {
-    return this.api.get<ApiResponse<UsuarioNoAsignado[]>>('UsuarioEntidad/BuscarNoAsignadosPorGrupo', { grupoId });
+    return this.api.get<ApiResponse<UsuarioNoAsignado[]>>(
+      'UsuarioEntidad/BuscarNoAsignadosPorGrupo',
+      { grupoId },
+    );
   }
 }

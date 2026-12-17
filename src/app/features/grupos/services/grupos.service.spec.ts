@@ -25,7 +25,12 @@ describe('GruposService', () => {
     service.getByFilters(1, 10, { nombreGrupo: 'ab', estaActivo: true }).subscribe();
     const req = http.expectOne(`${TEST_API_URL}/Grupo/GetByFilters`);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ page: 1, pageSize: 10, nombreGrupo: 'ab', estaActivo: true });
+    expect(req.request.body).toEqual({
+      page: 1,
+      pageSize: 10,
+      nombreGrupo: 'ab',
+      estaActivo: true,
+    });
     req.flush({});
   });
 

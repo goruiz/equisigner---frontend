@@ -28,7 +28,10 @@ describe('GrupoFormComponent', () => {
   }
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [GrupoFormComponent], providers: provideTestingBase() });
+    TestBed.configureTestingModule({
+      imports: [GrupoFormComponent],
+      providers: provideTestingBase(),
+    });
     http = TestBed.inject(HttpTestingController);
     toasts = vi.spyOn(TestBed.inject(MessageService), 'add');
     closed = 0;
@@ -55,7 +58,10 @@ describe('GrupoFormComponent', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual({ nombreGrupo: 'Corredores' });
     req.flush(envelope(null));
-    expect(lastToast()).toMatchObject({ severity: 'success', detail: 'Grupo creado correctamente' });
+    expect(lastToast()).toMatchObject({
+      severity: 'success',
+      detail: 'Grupo creado correctamente',
+    });
     expect(closed).toBe(1);
   });
 
@@ -63,7 +69,9 @@ describe('GrupoFormComponent', () => {
     await create();
     form().patchValue({ nombreGrupo: 'X' });
     component.guardar();
-    http.expectOne(`${API}/Crear`).flush({ message: 'Nombre repetido' }, { status: 400, statusText: 'Bad' });
+    http
+      .expectOne(`${API}/Crear`)
+      .flush({ message: 'Nombre repetido' }, { status: 400, statusText: 'Bad' });
     expect(lastToast().detail).toBe('Nombre repetido');
 
     component.guardar();
@@ -85,13 +93,18 @@ describe('GrupoFormComponent', () => {
     expect(put.request.method).toBe('PUT');
     expect(put.request.body).toEqual({ id: 4, nombreGrupo: 'Nuevo nombre', estaActivo: true });
     put.flush(envelope(null));
-    expect(lastToast()).toMatchObject({ severity: 'success', detail: 'Grupo actualizado correctamente' });
+    expect(lastToast()).toMatchObject({
+      severity: 'success',
+      detail: 'Grupo actualizado correctamente',
+    });
     expect(closed).toBe(1);
   });
 
   it('error al actualizar y al cargar muestran los textos por defecto', async () => {
     await create(4);
-    http.expectOne((r) => r.url === `${API}/GetById`).flush({}, { status: 500, statusText: 'Error' });
+    http
+      .expectOne((r) => r.url === `${API}/GetById`)
+      .flush({}, { status: 500, statusText: 'Error' });
     expect(lastToast()).toMatchObject({ severity: 'error', detail: 'No se pudo cargar el grupo' });
 
     form().patchValue({ nombreGrupo: 'Y' });

@@ -22,7 +22,9 @@ describe('pdf-download', () => {
     const create = vi.fn().mockReturnValue('blob:test');
     const revoke = vi.fn();
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke }));
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
       expect(this.download).toBe('Solicitud_1.pdf');
       expect(this.href).toBe('blob:test');
     });

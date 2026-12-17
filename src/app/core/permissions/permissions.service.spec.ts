@@ -1,6 +1,11 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { envelope, provideTestingBase, stubMemoryLocalStorage, TEST_API_URL } from '../../../testing/test-providers';
+import {
+  envelope,
+  provideTestingBase,
+  stubMemoryLocalStorage,
+  TEST_API_URL,
+} from '../../../testing/test-providers';
 import { CurrentUserService } from '../user/current-user.service';
 import { AccessProfile } from './permissions.models';
 import { PermissionsService } from './permissions.service';
@@ -47,13 +52,25 @@ describe('PermissionsService', () => {
 
   it('administrador: autorizado, isAdmin y sin filtros de seguridad', () => {
     const result = resolve();
-    flush(envelope({ usuarioId: 1, email: 'admin@test.example', permiso: { descripcion: 'Administrador' } }));
+    flush(
+      envelope({
+        usuarioId: 1,
+        email: 'admin@test.example',
+        permiso: { descripcion: 'Administrador' },
+      }),
+    );
     expect(result.value).toEqual({ status: 'autorizado', isAdmin: true, securityFilters: {} });
   });
 
   it('no administrador: autorizado con UsuarioEntidadId/Email como filtros de seguridad', () => {
     const result = resolve();
-    flush(envelope({ usuarioId: 42, email: 'visor@test.example', permiso: { descripcion: 'Visualizador' } }));
+    flush(
+      envelope({
+        usuarioId: 42,
+        email: 'visor@test.example',
+        permiso: { descripcion: 'Visualizador' },
+      }),
+    );
     expect(result.value).toEqual({
       status: 'autorizado',
       isAdmin: false,

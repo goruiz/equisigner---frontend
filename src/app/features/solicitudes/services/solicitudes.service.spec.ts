@@ -16,7 +16,12 @@ describe('SolicitudesService', () => {
 
   it('getPaged: POST Solicitud/GetByFilters con página, tamaño, filtros y seguridad', () => {
     service
-      .getPaged(2, 20, { identificacion: '123', estadoId: 3, UsuarioEntidadId: 9, UsuarioEntidadEmail: 'a@b.c' })
+      .getPaged(2, 20, {
+        identificacion: '123',
+        estadoId: 3,
+        UsuarioEntidadId: 9,
+        UsuarioEntidadEmail: 'a@b.c',
+      })
       .subscribe();
     const req = http.expectOne(`${TEST_API_URL}/Solicitud/GetByFilters`);
     expect(req.request.method).toBe('POST');

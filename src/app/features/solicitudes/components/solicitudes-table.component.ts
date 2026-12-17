@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { errorDetail } from '../../../core/api/api-error';
@@ -115,14 +123,20 @@ export class SolicitudesTableComponent {
         this.totalRecords.set(resp.datos.total ?? data.length);
         this.loading.set(false);
         if (data.length === 0) {
-          this.notifications.info('Sin resultados', 'No se encontraron solicitudes con los filtros aplicados');
+          this.notifications.info(
+            'Sin resultados',
+            'No se encontraron solicitudes con los filtros aplicados',
+          );
         }
       },
       error: (err) => {
         if (seq !== this.requestSeq) return;
         this.vaciar();
         this.loading.set(false);
-        this.notifications.error('Error al obtener solicitudes', errorDetail(err, 'Error desconocido'));
+        this.notifications.error(
+          'Error al obtener solicitudes',
+          errorDetail(err, 'Error desconocido'),
+        );
       },
     });
   }

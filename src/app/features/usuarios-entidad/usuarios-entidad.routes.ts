@@ -9,7 +9,9 @@ export const USUARIOS_ENTIDAD_ROUTES: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./pages/usuarios-entidad-page.component').then((m) => m.UsuariosEntidadPageComponent),
+          import('./pages/usuarios-entidad-page.component').then(
+            (m) => m.UsuariosEntidadPageComponent,
+          ),
       },
     ],
   },

@@ -6,7 +6,10 @@ import { TagModule } from 'primeng/tag';
   selector: 'app-estado-tag',
   imports: [TagModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<p-tag [severity]="activo() ? 'success' : 'danger'" [value]="activo() ? 'Activo' : 'Inactivo'" />`,
+  template: `<p-tag
+    [severity]="activo() ? 'success' : 'danger'"
+    [value]="activo() ? 'Activo' : 'Inactivo'"
+  />`,
 })
 export class EstadoTagComponent {
   readonly activo = input.required<boolean>();
