@@ -9,11 +9,13 @@ import { errorInterceptor } from '../app/core/interceptors/error.interceptor';
 import { Environment } from '../environments/environment.model';
 
 export const TEST_API_URL = 'https://api.test.example/Gestion';
+export const TEST_NATIVA_API_URL = 'https://api.test.example/api/equisigner';
 
 export const TEST_ENV: Environment = {
   production: false,
   name: 'local',
   apiBaseUrl: TEST_API_URL,
+  apiNativaBaseUrl: TEST_NATIVA_API_URL,
   currentUserEmail: 'admin@test.example',
 };
 

@@ -10,6 +10,11 @@ export interface Environment {
    */
   readonly apiBaseUrl: string;
   /**
+   * URL base de la API nativa (`/api/equisigner`), SIN barra final. La usa la página pública de firma.
+   * Ej.: `https://api.equisigner.example/api/equisigner`.
+   */
+  readonly apiNativaBaseUrl: string;
+  /**
    * Email del usuario actual mientras no exista autenticación (SSO).
    * Punto de integración: ver `CurrentUserService`.
    */

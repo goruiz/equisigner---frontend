@@ -3,6 +3,12 @@ import { ShellComponent } from './layout/shell.component';
 
 /** Rutas conservadas del portal de origen para mantener las URL existentes. */
 export const routes: Routes = [
+  // Página pública de firma: fuera del shell de administración y sin verificación de permisos.
+  {
+    path: 'firmar/:guid',
+    title: 'Firmar documento | Equisigner',
+    loadChildren: () => import('./features/firma/firma.routes').then((m) => m.FIRMA_ROUTES),
+  },
   {
     path: '',
     component: ShellComponent,

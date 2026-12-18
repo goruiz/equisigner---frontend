@@ -1,7 +1,11 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTestingBase, TEST_API_URL } from '../../../testing/test-providers';
-import { ApiClient } from './api-client';
+import {
+  provideTestingBase,
+  TEST_API_URL,
+  TEST_NATIVA_API_URL,
+} from '../../../testing/test-providers';
+import { ApiClient, NativeApiClient } from './api-client';
 
 describe('ApiClient', () => {
   let api: ApiClient;
@@ -65,5 +69,48 @@ describe('ApiClient', () => {
     expect(delBody.request.method).toBe('DELETE');
     expect(delBody.request.body).toEqual({ grupoId: 1 });
     delBody.flush({});
+  });
+});
+
+describe('NativeApiClient', () => {
+  let api: NativeApiClient;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: provideTestingBase() });
+    api = TestBed.inject(NativeApiClient);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('usa apiNativaBaseUrl (/api/equisigner) y no el prefijo /Gestion', () => {
+    api.get('firma-publica/abc').subscribe();
+    const req = http.expectOne(`${TEST_NATIVA_API_URL}/firma-publica/abc`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.url).not.toContain('/Gestion');
+    req.flush({});
+  });
+
+  it('post envía el cuerpo y getBlob pide un blob', () => {
+    api.post('firma-publica/abc/firmar', { aceptaTerminos: true }).subscribe();
+    const post = http.expectOne(`${TEST_NATIVA_API_URL}/firma-publica/abc/firmar`);
+    expect(post.request.method).toBe('POST');
+    expect(post.request.body).toEqual({ aceptaTerminos: true });
+    post.flush({});
+
+    api.getBlob('/documentos/1').subscribe();
+    const blob = http.expectOne(`${TEST_NATIVA_API_URL}/documentos/1`);
+    expect(blob.request.responseType).toBe('blob');
+    blob.flush(new Blob(['x']));
+  });
+
+  it('tolera barra final en la URL base', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: provideTestingBase({ apiNativaBaseUrl: `${TEST_NATIVA_API_URL}/` }),
+    });
+    TestBed.inject(NativeApiClient).get('/x').subscribe();
+    TestBed.inject(HttpTestingController).expectOne(`${TEST_NATIVA_API_URL}/x`).flush({});
   });
 });

@@ -48,3 +48,30 @@ export class ApiClient {
     return httpParams;
   }
 }
+
+/**
+ * Cliente HTTP de la API nativa (`APP_CONFIG.apiNativaBaseUrl`, p. ej. `/api/equisigner`), distinta del prefijo
+ * `/Gestion` que usa `ApiClient`. Lo usa la página pública de firma. Mismo contrato que `ApiClient`.
+ */
+@Injectable({ providedIn: 'root' })
+export class NativeApiClient {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = inject(APP_CONFIG).apiNativaBaseUrl.replace(/\/+$/, '');
+
+  get<T>(path: string): Observable<T> {
+    return this.http.get<T>(this.url(path));
+  }
+
+  /** GET de un binario (p. ej. PDF). */
+  getBlob(path: string): Observable<Blob> {
+    return this.http.get(this.url(path), { responseType: 'blob' });
+  }
+
+  post<T>(path: string, body: unknown): Observable<T> {
+    return this.http.post<T>(this.url(path), body);
+  }
+
+  private url(path: string): string {
+    return `${this.baseUrl}/${path.replace(/^\/+/, '')}`;
+  }
+}

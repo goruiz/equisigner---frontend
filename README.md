@@ -9,6 +9,7 @@ Documentación:
 - [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md): estructura y decisiones técnicas.
 - [`docs/CONTRATO_API.md`](docs/CONTRATO_API.md): contrato exacto de la API que consume el frontend.
 - [`docs/FUNCIONALIDADES_MIGRADAS.md`](docs/FUNCIONALIDADES_MIGRADAS.md): qué se migró, decisiones y limitaciones.
+- [`docs/PAGINA_FIRMA.md`](docs/PAGINA_FIRMA.md): página pública de firma `/firmar/:guid` (flujo, estados, endpoints, decisiones).
 
 ## Requisitos
 
@@ -32,6 +33,7 @@ La configuración vive en `src/environments/` y es tipada por `environment.model
 | `environment.qa.ts` | `--configuration qa` | `https://api-qa.equisigner.example/Gestion` (placeholder) |
 | `environment.production.ts` | `--configuration production` (por defecto en `build`) | `https://api.equisigner.example/Gestion` (placeholder) |
 
+- `apiNativaBaseUrl` (p. ej. `https://localhost:7164/api/equisigner`) es la URL de la API nativa que usa la página pública de firma (`NativeApiClient`).
 - `apiBaseUrl` incluye el prefijo `/Gestion` y no lleva barra final. Es el **único** lugar donde se define la URL de la API.
 - El valor de desarrollo coincide con el perfil `https` de `equisigner - Backend/Properties/launchSettings.json`
   (`https://localhost:7164`; el perfil `http` usa `http://localhost:5264`). Si el backend cambia de puerto, edite
@@ -61,6 +63,7 @@ npx ng serve --port 4300       # otro puerto
 ```
 
 Rutas: `/visualizador-solicitudes-equisigner` (inicio), `/gestion-usuarios-entidad-equisigner`, `/gestion-grupos-equisigner`.
+Ruta pública (sin shell ni permisos): `/firmar/:guid`, la que abre el firmante desde el correo.
 
 ## Build
 

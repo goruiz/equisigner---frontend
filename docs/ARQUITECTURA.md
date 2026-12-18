@@ -12,7 +12,7 @@ src/app
 ├── app.ts / app.config.ts / app.routes.ts
 ├── core/
 │   ├── config/app-config.ts          APP_CONFIG: entorno activo inyectable
-│   ├── api/api-client.ts             ApiClient: única puerta HTTP, antepone apiBaseUrl
+│   ├── api/api-client.ts             ApiClient (apiBaseUrl, /Gestion) y NativeApiClient (apiNativaBaseUrl, /api/equisigner)
 │   ├── api/api-error.ts              ApiError, toApiError, errorDetail
 │   ├── interceptors/error.interceptor.ts   normaliza errores HTTP a ApiError
 │   ├── user/current-user.service.ts  usuario actual (punto de integración SSO)
@@ -29,12 +29,13 @@ src/app
     ├── solicitudes/      models, services, components, pages, solicitudes.routes.ts
     ├── usuarios-entidad/ models, services, components, pages, usuarios-entidad.routes.ts
     └── grupos/           models, services, components, pages, grupos.routes.ts
+    └── firma/            página pública /firmar/:guid (fuera del shell, sin permisos): models, services (store), components, pages — ver docs/PAGINA_FIRMA.md
 ```
 
 ## Decisiones principales
 
 ### Configuración y cliente API
-- `Environment` (tipado) define `apiBaseUrl` (incluye `/Gestion`), `currentUserEmail`, `production` y `name`.
+- `Environment` (tipado) define `apiBaseUrl` (incluye `/Gestion`), `apiNativaBaseUrl` (`/api/equisigner`), `currentUserEmail`, `production` y `name`.
   `angular.json` usa `fileReplacements` para `development`, `qa` y `production`; `environment.ts` es la base.
 - `ApiClient` es el único que construye URLs; los servicios de cada feature declaran rutas relativas
   (`'Grupo/GetByFilters'`) con tipos del contrato. Admite `DELETE` con cuerpo (`Quitar*`).

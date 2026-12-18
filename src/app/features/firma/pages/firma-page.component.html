@@ -1,0 +1,116 @@
+<div class="firma">
+  <header class="firma__barra">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="10" width="16" height="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+    <span>Firma electrónica</span>
+  </header>
+
+  <main class="firma__contenido" id="contenido" [attr.aria-busy]="store.vista() === 'cargando'">
+    @switch (store.vista()) {
+      @case ('cargando') {
+        <div role="status">
+          <span class="solo-lector">Cargando solicitud…</span>
+          <div class="esqueleto"></div>
+          <div class="esqueleto" style="margin-top: 1rem; height: 14rem"></div>
+        </div>
+      }
+      @case ('Pendiente') {
+        @let s = store.solicitud()!;
+        <app-firma-resumen [solicitud]="s" />
+
+        @if (!s.puedeFirmar) {
+          <div class="alerta" role="alert">
+            <p>Esta solicitud no tiene documentos disponibles para firmar. Comuníquese con quien se la envió.</p>
+          </div>
+        } @else {
+          <h2 class="firma__paso">1. Revise el documento</h2>
+          <app-firma-visor-pdf [guid]="s.id" [documentos]="s.documentos" titulo="Documento a firmar" />
+
+          <h2 class="firma__paso">2. Confirme y firme</h2>
+          <label class="confirmar">
+            <input
+              type="checkbox"
+              [checked]="store.revisado()"
+              [disabled]="store.enviando() !== null"
+              (change)="store.revisado.set($any($event.target).checked)"
+            />
+            <span>He revisado el documento y acepto firmarlo electrónicamente.</span>
+          </label>
+
+          @if (store.requiereOtp()) {
+            <app-firma-otp [(valor)]="store.otp" />
+          }
+
+          @if (store.errorAccion(); as error) {
+            <div class="alerta" role="alert">
+              <p>{{ error.mensaje }}</p>
+              @if (error.reintentable) {
+                <button type="button" class="btn btn--secundario" [disabled]="!store.puedeFirmar()" (click)="store.firmar()">Reintentar</button>
+              }
+            </div>
+          }
+
+          <div class="acciones acciones--fija">
+            <button
+              type="button"
+              class="btn btn--primario btn--bloque"
+              [disabled]="!store.puedeFirmar()"
+            [attr.aria-busy]="store.enviando() === 'firmar' ? 'true' : null"
+              aria-describedby="firma-ayuda"
+              (click)="store.firmar()"
+            >
+              {{ store.enviando() === 'firmar' ? 'Firmando…' : 'Firmar documento' }}
+            </button>
+            @if (!rechazando()) {
+              <button type="button" class="btn btn--texto" [disabled]="store.enviando() !== null" (click)="rechazando.set(true)">
+                Rechazar solicitud
+              </button>
+            }
+          </div>
+          <p id="firma-ayuda" class="ayuda" role="status">
+            @if (store.enviando() === 'firmar') {
+              Estamos firmando su documento. Puede tardar unos segundos; no cierre esta página.
+            } @else if (!store.revisado()) {
+              Marque la confirmación para habilitar la firma.
+            } @else if (!store.otpValido()) {
+              Ingrese el código de verificación para continuar.
+            } @else {
+              Todo listo: presione “Firmar documento”.
+            }
+          </p>
+
+          @if (rechazando()) {
+            <app-firma-rechazo
+              [enviando]="store.enviando() === 'rechazar'"
+              (confirmar)="alConfirmarRechazo($event)"
+              (cancelar)="rechazando.set(false)"
+            />
+          }
+        }
+      }
+      @default {
+        <app-firma-estado
+          [vista]="store.vista()"
+          [solicitud]="store.solicitud()"
+          [error]="store.errorCarga()"
+          [completadoAhora]="store.completadoAhora()"
+          (reintentar)="store.reintentarCarga()"
+        >
+          @if (store.vista() === 'Firmada' && store.solicitud(); as s) {
+            @if (s.documentos.length > 0) {
+              <div style="width: 100%; text-align: left">
+                <app-firma-visor-pdf [guid]="s.id" [documentos]="s.documentos" titulo="Documento firmado" />
+              </div>
+            }
+          }
+        </app-firma-estado>
+      }
+    }
+  </main>
+
+  <footer class="firma__pie">
+    Este enlace es personal. No lo comparta: quien lo tenga puede ver y firmar este documento.
+  </footer>
+</div>
