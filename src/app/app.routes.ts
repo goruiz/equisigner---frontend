@@ -21,6 +21,14 @@ export const routes: Routes = [
           import('./features/solicitudes/solicitudes.routes').then((m) => m.SOLICITUDES_ROUTES),
       },
       {
+        path: 'nueva-solicitud-equisigner',
+        title: 'Nueva solicitud | Equisigner',
+        loadChildren: () =>
+          import('./features/nueva-solicitud/nueva-solicitud.routes').then(
+            (m) => m.NUEVA_SOLICITUD_ROUTES,
+          ),
+      },
+      {
         path: 'gestion-usuarios-entidad-equisigner',
         title: 'Usuarios Entidad | Equisigner',
         loadChildren: () =>

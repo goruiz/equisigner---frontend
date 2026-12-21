@@ -26,6 +26,7 @@ export class ShellComponent {
       icon: 'pi pi-search',
       path: '/visualizador-solicitudes-equisigner',
     },
+    { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-equisigner' },
     {
       label: 'Usuarios Entidad',
       icon: 'pi pi-id-card',
