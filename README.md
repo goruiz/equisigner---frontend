@@ -6,6 +6,7 @@ components, signals y detección de cambios `OnPush` (sin zone.js).
 
 Documentación:
 
+- [Estado vivo del proyecto](<../equisigner - Backend/docs/ESTADO_PROYECTO.md>): en qué punto estamos (leer primero).
 - [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md): estructura y decisiones técnicas.
 - [`docs/CONTRATO_API.md`](docs/CONTRATO_API.md): contrato exacto de la API que consume el frontend.
 - [`docs/FUNCIONALIDADES_MIGRADAS.md`](docs/FUNCIONALIDADES_MIGRADAS.md): qué se migró, decisiones y limitaciones.
