@@ -19,6 +19,7 @@ import { ToolbarModule } from 'primeng/toolbar';
 import { forkJoin } from 'rxjs';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
 import { EstadoTagComponent } from '../../../shared/ui/estado-tag.component';
 import { ESTADO_OPTIONS } from '../../../shared/utils/table.utils';
 import {
@@ -43,6 +44,7 @@ import { GruposService } from '../services/grupos.service';
     ToolbarModule,
     InputTextModule,
     EstadoTagComponent,
+    EmptyStateComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './grupo-usuarios-dialog.component.html',

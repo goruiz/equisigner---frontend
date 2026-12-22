@@ -1,4 +1,5 @@
 <p-table
+  styleClass="p-datatable-sm"
   [value]="items()"
   [lazy]="true"
   [lazyLoadOnInit]="false"
@@ -8,6 +9,8 @@
   [totalRecords]="totalRecords()"
   [loading]="loading()"
   [rowsPerPageOptions]="rowsPerPageOptions"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="{first}–{last} de {totalRecords}"
   (onLazyLoad)="onLazyLoad($event)"
 >
   <ng-template #header>
@@ -24,19 +27,34 @@
 
   <ng-template #body let-row>
     <tr>
-      <td>{{ row.solicitudId }}</td>
-      <td>{{ row.solicitud.identificacion }}</td>
-      <td>{{ row.solicitud.email }}</td>
+      <td class="cell-id" [attr.title]="row.solicitudId">{{ row.solicitudId }}</td>
+      <td class="table-primary">{{ row.solicitud.identificacion }}</td>
+      <td class="table-muted">{{ row.solicitud.email }}</td>
       <td>{{ row.solicitud.entidad.descripcion }}</td>
-      <td>{{ row.solicitud.estado.descripcion }}</td>
-      <td>{{ row.solicitud.fechaIngreso | date: 'short' }}</td>
+      <td><app-solicitud-estado-tag [descripcion]="row.solicitud.estado.descripcion" /></td>
+      <td class="table-muted">{{ row.solicitud.fechaIngreso | date: 'short' }}</td>
       <td>
         <p-button
           label="Descargar"
           icon="pi pi-download"
           severity="secondary"
           size="small"
+          [outlined]="true"
+          pTooltip="Descargar el PDF de la solicitud"
+          tooltipPosition="left"
           (onClick)="descargarDocumento(row.solicitudId)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="7">
+        <app-empty-state
+          icon="pi pi-search"
+          title="No hay solicitudes para mostrar"
+          text="Pruebe con otros filtros o limpie la búsqueda para ver todas sus solicitudes."
         />
       </td>
     </tr>

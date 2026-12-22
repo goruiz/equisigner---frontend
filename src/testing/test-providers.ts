@@ -1,7 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { EnvironmentProviders, Provider } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
 import { APP_CONFIG } from '../app/core/config/app-config';
@@ -28,6 +28,7 @@ export function provideTestingBase(
     provideHttpClientTesting(),
     providePrimeNG({ theme: 'none' }),
     MessageService,
+    ConfirmationService,
     DialogService,
     { provide: APP_CONFIG, useValue: { ...TEST_ENV, ...env } },
   ];

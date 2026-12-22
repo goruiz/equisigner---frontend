@@ -1,6 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { envelope, provideTestingBase, TEST_API_URL } from '../../../../testing/test-providers';
 import { UsuariosEntidadPageComponent } from './usuarios-entidad-page.component';
 
@@ -48,6 +48,19 @@ describe('UsuariosEntidadPageComponent', () => {
     await settle();
     expect(document.body.textContent).toContain('Nombres *');
     http.expectNone((r) => r.url === `${API}/GetById`);
+  });
+
+  it('pedir eliminar abre la confirmación y no borra hasta aceptar', () => {
+    const confirm = vi.spyOn(TestBed.inject(ConfirmationService), 'confirm').mockReturnThis();
+    (
+      fixture.componentInstance as unknown as { confirmarEliminar(id: number): void }
+    ).confirmarEliminar(12);
+    expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ header: 'Eliminar usuario' }));
+    http.expectNone((r) => r.url === `${API}/Eliminar`);
+
+    confirm.mock.calls[0][0].accept?.();
+    http.expectOne((r) => r.url === `${API}/Eliminar`).flush(envelope(null));
+    http.expectOne(`${API}/GetByFilters`).flush(vacio);
   });
 
   it('eliminar: DELETE ?id= y recarga la tabla', () => {

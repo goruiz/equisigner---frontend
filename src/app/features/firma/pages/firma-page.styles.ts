@@ -3,13 +3,13 @@ import { ViewEncapsulation } from '@angular/core';
 /**
  * Tokens y estilos base de la página de firma (propios; no dependen del tema del portal). Van sin encapsulación para
  * que los componentes hijos reutilicen `.btn`, `.alerta` y las variables `--firma-*` definidas en `.firma`.
- * Contraste: texto #0f172a sobre #fff 17:1; acento #3730a3 con texto blanco 9,3:1; errores #b91c1c sobre #fef2f2 5,9:1.
+ * Contraste: texto #0f172a sobre #fff 17:1; acento #027361 con texto blanco 6,2:1; errores #b91c1c sobre #fef2f2 5,9:1.
  */
 export const FirmaPageStyles = {
   encapsulation: ViewEncapsulation.None,
   css: `
 .firma { --firma-fondo:#f8fafc; --firma-card:#fff; --firma-texto:#0f172a; --firma-suave:#475569; --firma-borde:#e2e8f0; --firma-borde-fuerte:#94a3b8;
-  --firma-acento:#3730a3; --firma-acento-hover:#312e81; --firma-ok:#166534; --firma-ok-fondo:#dcfce7; --firma-error:#b91c1c; --firma-error-fondo:#fef2f2;
+  --firma-acento:#027361; --firma-acento-hover:#02493c; --firma-ok:#166534; --firma-ok-fondo:#dcfce7; --firma-error:#b91c1c; --firma-error-fondo:#fef2f2;
   --firma-error-borde:#fecaca; --firma-aviso-fondo:#fef3c7; --firma-aviso-texto:#92400e; --firma-radio:.9rem; --firma-foco:#1d4ed8;
   min-height:100vh; background:var(--firma-fondo); color:var(--firma-texto); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.5; }
 .firma *, .firma *::before, .firma *::after { box-sizing:border-box; }

@@ -1,0 +1,244 @@
+<div class="page nueva">
+  <app-page-header
+    title="Nueva solicitud de firma"
+    subtitle="Complete los datos del firmante, adjunte los PDF y cree la solicitud en tres pasos."
+    icon="pi pi-file-edit"
+  />
+
+  @if (creada(); as sol) {
+    <section class="card card--pad resultado" role="status">
+      <span class="resultado__icon" aria-hidden="true"><i class="pi pi-check"></i></span>
+      <h2 class="resultado__title">Solicitud creada correctamente</h2>
+      <p class="resultado__text">
+        El firmante ya puede firmar con el siguiente enlace. Compártalo o firme usted ahora mismo.
+      </p>
+
+      <dl class="resultado__datos">
+        <div>
+          <dt>ID de la solicitud</dt>
+          <dd class="mono">{{ sol.id }}</dd>
+        </div>
+        <div>
+          <dt>Enlace de firma</dt>
+          <dd class="mono enlace">{{ enlace(sol) }}</dd>
+        </div>
+      </dl>
+
+      <div class="acciones">
+        <p-button label="Firmar ahora" icon="pi pi-pencil" (onClick)="firmar(sol)" />
+        <p-button
+          label="Copiar enlace"
+          icon="pi pi-copy"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="copiar(sol)"
+        />
+        <p-button
+          label="Crear otra solicitud"
+          icon="pi pi-plus"
+          severity="secondary"
+          [text]="true"
+          (onClick)="reiniciar()"
+        />
+      </div>
+    </section>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate class="nueva__form">
+      <!-- Paso 1 -->
+      <section class="card card--pad" aria-labelledby="paso1">
+        <h2 class="paso" id="paso1"><span class="paso__num">1</span> ¿Quién firma?</h2>
+        <div class="field-grid">
+          <div class="field campo-ancho">
+            <label for="entidad">Entidad <span class="req">*</span></label>
+            <p-select
+              inputId="entidad"
+              [options]="entidades()"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Seleccione una entidad"
+              formControlName="entidadId"
+              [filter]="true"
+              filterMatchMode="contains"
+              filterPlaceholder="Buscar entidad"
+              appendTo="body"
+            />
+            @if (invalido('entidadId')) {
+              <small class="field__error"
+                ><i class="pi pi-exclamation-circle"></i> Seleccione una entidad.</small
+              >
+            }
+          </div>
+
+          <div class="field">
+            <label for="identificacion"
+              >Identificación del firmante <span class="req">*</span></label
+            >
+            <input
+              pInputText
+              id="identificacion"
+              formControlName="identificacion"
+              maxlength="20"
+              autocomplete="off"
+              placeholder="Cédula o RUC"
+            />
+            @if (invalido('identificacion')) {
+              <small class="field__error"
+                ><i class="pi pi-exclamation-circle"></i> La identificación es obligatoria (máx.
+                20).</small
+              >
+            }
+          </div>
+
+          <div class="field">
+            <label for="celular">Celular del firmante <span class="req">*</span></label>
+            <input
+              pInputText
+              id="celular"
+              type="tel"
+              formControlName="celular"
+              maxlength="20"
+              autocomplete="off"
+              placeholder="0999999999"
+            />
+            @if (invalido('celular')) {
+              <small class="field__error"
+                ><i class="pi pi-exclamation-circle"></i> El celular es obligatorio (máx.
+                20).</small
+              >
+            }
+          </div>
+
+          <div class="field campo-ancho">
+            <label for="email">Correo del firmante <span class="req">*</span></label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="firmante@correo.com"
+            />
+            @if (invalido('email')) {
+              <small class="field__error"
+                ><i class="pi pi-exclamation-circle"></i> Ingrese un correo válido.</small
+              >
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section class="card card--pad" aria-labelledby="paso2">
+        <h2 class="paso" id="paso2"><span class="paso__num">2</span> Documentos a firmar</h2>
+
+        <label
+          class="dropzone"
+          [class.dropzone--activa]="arrastrando()"
+          [class.dropzone--error]="errorArchivos() && !archivos().length"
+          (dragover)="arrastrarSobre($event)"
+          (dragleave)="arrastrando.set(false)"
+          (drop)="soltar($event)"
+        >
+          <input
+            id="archivos"
+            class="dropzone__input"
+            type="file"
+            accept="application/pdf,.pdf"
+            multiple
+            (change)="seleccionar($event)"
+          />
+          <span class="dropzone__icon" aria-hidden="true"><i class="pi pi-cloud-upload"></i></span>
+          <span class="dropzone__titulo"
+            >Arrastre sus PDF aquí o <u>búsquelos en su equipo</u></span
+          >
+          <span class="dropzone__ayuda">Hasta {{ maxArchivos }} archivos PDF, 20 MB cada uno.</span>
+        </label>
+
+        @if (archivos().length) {
+          <ul class="archivos">
+            @for (a of archivos(); track $index) {
+              <li class="archivo">
+                <i class="pi pi-file-pdf archivo__icono" aria-hidden="true"></i>
+                <span class="archivo__nombre">{{ a.name }}</span>
+                <span class="archivo__tamano">{{ tamano(a.size) }}</span>
+                <p-button
+                  icon="pi pi-times"
+                  severity="secondary"
+                  [text]="true"
+                  [rounded]="true"
+                  size="small"
+                  [ariaLabel]="'Quitar ' + a.name"
+                  (onClick)="quitar($index)"
+                />
+              </li>
+            }
+          </ul>
+        }
+        @if (errorArchivos(); as msg) {
+          <small class="field__error" role="alert"
+            ><i class="pi pi-exclamation-circle"></i> {{ msg }}</small
+          >
+        }
+      </section>
+
+      <!-- Paso 3 -->
+      <section class="card card--pad" aria-labelledby="paso3">
+        <h2 class="paso" id="paso3">
+          <span class="paso__num">3</span> Opciones de envío <span class="paso__opc">opcional</span>
+        </h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="codigo">Código / referencia</label>
+            <input
+              pInputText
+              id="codigo"
+              formControlName="codigo"
+              maxlength="100"
+              autocomplete="off"
+            />
+            <small class="field__hint">Un identificador propio para reconocer la solicitud.</small>
+          </div>
+
+          <div class="field">
+            <label for="notificantes">Correos a notificar</label>
+            <input
+              pInputText
+              id="notificantes"
+              formControlName="emailNotificantes"
+              autocomplete="off"
+            />
+            <small class="field__hint">Reciben aviso cuando el documento se firme.</small>
+          </div>
+        </div>
+
+        <div class="opcion">
+          <span class="opcion__texto">
+            <label class="opcion__titulo" for="envioLink"
+              >Enviar el enlace de firma por correo</label
+            >
+            <span class="opcion__ayuda">
+              {{
+                form.controls.envioLink.value
+                  ? 'El firmante recibirá el enlace en su correo.'
+                  : 'No se enviará correo: usted podrá copiar el enlace o firmar ahora.'
+              }}
+            </span>
+          </span>
+          <p-toggleswitch inputId="envioLink" formControlName="envioLink" />
+        </div>
+      </section>
+
+      <div class="barra-accion">
+        <p-button
+          type="submit"
+          label="Crear solicitud"
+          icon="pi pi-send"
+          size="large"
+          [loading]="enviando()"
+          [disabled]="enviando()"
+        />
+      </div>
+    </form>
+  }
+</div>

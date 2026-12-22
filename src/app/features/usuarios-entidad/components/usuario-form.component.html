@@ -1,21 +1,43 @@
-<form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()">
+<form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
   <div class="form-field">
     <label for="usuario-nombres">Nombres *</label>
-    <input id="usuario-nombres" pInputText formControlName="nombres" />
+    <input id="usuario-nombres" pInputText formControlName="nombres" autocomplete="off" />
+    @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
+      <small class="form-error"
+        ><i class="pi pi-exclamation-circle"></i> Ingrese los nombres.</small
+      >
+    }
   </div>
 
   <div class="form-field">
     <label for="usuario-apellidos">Apellidos *</label>
-    <input id="usuario-apellidos" pInputText formControlName="apellidos" />
+    <input id="usuario-apellidos" pInputText formControlName="apellidos" autocomplete="off" />
+    @if (form.controls.apellidos.invalid && form.controls.apellidos.touched) {
+      <small class="form-error"
+        ><i class="pi pi-exclamation-circle"></i> Ingrese los apellidos.</small
+      >
+    }
   </div>
 
   <div class="form-field">
     <label for="usuario-email">Email *</label>
-    <input id="usuario-email" pInputText type="email" formControlName="email" />
+    <input
+      id="usuario-email"
+      pInputText
+      type="email"
+      formControlName="email"
+      placeholder="nombre@empresa.com"
+      autocomplete="off"
+    />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <small class="form-error"
+        ><i class="pi pi-exclamation-circle"></i> Ingrese un email válido.</small
+      >
+    }
   </div>
 
   <div class="form-field">
-    <label for="usuario-permiso">Permiso</label>
+    <label for="usuario-permiso">Permiso *</label>
     <p-select
       inputId="usuario-permiso"
       formControlName="permisoVisualizacionId"
@@ -23,17 +45,39 @@
       optionLabel="label"
       optionValue="value"
       placeholder="Seleccione permiso"
+      appendTo="body"
     />
+    @if (
+      form.controls.permisoVisualizacionId.invalid && form.controls.permisoVisualizacionId.touched
+    ) {
+      <small class="form-error"
+        ><i class="pi pi-exclamation-circle"></i> Seleccione un permiso.</small
+      >
+    }
   </div>
 
-  <div class="form-inline">
-    <label for="usuario-activo">Estado</label>
+  <div class="form-switch">
+    <span class="form-switch__text">
+      <label class="form-switch__title" for="usuario-activo">Estado</label>
+      <span class="form-switch__hint">
+        {{
+          form.controls.estaActivo.value
+            ? 'Activo: el usuario puede ingresar.'
+            : 'Inactivo: el usuario no puede ingresar.'
+        }}
+      </span>
+    </span>
     <p-toggleswitch inputId="usuario-activo" formControlName="estaActivo" />
-    <span class="font-medium">{{ form.controls.estaActivo.value ? 'Activo' : 'Inactivo' }}</span>
   </div>
 
   <div class="form-actions">
-    <p-button type="button" label="Cancelar" severity="danger" (onClick)="cerrar()" />
-    <p-button type="submit" label="Guardar" severity="success" />
+    <p-button
+      type="button"
+      label="Cancelar"
+      severity="secondary"
+      [text]="true"
+      (onClick)="cerrar()"
+    />
+    <p-button type="submit" label="Guardar" icon="pi pi-check" />
   </div>
 </form>

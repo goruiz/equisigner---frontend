@@ -19,18 +19,19 @@
       <th>Email</th>
       <th>Estado</th>
       <th>Permiso</th>
-      <th>Acciones</th>
+      <th class="col-actions">Acciones</th>
     </tr>
 
     <tr>
-      <th><p-columnFilter field="nombres" type="text" placeholder="Filtrar" /></th>
-      <th><p-columnFilter field="apellidos" type="text" placeholder="Filtrar" /></th>
-      <th><p-columnFilter field="email" type="text" placeholder="Filtrar" /></th>
+      <th><p-columnFilter field="nombres" type="text" placeholder="Buscar nombre" /></th>
+      <th><p-columnFilter field="apellidos" type="text" placeholder="Buscar apellido" /></th>
+      <th><p-columnFilter field="email" type="text" placeholder="Buscar email" /></th>
       <th>
         <p-select
           [options]="estadoOptions"
-          placeholder="Estado"
+          placeholder="Todos"
           [showClear]="true"
+          appendTo="body"
           (onChange)="dt.filter($event.value, 'estaActivo', 'equals')"
         />
       </th>
@@ -41,29 +42,45 @@
 
   <ng-template #body let-user>
     <tr>
-      <td>{{ user.nombres }}</td>
+      <td class="table-primary">{{ user.nombres }}</td>
       <td>{{ user.apellidos }}</td>
-      <td>{{ user.email }}</td>
+      <td class="table-muted">{{ user.email }}</td>
       <td><app-estado-tag [activo]="user.estaActivo" /></td>
       <td>{{ user.permisoVisualizacion?.descripcion }}</td>
       <td>
-        <p-button
-          icon="pi pi-pencil"
-          severity="info"
-          [text]="true"
-          pTooltip="Editar usuario"
-          tooltipPosition="top"
-          ariaLabel="Editar usuario"
-          (onClick)="edit.emit(user.id)"
-        />
-        <p-button
-          icon="pi pi-trash"
-          severity="danger"
-          [text]="true"
-          pTooltip="Eliminar usuario"
-          tooltipPosition="top"
-          ariaLabel="Eliminar usuario"
-          (onClick)="remove.emit(user.id)"
+        <div class="table-actions">
+          <p-button
+            icon="pi pi-pencil"
+            severity="secondary"
+            [text]="true"
+            [rounded]="true"
+            pTooltip="Editar usuario"
+            tooltipPosition="top"
+            ariaLabel="Editar usuario"
+            (onClick)="edit.emit(user.id)"
+          />
+          <p-button
+            icon="pi pi-trash"
+            severity="danger"
+            [text]="true"
+            [rounded]="true"
+            pTooltip="Eliminar usuario"
+            tooltipPosition="top"
+            ariaLabel="Eliminar usuario"
+            (onClick)="remove.emit(user.id)"
+          />
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="6">
+        <app-empty-state
+          icon="pi pi-id-card"
+          title="No hay usuarios para mostrar"
+          text="Cree un usuario con «Nuevo usuario» o cambie los filtros de la tabla."
         />
       </td>
     </tr>

@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
-import { PanelModule } from 'primeng/panel';
 import { SelectModule } from 'primeng/select';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
 import { SolicitudesService } from '../../solicitudes/services/solicitudes.service';
 import {
   CrearSolicitudPeticion,
@@ -27,140 +27,15 @@ interface Opcion {
   selector: 'app-nueva-solicitud-page',
   imports: [
     ReactiveFormsModule,
-    PanelModule,
     ButtonModule,
-    CheckboxModule,
     InputTextModule,
     SelectModule,
+    ToggleSwitchModule,
+    PageHeaderComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .form-grid { display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; }
-    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-inline { display: flex; align-items: center; gap: 0.5rem; }
-    .form-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
-    .error { color: var(--p-red-500, #dc2626); font-size: 0.85rem; }
-    .archivos { margin: 0; padding-left: 1.2rem; }
-    .resultado { display: flex; flex-direction: column; gap: 0.75rem; max-width: 40rem; }
-    .enlace { word-break: break-all; font-family: monospace; }
-  `,
-  template: `
-    <p-panel header="Nueva solicitud de firma">
-      @if (creada(); as sol) {
-        <div class="resultado" role="status">
-          <strong>Solicitud creada correctamente.</strong>
-          <span>ID: {{ sol.id }}</span>
-          <span class="enlace">{{ enlace(sol) }}</span>
-          <div class="form-actions">
-            <p-button label="Firmar ahora" icon="pi pi-pencil" (onClick)="firmar(sol)" />
-            <p-button
-              label="Copiar enlace"
-              icon="pi pi-copy"
-              severity="secondary"
-              (onClick)="copiar(sol)"
-            />
-            <p-button
-              label="Nueva solicitud"
-              icon="pi pi-plus"
-              severity="secondary"
-              [text]="true"
-              (onClick)="reiniciar()"
-            />
-          </div>
-        </div>
-      } @else {
-        <form class="form-grid" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
-          <div class="form-field">
-            <label for="entidad">Entidad *</label>
-            <p-select
-              inputId="entidad"
-              [options]="entidades()"
-              optionLabel="label"
-              optionValue="value"
-              placeholder="Seleccione una entidad"
-              formControlName="entidadId"
-              [filter]="true"
-              filterMatchMode="contains"
-              appendTo="body"
-            />
-            @if (invalido('entidadId')) {
-              <small class="error">Seleccione una entidad.</small>
-            }
-          </div>
-
-          <div class="form-field">
-            <label for="identificacion">Identificación del firmante *</label>
-            <input pInputText id="identificacion" formControlName="identificacion" maxlength="20" />
-            @if (invalido('identificacion')) {
-              <small class="error">La identificación es obligatoria (máx. 20).</small>
-            }
-          </div>
-
-          <div class="form-field">
-            <label for="email">Correo del firmante *</label>
-            <input pInputText id="email" type="email" formControlName="email" maxlength="200" />
-            @if (invalido('email')) {
-              <small class="error">Ingrese un correo válido.</small>
-            }
-          </div>
-
-          <div class="form-field">
-            <label for="celular">Celular del firmante *</label>
-            <input pInputText id="celular" formControlName="celular" maxlength="20" />
-            @if (invalido('celular')) {
-              <small class="error">El celular es obligatorio (máx. 20).</small>
-            }
-          </div>
-
-          <div class="form-field">
-            <label for="codigo">Código / referencia</label>
-            <input pInputText id="codigo" formControlName="codigo" maxlength="100" />
-          </div>
-
-          <div class="form-field">
-            <label for="notificantes">Correos a notificar (opcional)</label>
-            <input pInputText id="notificantes" formControlName="emailNotificantes" />
-          </div>
-
-          <div class="form-field">
-            <label for="archivos">Documentos PDF * (hasta {{ maxArchivos }}, 20 MB c/u)</label>
-            <input
-              id="archivos"
-              type="file"
-              accept="application/pdf,.pdf"
-              multiple
-              (change)="seleccionar($event)"
-            />
-            @if (archivos().length) {
-              <ul class="archivos">
-                @for (a of archivos(); track $index) {
-                  <li>{{ a.name }}</li>
-                }
-              </ul>
-            }
-            @if (errorArchivos(); as msg) {
-              <small class="error" role="alert">{{ msg }}</small>
-            }
-          </div>
-
-          <div class="form-inline">
-            <p-checkbox inputId="envioLink" formControlName="envioLink" [binary]="true" />
-            <label for="envioLink">Enviar el enlace de firma por correo al firmante</label>
-          </div>
-
-          <div class="form-actions">
-            <p-button
-              type="submit"
-              label="Crear solicitud"
-              icon="pi pi-send"
-              [loading]="enviando()"
-              [disabled]="enviando()"
-            />
-          </div>
-        </form>
-      }
-    </p-panel>
-  `,
+  templateUrl: './nueva-solicitud-page.component.html',
+  styleUrl: './nueva-solicitud-page.component.scss',
 })
 export class NuevaSolicitudPageComponent implements OnInit {
   private readonly servicio = inject(NuevaSolicitudService);
@@ -172,6 +47,7 @@ export class NuevaSolicitudPageComponent implements OnInit {
   protected readonly entidades = signal<Opcion[]>([]);
   protected readonly archivos = signal<File[]>([]);
   protected readonly errorArchivos = signal<string | null>(null);
+  protected readonly arrastrando = signal(false);
   protected readonly enviando = signal(false);
   protected readonly creada = signal<SolicitudCreada | null>(null);
 
@@ -208,11 +84,33 @@ export class NuevaSolicitudPageComponent implements OnInit {
     return c.invalid && (c.touched || c.dirty);
   }
 
+  /** Selección desde el explorador de archivos: se suma a los ya elegidos. */
   protected seleccionar(evento: Event): void {
     const input = evento.target as HTMLInputElement;
-    const files = Array.from(input.files ?? []);
-    this.errorArchivos.set(this.validarArchivos(files));
-    this.archivos.set(files);
+    this.agregarArchivos(Array.from(input.files ?? []));
+    input.value = '';
+  }
+
+  protected arrastrarSobre(evento: DragEvent): void {
+    evento.preventDefault();
+    this.arrastrando.set(true);
+  }
+
+  protected soltar(evento: DragEvent): void {
+    evento.preventDefault();
+    this.arrastrando.set(false);
+    this.agregarArchivos(Array.from(evento.dataTransfer?.files ?? []));
+  }
+
+  protected quitar(indice: number): void {
+    const restantes = this.archivos().filter((_, i) => i !== indice);
+    this.archivos.set(restantes);
+    this.errorArchivos.set(restantes.length ? this.validarArchivos(restantes) : null);
+  }
+
+  protected tamano(bytes: number): string {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   protected async enviar(): Promise<void> {
@@ -278,11 +176,24 @@ export class NuevaSolicitudPageComponent implements OnInit {
     this.form.reset({ envioLink: false });
   }
 
+  /** Suma archivos a la lista (sin duplicados por nombre y tamaño) y valida el conjunto. */
+  private agregarArchivos(nuevos: File[]): void {
+    if (nuevos.length === 0) return;
+    const actuales = this.archivos();
+    const sinDuplicar = nuevos.filter(
+      (n) => !actuales.some((a) => a.name === n.name && a.size === n.size),
+    );
+    const todos = [...actuales, ...sinDuplicar];
+    this.errorArchivos.set(this.validarArchivos(todos));
+    this.archivos.set(todos);
+  }
+
   private validarArchivos(files: File[]): string | null {
     if (files.length === 0) return 'Seleccione al menos un PDF.';
     if (files.length > MAX_ARCHIVOS) return `Máximo ${MAX_ARCHIVOS} archivos.`;
     for (const f of files) {
-      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return `"${f.name}" no es un PDF.`;
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf')
+        return `"${f.name}" no es un PDF.`;
       if (f.size > MAX_BYTES_ARCHIVO) return `"${f.name}" supera los 20 MB.`;
       if (f.size === 0) return `"${f.name}" está vacío.`;
     }

@@ -5,6 +5,7 @@ import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
 import { EstadoTagComponent } from '../../../shared/ui/estado-tag.component';
 import {
   DEFAULT_PAGE_SIZE,
@@ -29,7 +30,14 @@ export function mapGrupoFilters(filters: TableLazyLoadEvent['filters']): GrupoFi
 
 @Component({
   selector: 'app-grupos-table',
-  imports: [TableModule, SelectModule, ButtonModule, TooltipModule, EstadoTagComponent],
+  imports: [
+    TableModule,
+    SelectModule,
+    ButtonModule,
+    TooltipModule,
+    EstadoTagComponent,
+    EmptyStateComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './grupos-table.component.html',
 })

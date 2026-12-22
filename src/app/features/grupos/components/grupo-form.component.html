@@ -1,17 +1,42 @@
-<form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()">
+<form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
   <div class="form-field">
     <label for="grupo-nombre">Nombre *</label>
-    <input id="grupo-nombre" pInputText formControlName="nombreGrupo" />
+    <input
+      id="grupo-nombre"
+      pInputText
+      formControlName="nombreGrupo"
+      placeholder="Ej.: Ventas Quito"
+      autocomplete="off"
+    />
+    @if (form.controls.nombreGrupo.invalid && form.controls.nombreGrupo.touched) {
+      <small class="form-error"
+        ><i class="pi pi-exclamation-circle"></i> Ingrese el nombre del grupo.</small
+      >
+    }
   </div>
 
-  <div class="form-inline">
-    <label for="grupo-activo">Estado</label>
+  <div class="form-switch">
+    <span class="form-switch__text">
+      <label class="form-switch__title" for="grupo-activo">Estado</label>
+      <span class="form-switch__hint">
+        {{
+          form.controls.estaActivo.value
+            ? 'Activo: el grupo aplica sus permisos.'
+            : 'Inactivo: el grupo no aplica sus permisos.'
+        }}
+      </span>
+    </span>
     <p-toggleswitch inputId="grupo-activo" formControlName="estaActivo" />
-    <span>{{ form.controls.estaActivo.value ? 'Activo' : 'Inactivo' }}</span>
   </div>
 
   <div class="form-actions">
-    <p-button type="button" label="Cancelar" severity="danger" (onClick)="cerrar()" />
-    <p-button type="submit" label="Guardar" severity="success" />
+    <p-button
+      type="button"
+      label="Cancelar"
+      severity="secondary"
+      [text]="true"
+      (onClick)="cerrar()"
+    />
+    <p-button type="submit" label="Guardar" icon="pi pi-check" />
   </div>
 </form>

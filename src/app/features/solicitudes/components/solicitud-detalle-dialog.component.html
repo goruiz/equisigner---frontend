@@ -1,34 +1,35 @@
 @if (infoMensaje(); as info) {
-  <div>
-    <h3>Información del Mensaje</h3>
-    <p><strong>ID Solicitud:</strong> {{ info.guid }}</p>
-    <p><strong>Agente:</strong> {{ info.agente }}</p>
-    <p><strong>Nombres:</strong> {{ info.nombres }}</p>
-    <p><strong>Póliza:</strong> {{ info.poliza }}</p>
-    <p><strong>Endoso:</strong> {{ info.endoso }}</p>
-    <p><strong>Ramo:</strong> {{ info.ramo }}</p>
-  </div>
-  <hr />
+  <section class="bloque">
+    <h3><i class="pi pi-envelope"></i> Información del Mensaje</h3>
+    <p class="fila"><strong>ID Solicitud:</strong> {{ info.guid }}</p>
+    <p class="fila"><strong>Agente:</strong> {{ info.agente }}</p>
+    <p class="fila"><strong>Nombres:</strong> {{ info.nombres }}</p>
+    <p class="fila"><strong>Póliza:</strong> {{ info.poliza }}</p>
+    <p class="fila"><strong>Endoso:</strong> {{ info.endoso }}</p>
+    <p class="fila"><strong>Ramo:</strong> {{ info.ramo }}</p>
+  </section>
 }
 
 @if (loading()) {
-  <div class="estado">
-    <h2>⏳ Cargando información de la solicitud...</h2>
+  <div class="estado" role="status">
+    <i class="pi pi-spin pi-spinner"></i>
+    <h2>Cargando información de la solicitud...</h2>
   </div>
 }
 
 @if (!loading() && error(); as mensaje) {
-  <div class="estado estado--error">
-    <h2>⚠️ {{ mensaje }}</h2>
+  <div class="estado estado--error" role="alert">
+    <i class="pi pi-exclamation-triangle"></i>
+    <h2>{{ mensaje }}</h2>
   </div>
 }
 
 @if (!loading() && solicitud(); as sol) {
-  <div class="detalle">
-    <h3>Información de la Solicitud</h3>
-    <p><strong>Estado:</strong> {{ sol.estado }}</p>
-    <p><strong>Entidad:</strong> {{ sol.entidad }}</p>
-    <p><strong>Fecha Ingreso:</strong> {{ sol.fechaIngreso }}</p>
-    <p><strong>URL Firma:</strong> {{ sol.urlFirma }}</p>
-  </div>
+  <section class="bloque">
+    <h3><i class="pi pi-file"></i> Información de la Solicitud</h3>
+    <p class="fila"><strong>Estado:</strong> {{ sol.estado }}</p>
+    <p class="fila"><strong>Entidad:</strong> {{ sol.entidad }}</p>
+    <p class="fila"><strong>Fecha Ingreso:</strong> {{ sol.fechaIngreso }}</p>
+    <p class="fila"><strong>URL Firma:</strong> {{ sol.urlFirma }}</p>
+  </section>
 }

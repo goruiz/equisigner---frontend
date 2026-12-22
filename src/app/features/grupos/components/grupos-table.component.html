@@ -14,16 +14,17 @@
     <tr>
       <th>Nombre</th>
       <th>Estado</th>
-      <th>Acciones</th>
+      <th class="col-actions">Acciones</th>
     </tr>
 
     <tr>
-      <th><p-columnFilter field="nombreGrupo" type="text" placeholder="Filtrar" /></th>
+      <th><p-columnFilter field="nombreGrupo" type="text" placeholder="Buscar grupo" /></th>
       <th>
         <p-select
           [options]="estadoOptions"
-          placeholder="Estado"
+          placeholder="Todos"
           [showClear]="true"
+          appendTo="body"
           (onChange)="dt.filter($event.value, 'estaActivo', 'equals')"
         />
       </th>
@@ -33,44 +34,62 @@
 
   <ng-template #body let-grupo>
     <tr>
-      <td>{{ grupo.nombreGrupo }}</td>
+      <td class="table-primary">{{ grupo.nombreGrupo }}</td>
       <td><app-estado-tag [activo]="grupo.estaActivo" /></td>
       <td>
-        <p-button
+        <div class="table-actions">
+          <p-button
+            icon="pi pi-sitemap"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            pTooltip="Gestionar entidades"
+            tooltipPosition="top"
+            ariaLabel="Gestionar entidades"
+            (onClick)="manageEntities.emit(grupo)"
+          />
+          <p-button
+            icon="pi pi-users"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            pTooltip="Gestionar usuarios"
+            tooltipPosition="top"
+            ariaLabel="Gestionar usuarios"
+            (onClick)="manageUsers.emit(grupo)"
+          />
+          <p-button
+            icon="pi pi-pencil"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            pTooltip="Editar grupo"
+            tooltipPosition="top"
+            ariaLabel="Editar grupo"
+            (onClick)="edit.emit(grupo.id)"
+          />
+          <p-button
+            icon="pi pi-trash"
+            [text]="true"
+            [rounded]="true"
+            severity="danger"
+            pTooltip="Eliminar grupo"
+            tooltipPosition="top"
+            ariaLabel="Eliminar grupo"
+            (onClick)="remove.emit(grupo.id)"
+          />
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="3">
+        <app-empty-state
           icon="pi pi-sitemap"
-          [text]="true"
-          severity="help"
-          pTooltip="Gestionar entidades"
-          tooltipPosition="top"
-          ariaLabel="Gestionar entidades"
-          (onClick)="manageEntities.emit(grupo)"
-        />
-        <p-button
-          icon="pi pi-users"
-          [text]="true"
-          severity="warn"
-          pTooltip="Gestionar usuarios"
-          tooltipPosition="top"
-          ariaLabel="Gestionar usuarios"
-          (onClick)="manageUsers.emit(grupo)"
-        />
-        <p-button
-          icon="pi pi-pencil"
-          [text]="true"
-          severity="info"
-          pTooltip="Editar grupo"
-          tooltipPosition="top"
-          ariaLabel="Editar grupo"
-          (onClick)="edit.emit(grupo.id)"
-        />
-        <p-button
-          icon="pi pi-trash"
-          [text]="true"
-          severity="danger"
-          pTooltip="Eliminar grupo"
-          tooltipPosition="top"
-          ariaLabel="Eliminar grupo"
-          (onClick)="remove.emit(grupo.id)"
+          title="No hay grupos para mostrar"
+          text="Cree un grupo con «Nuevo grupo» o cambie los filtros de la tabla."
         />
       </td>
     </tr>

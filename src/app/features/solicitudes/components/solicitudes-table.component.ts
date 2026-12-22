@@ -10,10 +10,13 @@ import {
 } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
 import { errorDetail } from '../../../core/api/api-error';
 import { AccessProfile } from '../../../core/permissions/permissions.models';
 import { downloadPdfFromBase64 } from '../../../shared/files/pdf-download';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
+import { SolicitudEstadoTagComponent } from '../../../shared/ui/solicitud-estado-tag.component';
 import {
   DEFAULT_PAGE_SIZE,
   ROWS_PER_PAGE_OPTIONS,
@@ -24,9 +27,27 @@ import { SolicitudesService } from '../services/solicitudes.service';
 
 @Component({
   selector: 'app-solicitudes-table',
-  imports: [DatePipe, TableModule, ButtonModule],
+  imports: [
+    DatePipe,
+    TableModule,
+    ButtonModule,
+    TooltipModule,
+    EmptyStateComponent,
+    SolicitudEstadoTagComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './solicitudes-table.component.html',
+  styles: `
+    .cell-id {
+      max-width: 9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--eq-muted);
+    }
+  `,
 })
 export class SolicitudesTableComponent {
   private readonly solicitudes = inject(SolicitudesService);

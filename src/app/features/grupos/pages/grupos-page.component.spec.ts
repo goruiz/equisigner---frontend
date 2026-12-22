@@ -1,6 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { envelope, provideTestingBase, TEST_API_URL } from '../../../../testing/test-providers';
 import { GruposPageComponent } from './grupos-page.component';
 
@@ -35,6 +35,18 @@ describe('GruposPageComponent', () => {
   });
 
   afterEach(() => http.verify());
+
+  /** Pulsa «eliminar» y acepta la confirmación (simulada) que abre la pantalla. */
+  function eliminarConfirmando() {
+    const confirm = vi
+      .spyOn(TestBed.inject(ConfirmationService), 'confirm')
+      .mockImplementation((c) => {
+        c.accept?.();
+        return TestBed.inject(ConfirmationService);
+      });
+    botonesFila()[3].click();
+    return confirm;
+  }
 
   const botonesFila = () =>
     Array.from(host().querySelectorAll('tbody button')) as HTMLButtonElement[];
@@ -72,8 +84,15 @@ describe('GruposPageComponent', () => {
       .flush(envelope([]));
   });
 
-  it('Eliminar: DELETE ?id= y recarga la tabla', async () => {
+  it('Eliminar pide confirmación y no borra si se cancela', () => {
+    const confirm = vi.spyOn(TestBed.inject(ConfirmationService), 'confirm').mockReturnThis();
     botonesFila()[3].click();
+    expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ header: 'Eliminar grupo' }));
+    http.expectNone((r) => r.url === `${API}/Eliminar`);
+  });
+
+  it('Eliminar confirmado: DELETE ?id= y recarga la tabla', async () => {
+    eliminarConfirmando();
     const del = http.expectOne((r) => r.url === `${API}/Eliminar`);
     expect(del.request.method).toBe('DELETE');
     expect(del.request.params.get('id')).toBe('3');
@@ -83,7 +102,7 @@ describe('GruposPageComponent', () => {
 
   it('Eliminar con error: avisa', () => {
     const add = vi.spyOn(TestBed.inject(MessageService), 'add');
-    botonesFila()[3].click();
+    eliminarConfirmando();
     http
       .expectOne((r) => r.url === `${API}/Eliminar`)
       .flush(null, { status: 500, statusText: 'E' });

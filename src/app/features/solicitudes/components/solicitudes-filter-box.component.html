@@ -1,47 +1,82 @@
-<form class="filter-row" [formGroup]="form" (ngSubmit)="aplicar()">
-  <input pInputText type="text" placeholder="Solicitud ID" formControlName="solicitudId" />
+<form class="filters" [formGroup]="form" (ngSubmit)="aplicar()">
+  <div class="filters__grid">
+    <div class="field">
+      <label for="f-solicitud">Solicitud ID</label>
+      <input
+        pInputText
+        id="f-solicitud"
+        type="text"
+        placeholder="Solicitud ID"
+        formControlName="solicitudId"
+      />
+    </div>
 
-  <input pInputText type="text" placeholder="Identificación" formControlName="identificacion" />
+    <div class="field">
+      <label for="f-identificacion">Identificación</label>
+      <input
+        pInputText
+        id="f-identificacion"
+        type="text"
+        placeholder="Identificación"
+        formControlName="identificacion"
+      />
+    </div>
 
-  <p-datePicker
-    formControlName="rangoFechas"
-    selectionMode="range"
-    dateFormat="dd/mm/yy"
-    placeholder="Rango de fechas"
-    [showIcon]="true"
-    [showClear]="true"
-  />
+    <div class="field">
+      <label for="f-fechas">Fechas de ingreso</label>
+      <p-datePicker
+        inputId="f-fechas"
+        formControlName="rangoFechas"
+        selectionMode="range"
+        dateFormat="dd/mm/yy"
+        placeholder="Rango de fechas"
+        [showIcon]="true"
+        [showClear]="true"
+        appendTo="body"
+      />
+    </div>
 
-  <p-select
-    class="filter-select"
-    [options]="estados()"
-    optionLabel="label"
-    optionValue="value"
-    placeholder="Estado"
-    formControlName="estadoId"
-    [showClear]="true"
-  />
+    <div class="field">
+      <label for="f-estado">Estado</label>
+      <p-select
+        inputId="f-estado"
+        [options]="estados()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todos los estados"
+        formControlName="estadoId"
+        [showClear]="true"
+        appendTo="body"
+      />
+    </div>
 
-  <p-select
-    class="filter-select"
-    [options]="entidades()"
-    optionLabel="label"
-    optionValue="value"
-    placeholder="Entidad"
-    formControlName="entidadId"
-    [showClear]="true"
-    [filter]="true"
-    filterMatchMode="contains"
-    filterPlaceholder="Buscar entidad"
-  />
+    <div class="field">
+      <label for="f-entidad">Entidad</label>
+      <p-select
+        inputId="f-entidad"
+        [options]="entidades()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todas las entidades"
+        formControlName="entidadId"
+        [showClear]="true"
+        [filter]="true"
+        filterMatchMode="contains"
+        filterPlaceholder="Buscar entidad"
+        appendTo="body"
+      />
+    </div>
+  </div>
 
-  <p-button type="submit" label="Buscar" icon="pi pi-search" size="small" />
-  <p-button
-    type="button"
-    label="Limpiar"
-    icon="pi pi-times"
-    severity="secondary"
-    size="small"
-    (onClick)="limpiar()"
-  />
+  <div class="filters__actions">
+    <p-button
+      type="button"
+      label="Limpiar"
+      icon="pi pi-filter-slash"
+      severity="secondary"
+      [text]="true"
+      (onClick)="limpiar()"
+    />
+    <p-button type="submit" label="Buscar" icon="pi pi-search" />
+  </div>
 </form>

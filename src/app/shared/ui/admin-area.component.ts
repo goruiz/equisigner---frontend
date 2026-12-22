@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { PermissionsService } from '../../core/permissions/permissions.service';
+import { EmptyStateComponent } from './empty-state.component';
 
 /**
  * Contenedor de rutas solo para administradores. Consulta los permisos al entrar y muestra el
@@ -10,29 +11,39 @@ import { PermissionsService } from '../../core/permissions/permissions.service';
  */
 @Component({
   selector: 'app-admin-area',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (loaded()) {
       @if (isAdmin()) {
         <router-outlet />
       } @else {
-        <div class="access-denied" role="alert">
-          Necesita ser un administrador para usar esta vista
+        <div class="card card--pad page" role="alert">
+          <app-empty-state
+            icon="pi pi-lock"
+            title="Necesita ser un administrador para usar esta vista"
+            text="Su usuario no tiene permisos de administración. Si cree que es un error, solicite el acceso a un administrador."
+          >
+            <a class="back-link" routerLink="/visualizador-solicitudes-equisigner">
+              <i class="pi pi-arrow-left"></i> Volver a Consulta de Solicitudes
+            </a>
+          </app-empty-state>
         </div>
       }
     }
   `,
   styles: `
-    .access-denied {
-      display: flex;
-      justify-content: center;
+    .back-link {
+      margin-top: 0.75rem;
+      display: inline-flex;
       align-items: center;
-      height: 70vh;
-      font-size: 2rem;
-      font-weight: bold;
-      color: #b00020;
-      text-align: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: var(--p-primary-color);
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
     }
   `,
 })

@@ -1,10 +1,16 @@
 <p-dialog
-  header="Usuarios del grupo"
+  [header]="'Usuarios del grupo' + (grupo() ? ': ' + grupo()!.nombreGrupo : '')"
   [visible]="!!grupo()"
   (visibleChange)="!$event && closed.emit()"
   [modal]="true"
-  [style]="{ width: '60rem' }"
+  [draggable]="false"
+  [style]="{ width: '56rem', maxWidth: '95vw' }"
 >
+  <p class="dialog-help">
+    Agregue los usuarios que pertenecen a este grupo. Use el interruptor de cada fila para activar o
+    desactivar la asignación.
+  </p>
+
   <p-toolbar>
     <div class="dialog-toolbar">
       <div class="dialog-toolbar__field">
@@ -26,7 +32,6 @@
       <p-button
         label="Agregar"
         icon="pi pi-plus"
-        severity="success"
         [disabled]="!usuarioSeleccionado()"
         (onClick)="agregarUsuario()"
       />
@@ -56,6 +61,7 @@
           [options]="estadoOptions"
           placeholder="Estado"
           [showClear]="true"
+          appendTo="body"
           (onChange)="dt.filter($event.value, 'activo', 'equals')"
         />
       </div>
@@ -73,14 +79,27 @@
 
     <ng-template #body let-item>
       <tr>
-        <td>{{ item.nombres }}</td>
+        <td class="table-primary">{{ item.nombres }}</td>
         <td>{{ item.apellidos }}</td>
-        <td>{{ item.email }}</td>
+        <td class="table-muted">{{ item.email }}</td>
         <td><app-estado-tag [activo]="item.activo" /></td>
         <td>
           <p-toggleswitch
             [ngModel]="item.activo"
+            [ariaLabel]="'Asignación de ' + item.nombres"
             (onChange)="toggleUsuario(item, $event.checked)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5">
+          <app-empty-state
+            icon="pi pi-users"
+            title="Este grupo aún no tiene usuarios"
+            text="Seleccione un usuario arriba y pulse «Agregar»."
           />
         </td>
       </tr>

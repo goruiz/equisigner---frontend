@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
+import { ConfirmationService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
-import { PanelModule } from 'primeng/panel';
-import { ToolbarModule } from 'primeng/toolbar';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
 import { UsuarioFormComponent } from '../components/usuario-form.component';
 import { UsuariosTableComponent } from '../components/usuarios-table.component';
 import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
@@ -13,39 +13,46 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
 @Component({
   selector: 'app-usuarios-entidad-page',
   imports: [
-    PanelModule,
-    ToolbarModule,
     ButtonModule,
     DialogModule,
+    PageHeaderComponent,
     UsuariosTableComponent,
     UsuarioFormComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p-panel header="Usuarios Entidad">
-      <p-toolbar>
-        <p-button label="Nuevo" icon="pi pi-plus" (onClick)="nuevo()" />
-      </p-toolbar>
+    <div class="page">
+      <app-page-header
+        title="Usuarios Entidad"
+        subtitle="Defina quién puede entrar y qué permiso tiene: Administrador (ve todo) o Visualizador (solo lo suyo)."
+        icon="pi pi-id-card"
+      >
+        <p-button label="Nuevo usuario" icon="pi pi-plus" (onClick)="nuevo()" />
+      </app-page-header>
 
-      <app-usuarios-table (edit)="editar($event)" (remove)="eliminar($event)" />
+      <section class="card card--flush" aria-label="Listado de usuarios">
+        <app-usuarios-table (edit)="editar($event)" (remove)="confirmarEliminar($event)" />
+      </section>
 
       <p-dialog
-        header="Usuario"
+        [header]="idUsuario() ? 'Editar usuario' : 'Nuevo usuario'"
         [visible]="displayModal()"
+        (visibleChange)="!$event && cerrarModal()"
         [modal]="true"
-        [style]="{ width: '40rem' }"
-        [closable]="false"
+        [draggable]="false"
+        [style]="{ width: '36rem', maxWidth: '95vw' }"
       >
         @if (displayModal()) {
           <app-usuario-form [idUsuario]="idUsuario()" (closed)="cerrarModal()" />
         }
       </p-dialog>
-    </p-panel>
+    </div>
   `,
 })
 export class UsuariosEntidadPageComponent {
   private readonly service = inject(UsuariosEntidadService);
   private readonly notifications = inject(NotificationService);
+  private readonly confirmation = inject(ConfirmationService);
   private readonly table = viewChild.required(UsuariosTableComponent);
 
   protected readonly displayModal = signal(false);
@@ -67,9 +74,26 @@ export class UsuariosEntidadPageComponent {
     this.table().loadData();
   }
 
+  /** Pide confirmación antes de borrar: la acción no se puede deshacer. */
+  protected confirmarEliminar(id: number): void {
+    this.confirmation.confirm({
+      header: 'Eliminar usuario',
+      message: '¿Seguro que desea eliminar este usuario? Esta acción no se puede deshacer.',
+      icon: 'pi pi-exclamation-triangle',
+      rejectLabel: 'Cancelar',
+      rejectButtonProps: { severity: 'secondary', outlined: true },
+      acceptLabel: 'Sí, eliminar',
+      acceptButtonProps: { severity: 'danger' },
+      accept: () => this.eliminar(id),
+    });
+  }
+
   protected eliminar(id: number): void {
     this.service.eliminar(id).subscribe({
-      next: () => this.table().loadData(),
+      next: () => {
+        this.notifications.success('Usuario eliminado', 'El usuario se eliminó correctamente');
+        this.table().loadData();
+      },
       error: (err) =>
         this.notifications.error('Error', errorDetail(err, 'No se pudo eliminar el usuario')),
     });

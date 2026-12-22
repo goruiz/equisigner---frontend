@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { PanelModule } from 'primeng/panel';
+import { RouterLink } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
 import { AccessProfile } from '../../../core/permissions/permissions.models';
 import { PermissionsService } from '../../../core/permissions/permissions.service';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
 import { SolicitudesFilterBoxComponent } from '../components/solicitudes-filter-box.component';
 import { SolicitudesTableComponent } from '../components/solicitudes-table.component';
 import { SolicitudFiltros } from '../models/solicitud.models';
@@ -10,16 +12,39 @@ import { SolicitudFiltros } from '../models/solicitud.models';
 /** Pantalla "Consulta de Solicitudes": filtros + tabla paginada con control de acceso. */
 @Component({
   selector: 'app-solicitudes-page',
-  imports: [PanelModule, SolicitudesFilterBoxComponent, SolicitudesTableComponent],
+  imports: [
+    RouterLink,
+    ButtonModule,
+    PageHeaderComponent,
+    SolicitudesFilterBoxComponent,
+    SolicitudesTableComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p-panel header="Consulta de Solicitudes">
-      <app-solicitudes-filter-box
-        (aplicarFiltros)="onAplicarFiltros($event)"
-        (limpiarFiltros)="onLimpiarFiltros()"
-      />
-      <app-solicitudes-table [filtros]="filtros()" [access]="access()" />
-    </p-panel>
+    <div class="page">
+      <app-page-header
+        title="Consulta de Solicitudes"
+        subtitle="Busque solicitudes de firma, revise su estado y descargue los documentos."
+        icon="pi pi-search"
+      >
+        <p-button
+          label="Nueva solicitud"
+          icon="pi pi-plus"
+          routerLink="/nueva-solicitud-equisigner"
+        />
+      </app-page-header>
+
+      <section class="card card--pad" aria-label="Filtros de búsqueda">
+        <app-solicitudes-filter-box
+          (aplicarFiltros)="onAplicarFiltros($event)"
+          (limpiarFiltros)="onLimpiarFiltros()"
+        />
+      </section>
+
+      <section class="card card--flush" aria-label="Resultados">
+        <app-solicitudes-table [filtros]="filtros()" [access]="access()" />
+      </section>
+    </div>
   `,
 })
 export class SolicitudesPageComponent implements OnInit {

@@ -1,18 +1,36 @@
-<p-toast [key]="toastKey" />
+<p-toast [key]="toastKey" position="top-right" />
+<p-confirmdialog />
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="topbar">
-  <span class="topbar__brand"><i class="pi pi-file-edit"></i> Equisigner</span>
+  <a class="topbar__brand" routerLink="/" aria-label="Equisigner, ir al inicio">
+    <span class="topbar__logo" aria-hidden="true"><i class="pi pi-file-edit"></i></span>
+    <span class="topbar__name">Equisigner</span>
+  </a>
 
   <nav class="topbar__nav" aria-label="Navegación principal">
-    @for (item of navItems; track item.path) {
+    @for (item of navItems(); track item.path) {
       <a class="topbar__link" [routerLink]="item.path" routerLinkActive="topbar__link--active">
-        <i [class]="item.icon"></i>
+        <i [class]="item.icon" aria-hidden="true"></i>
         <span>{{ item.label }}</span>
       </a>
     }
   </nav>
+
+  @if (email) {
+    <div class="topbar__user" [attr.title]="email">
+      <span class="topbar__avatar" aria-hidden="true">{{ inicial }}</span>
+      <span class="topbar__who">
+        <span class="topbar__email">{{ email }}</span>
+        @if (rol(); as r) {
+          <span class="topbar__role">{{ r }}</span>
+        }
+      </span>
+    </div>
+  }
 </header>
 
-<main class="content">
+<main class="content" id="contenido" tabindex="-1">
   <router-outlet />
 </main>

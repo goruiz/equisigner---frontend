@@ -1,5 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import {
   envelope,
@@ -39,14 +40,16 @@ describe('SolicitudesPageComponent', () => {
       .flush(envelope([{ id: '00000000-0000-0000-0000-000000000001', descripcion: 'Firmado' }]));
     http
       .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
-      .flush(envelope([{ id: '00000000-0000-0000-0000-000000000005', descripcion: 'Entidad Cinco' }]));
+      .flush(
+        envelope([{ id: '00000000-0000-0000-0000-000000000005', descripcion: 'Entidad Cinco' }]),
+      );
   }
 
   beforeEach(async () => {
     stubMemoryLocalStorage();
     await TestBed.configureTestingModule({
       imports: [SolicitudesPageComponent],
-      providers: provideTestingBase(),
+      providers: [...provideTestingBase(), provideRouter([])],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     toasts = vi.spyOn(TestBed.inject(MessageService), 'add');
