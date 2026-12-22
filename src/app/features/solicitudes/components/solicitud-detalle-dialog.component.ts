@@ -83,8 +83,8 @@ export class SolicitudDetalleDialogComponent implements OnInit {
         }
         this.solicitud.set({
           id: solicitud.id,
-          estado: solicitud.estado.descipcion,
-          entidad: solicitud.entidad.descipcion,
+          estado: solicitud.estado.descripcion,
+          entidad: solicitud.entidad.descripcion,
           fechaIngreso: solicitud.fechaIngreso,
           urlFirma: solicitud.urlFirma,
         });

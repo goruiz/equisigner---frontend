@@ -62,10 +62,10 @@ describe('GruposService', () => {
   });
 
   it('agregar entidad/usuario: POST con cuerpo', () => {
-    service.agregarEntidad({ grupoId: 1, entidadId: 2 }).subscribe();
+    service.agregarEntidad({ grupoId: 1, entidadId: '00000000-0000-0000-0000-000000000002' }).subscribe();
     const e = http.expectOne(`${TEST_API_URL}/Grupo/AgregarEntidad`);
     expect(e.request.method).toBe('POST');
-    expect(e.request.body).toEqual({ grupoId: 1, entidadId: 2 });
+    expect(e.request.body).toEqual({ grupoId: 1, entidadId: '00000000-0000-0000-0000-000000000002' });
     e.flush({});
 
     service.agregarUsuario({ grupoId: 1, entidadUsuarioId: 3 }).subscribe();
@@ -76,10 +76,10 @@ describe('GruposService', () => {
   });
 
   it('quitar entidad/usuario: DELETE con cuerpo JSON', () => {
-    service.quitarEntidad({ grupoId: 1, entidadId: 2 }).subscribe();
+    service.quitarEntidad({ grupoId: 1, entidadId: '00000000-0000-0000-0000-000000000002' }).subscribe();
     const e = http.expectOne(`${TEST_API_URL}/Grupo/QuitarEntidad`);
     expect(e.request.method).toBe('DELETE');
-    expect(e.request.body).toEqual({ grupoId: 1, entidadId: 2 });
+    expect(e.request.body).toEqual({ grupoId: 1, entidadId: '00000000-0000-0000-0000-000000000002' });
     e.flush({});
 
     service.quitarUsuario({ grupoId: 1, entidadUsuarioId: 3 }).subscribe();

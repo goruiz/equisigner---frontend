@@ -15,13 +15,10 @@ export interface PagedData<T> {
 
 export type PagedResponse<T> = ApiResponse<PagedData<T>>;
 
-/**
- * Elemento de catálogo. La propiedad se llama `descipcion` (con ese typo) en el contrato
- * de la API; se conserva tal cual en los tipos de transporte.
- */
+/** Elemento de catálogo (estado, entidad o tipo): `id` es un Guid. */
 export interface Catalogo {
-  id: number;
-  descipcion: string;
+  id: string;
+  descripcion: string;
 }
 
 /** Parámetros de paginación del cuerpo de las búsquedas. */

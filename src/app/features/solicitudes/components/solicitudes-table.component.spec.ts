@@ -32,8 +32,8 @@ const item = (id: string): SolicitudItem => ({
     urlFirma: '',
     motivoRechazo: '',
     solicitudValida: 1,
-    estado: { id: 1, descipcion: 'Firmado' },
-    entidad: { id: 2, descipcion: 'Entidad Uno' },
+    estado: { id: '00000000-0000-0000-0000-000000000001', descripcion: 'Firmado' },
+    entidad: { id: '00000000-0000-0000-0000-000000000002', descripcion: 'Entidad Uno' },
     tipo: null,
     detalles: [],
   },
@@ -129,14 +129,14 @@ describe('SolicitudesTableComponent', () => {
     await settle();
     expectQuery().flush(page([item('g')]));
 
-    fixture.componentRef.setInput('filtros', { identificacion: '99', estadoId: 4 });
+    fixture.componentRef.setInput('filtros', { identificacion: '99', estadoId: '00000000-0000-0000-0000-000000000004' });
     await settle();
     const req = expectQuery();
     expect(req.request.body).toEqual({
       page: 1,
       pageSize: 10,
       identificacion: '99',
-      estadoId: 4,
+      estadoId: '00000000-0000-0000-0000-000000000004',
       UsuarioEntidadId: 7,
       UsuarioEntidadEmail: 'visor@test.example',
     });

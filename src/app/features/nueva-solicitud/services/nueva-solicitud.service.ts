@@ -1,15 +1,15 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { NativeApiClient } from '../../../core/api/api-client';
-import { CrearSolicitudPeticion, CrearSolicitudRespuesta } from '../models/nueva-solicitud.models';
+import { CrearSolicitudPeticion, SolicitudCreada } from '../models/nueva-solicitud.models';
 
 /** Creación de solicitudes de firma (`POST /api/equisigner/solicitud`). */
 @Injectable({ providedIn: 'root' })
 export class NuevaSolicitudService {
   private readonly api = inject(NativeApiClient);
 
-  crear(peticion: CrearSolicitudPeticion): Observable<CrearSolicitudRespuesta> {
-    return this.api.post<CrearSolicitudRespuesta>('solicitud', peticion);
+  crear(peticion: CrearSolicitudPeticion): Observable<SolicitudCreada> {
+    return this.api.post<SolicitudCreada>('solicitud', peticion);
   }
 }
 

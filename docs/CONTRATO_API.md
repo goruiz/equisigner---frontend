@@ -30,9 +30,7 @@ alinearse con él. Los tipos TypeScript equivalentes están en:
 
   `codigo` es un entero que replica el resultado (200 = correcto). **Excepción**: `Documento/Descargar`
   devuelve un arreglo JSON simple, sin envoltura (ver 3.7).
-- **Typo del contrato**: los catálogos usan la propiedad `descipcion` (sin la segunda "r"). Debe
-  conservarse. En cambio `Entidad/BuscarPorGrupo` y `permiso.descripcion` / `permisoVisualizacion.descripcion`
-  usan `descripcion` correctamente escrito.
+- **Identificadores de catálogo**: `estadoId`, `entidadId`, `tipoId` (y los `id` de estado, entidad y tipo) son **Guid** (cadena). Los catálogos usan la propiedad `descripcion`. Los ids de usuario, grupo y permiso son enteros.
 - **Paginación**: los endpoints `GetByFilters` reciben `page` (base 1) y `pageSize` en el cuerpo y
   devuelven:
 
@@ -93,9 +91,9 @@ Cuerpo (todas las claves salvo `page` y `pageSize` son opcionales y se **omiten*
   "pageSize": 10,
   "identificacion": "0912345678",
   "solicitudId": "texto libre (GUID o parte)",
-  "estadoId": 2,
-  "entidadId": 5,
-  "tipoId": 1,
+  "estadoId": "guid",
+  "entidadId": "guid",
+  "tipoId": "guid",
   "fechaInicio": "2026-01-05T05:00:00.000Z",
   "fechaFin": "2026-01-20T05:00:00.000Z",
   "UsuarioEntidadId": 7,
@@ -120,16 +118,16 @@ Respuesta: envoltura con `datos` paginado. Cada elemento de `data`:
     "usuario": "", "fechaIngreso": "2026-03-10T15:30:00", "fechaVigencia": "",
     "ingresoGestorDocumental": 0, "signUuid": "", "docId": "", "urlFirma": "",
     "motivoRechazo": "", "solicitudValida": 1,
-    "estado":  { "id": 1, "descipcion": "Firmado" },
-    "entidad": { "id": 2, "descipcion": "Entidad" },
-    "tipo":    { "id": 1, "descipcion": "..." } ,
-    "detalles": [ { "id": "guid", "orden": 1, "email": "", "estado": { "id": 1, "descipcion": "" } } ]
+    "estado":  { "id": "guid", "descripcion": "Firmado" },
+    "entidad": { "id": "guid", "descripcion": "Entidad" },
+    "tipo":    { "id": "guid", "descripcion": "..." },
+    "detalles": [ { "id": "guid", "orden": 1, "email": "", "estado": { "id": "guid", "descripcion": "" } } ]
   }
 }
 ```
 
 `tipo` puede ser `null`. **Campos que la UI muestra** (columnas): `solicitudId` (ID), `solicitud.identificacion`,
-`solicitud.email`, `solicitud.entidad.descipcion`, `solicitud.estado.descipcion`, `solicitud.fechaIngreso`.
+`solicitud.email`, `solicitud.entidad.descripcion`, `solicitud.estado.descripcion`, `solicitud.fechaIngreso`.
 `solicitudId` es además el `guid` que se envía a `Documento/Descargar`. `estado` y `entidad` no pueden ser
 nulos (la plantilla los desreferencia). El resto de campos forman parte del contrato de transporte pero no se
 usan en pantalla.
@@ -144,8 +142,8 @@ Parámetro de consulta: `guid` (cadena). Respuesta:
     "solicitudId": "guid",
     "solicitud": {
       "id": "guid",
-      "estado":  { "id": 1, "descipcion": "..." },
-      "entidad": { "id": 2, "descipcion": "..." },
+      "estado":  { "id": "guid", "descripcion": "..." },
+      "entidad": { "id": "guid", "descripcion": "..." },
       "email": "", "celular": "", "fechaIngreso": "", "urlFirma": "",
       "parametros": { "CLAVE": "valor" }
     }
@@ -153,14 +151,14 @@ Parámetro de consulta: `guid` (cadena). Respuesta:
 }
 ```
 
-Campos usados por el diálogo de detalle: `datos.solicitud.id`, `.estado.descipcion`, `.entidad.descipcion`,
+Campos usados por el diálogo de detalle: `datos.solicitud.id`, `.estado.descripcion`, `.entidad.descripcion`,
 `.fechaIngreso` (se muestra tal cual) y `.urlFirma`. Si `datos` o `datos.solicitud` no existen, la UI muestra
 "Solicitud no encontrada". (Este endpoint solo lo usa el diálogo de detalle, ver `FUNCIONALIDADES_MIGRADAS.md`.)
 
 ### 3.3 `GET Estado/Buscar` y 3.4 `GET Entidad/Buscar`
 
-Sin parámetros. Respuesta: `{ "datos": [ { "id": 1, "descipcion": "texto" } ], "codigo": 200, "mensaje": "" }`.
-Se usan para llenar los selectores de la caja de filtros (etiqueta = `descipcion`, valor = `id`).
+Sin parámetros. Respuesta: `{ "datos": [ { "id": "guid", "descripcion": "texto" } ], "codigo": 200, "mensaje": "" }`.
+Se usan para llenar los selectores de la caja de filtros (etiqueta = `descripcion`, valor = `id`).
 
 ### 3.7 `GET Documento/Descargar?guid={guid}`
 
@@ -295,7 +293,7 @@ Parámetro de consulta `id`. Sin cuerpo.
 
 ### 6.6 `POST Grupo/AgregarEntidad` y 6.7 `DELETE Grupo/QuitarEntidad`
 
-Cuerpo JSON en ambos (en `DELETE` el cuerpo viaja en la petición): `{ "grupoId": 1, "entidadId": 2 }`.
+Cuerpo JSON en ambos (en `DELETE` el cuerpo viaja en la petición): `{ "grupoId": 1, "entidadId": "guid" }`.
 `AgregarEntidad` se usa tanto para asignar una entidad nueva como para **reactivar** (interruptor ON) una ya
 asignada; `QuitarEntidad` se usa al apagar el interruptor (la entidad sigue apareciendo en
 `Entidad/BuscarPorGrupo` con `conexionActiva = false`).
@@ -307,11 +305,11 @@ lógica que las entidades. `entidadUsuarioId` es el id del `UsuarioEntidad` (`id
 
 ### 6.10 `GET Entidad/BuscarPorGrupo?grupoId={id}`
 
-Respuesta `datos`: `[ { "entidadId": 1, "descripcion": "Entidad Uno", "conexionActiva": true } ]`.
+Respuesta `datos`: `[ { "entidadId": "guid", "descripcion": "Entidad Uno", "conexionActiva": true } ]`.
 
 ### 6.11 `GET Entidad/BuscarNoAsignadasPorGrupo?grupoId={id}`
 
-Respuesta `datos`: `[ { "id": 3, "descipcion": "Entidad Tres" } ]` (con el typo `descipcion`). Si `datos` no es
+Respuesta `datos`: `[ { "id": "guid", "descripcion": "Entidad Tres" } ]`. Si `datos` no es
 un arreglo se interpreta como lista vacía.
 
 ## 7. Operaciones de escritura: qué evalúa el frontend
@@ -319,3 +317,17 @@ un arreglo se interpreta como lista vacía.
 Para `Crear`, `Actualizar`, `Eliminar`, `Agregar*` y `Quitar*` el frontend **no lee el cuerpo de la
 respuesta**: considera éxito cualquier respuesta 2xx (se recomienda `{ "datos": null, "codigo": 200, "mensaje": "..." }`)
 y error cualquier otra, mostrando `message`/`mensaje` del cuerpo si existe.
+
+## 8. Nueva solicitud (API nativa, `/api/equisigner`)
+
+A diferencia de `/Gestion`, la API nativa **no usa la envoltura** `{ datos, codigo, mensaje }`: el éxito es el DTO directo y los
+errores son códigos HTTP reales con cuerpo `{ "mensaje": "...", "errores": [...]? }` (400 validación o regla de negocio, 404 no
+encontrado). El frontend muestra `mensaje` (ver `errorDetail`).
+
+### 8.1 `POST /api/equisigner/solicitud`
+
+Cuerpo: `{ "entidadId": "guid", "identificacion": "", "email": "", "celular": "", "codigo": "", "envioLink": 0|1, "emailNotificantes": "", "archivo": ["<pdf en base64>"] }`
+(`codigo` y `emailNotificantes` solo si no están vacíos; hasta 10 PDF de 20 MB). `entidadId` se elige del catálogo `Entidad/Buscar`.
+
+Respuesta **201**: la solicitud creada, p. ej. `{ "id": "guid", "estadoId": "guid", "entidadId": "guid", "identificacion": "", "email": "", "fechaVigencia": "...", "urlFirma": "..." }`.
+La pantalla usa `id`, `urlFirma`, `email` y `fechaVigencia`.

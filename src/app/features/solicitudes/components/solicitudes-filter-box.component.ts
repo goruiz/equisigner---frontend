@@ -12,12 +12,12 @@ import { SolicitudesService } from '../services/solicitudes.service';
 
 interface Opcion {
   label: string;
-  value: number;
+  value: string;
 }
 
-/** Convierte catálogos de la API (`descipcion`) en opciones de `p-select`. */
+/** Convierte catálogos de la API en opciones de `p-select`. */
 const toOpciones = (items: Catalogo[] | undefined | null): Opcion[] =>
-  items?.map((e) => ({ label: e.descipcion, value: e.id })) ?? [];
+  items?.map((e) => ({ label: e.descripcion, value: e.id })) ?? [];
 
 @Component({
   selector: 'app-solicitudes-filter-box',
@@ -42,8 +42,8 @@ export class SolicitudesFilterBoxComponent implements OnInit {
     solicitudId: new FormControl('', { nonNullable: true }),
     identificacion: new FormControl('', { nonNullable: true }),
     rangoFechas: new FormControl<Array<Date | null> | null>(null),
-    estadoId: new FormControl<number | null>(null),
-    entidadId: new FormControl<number | null>(null),
+    estadoId: new FormControl<string | null>(null),
+    entidadId: new FormControl<string | null>(null),
   });
 
   ngOnInit(): void {

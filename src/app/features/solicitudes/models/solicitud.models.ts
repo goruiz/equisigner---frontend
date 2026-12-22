@@ -43,9 +43,9 @@ export type PagedResultSolicitud = PagedResponse<SolicitudItem>;
 export interface SolicitudFiltros {
   identificacion?: string;
   solicitudId?: string;
-  estadoId?: number;
-  entidadId?: number;
-  tipoId?: number;
+  estadoId?: string;
+  entidadId?: string;
+  tipoId?: string;
   /** ISO 8601 (`Date.toISOString()`). */
   fechaInicio?: string;
   /** ISO 8601 (`Date.toISOString()`). */

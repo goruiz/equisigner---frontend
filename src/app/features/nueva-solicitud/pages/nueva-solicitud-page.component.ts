@@ -19,7 +19,7 @@ import { NuevaSolicitudService, archivoABase64 } from '../services/nueva-solicit
 
 interface Opcion {
   label: string;
-  value: number;
+  value: string;
 }
 
 /** Pantalla "Nueva solicitud": sube PDF y crea la solicitud de firma; luego permite firmar o copiar el enlace. */
@@ -78,12 +78,12 @@ interface Opcion {
               optionLabel="label"
               optionValue="value"
               placeholder="Seleccione una entidad"
-              formControlName="entidad"
+              formControlName="entidadId"
               [filter]="true"
               filterMatchMode="contains"
               appendTo="body"
             />
-            @if (invalido('entidad')) {
+            @if (invalido('entidadId')) {
               <small class="error">Seleccione una entidad.</small>
             }
           </div>
@@ -176,7 +176,7 @@ export class NuevaSolicitudPageComponent implements OnInit {
   protected readonly creada = signal<SolicitudCreada | null>(null);
 
   protected readonly form = new FormGroup({
-    entidad: new FormControl<number | null>(null, Validators.required),
+    entidadId: new FormControl<string | null>(null, Validators.required),
     identificacion: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.maxLength(20)],
@@ -197,7 +197,7 @@ export class NuevaSolicitudPageComponent implements OnInit {
   ngOnInit(): void {
     this.catalogos.getEntidades().subscribe({
       next: (resp) =>
-        this.entidades.set(resp?.datos?.map((e) => ({ label: e.descipcion, value: e.id })) ?? []),
+        this.entidades.set(resp?.datos?.map((e) => ({ label: e.descripcion, value: e.id })) ?? []),
       error: (err) =>
         this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
     });
@@ -228,7 +228,7 @@ export class NuevaSolicitudPageComponent implements OnInit {
     try {
       const v = this.form.getRawValue();
       const peticion: CrearSolicitudPeticion = {
-        entidad: v.entidad as number,
+        entidadId: v.entidadId as string,
         identificacion: v.identificacion.trim(),
         email: v.email.trim(),
         celular: v.celular.trim(),
@@ -239,14 +239,10 @@ export class NuevaSolicitudPageComponent implements OnInit {
       if (v.emailNotificantes.trim()) peticion.emailNotificantes = v.emailNotificantes.trim();
 
       this.servicio.crear(peticion).subscribe({
-        next: (resp) => {
+        next: (solicitud) => {
           this.enviando.set(false);
-          if (resp.codigo === 200 && resp.datos) {
-            this.creada.set(resp.datos);
-            this.notifications.success('Éxito', 'Solicitud creada');
-          } else {
-            this.notifications.error('Error', resp.mensaje ?? 'No se pudo crear la solicitud');
-          }
+          this.creada.set(solicitud);
+          this.notifications.success('Éxito', 'Solicitud creada');
         },
         error: (err) => {
           this.enviando.set(false);

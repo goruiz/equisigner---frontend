@@ -44,8 +44,8 @@ describe('SolicitudDetalleDialogComponent', () => {
         solicitudId: 'g-1',
         solicitud: {
           id: 'g-1',
-          estado: { id: 1, descipcion: 'Firmado' },
-          entidad: { id: 2, descipcion: 'Entidad Uno' },
+          estado: { id: 1, descripcion: 'Firmado' },
+          entidad: { id: 2, descripcion: 'Entidad Uno' },
           email: 'a@b.c',
           celular: '1',
           fechaIngreso: '2026-03-10',

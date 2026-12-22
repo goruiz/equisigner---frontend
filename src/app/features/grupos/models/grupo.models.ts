@@ -30,7 +30,7 @@ export interface GrupoActualizarRequest {
 
 export interface GrupoEntidadRequest {
   grupoId: number;
-  entidadId: number;
+  entidadId: string;
 }
 
 export interface GrupoUsuarioRequest {
@@ -39,14 +39,14 @@ export interface GrupoUsuarioRequest {
   entidadUsuarioId: number;
 }
 
-/** Entidad asignada a un grupo (`Entidad/BuscarPorGrupo`). Nótese `descripcion` bien escrito. */
+/** Entidad asignada a un grupo (`Entidad/BuscarPorGrupo`). */
 export interface EntidadDeGrupo {
-  entidadId: number;
+  entidadId: string;
   descripcion: string;
   conexionActiva: boolean;
 }
 
-/** Entidad disponible para asignar (`Entidad/BuscarNoAsignadasPorGrupo`), con el typo `descipcion`. */
+/** Entidad disponible para asignar (`Entidad/BuscarNoAsignadasPorGrupo`). */
 export type EntidadNoAsignada = Catalogo;
 
 /** Usuario asignado a un grupo (`UsuarioEntidad/BuscarPorGrupo`). */
@@ -71,17 +71,13 @@ export type GrupoDetalleResponse = ApiResponse<GrupoDetalle>;
 
 /** Fila de la tabla de entidades del diálogo. */
 export interface GrupoEntidadVM {
-  entidadId: number;
+  entidadId: string;
   descripcion: string;
   activo: boolean;
-  display: string;
 }
 
 /** Opción del selector de entidades no asignadas. */
-export interface EntidadOpcionVM extends Catalogo {
-  descripcion: string;
-  display: string;
-}
+export type EntidadOpcionVM = Catalogo;
 
 /** Fila de la tabla de usuarios del diálogo. */
 export interface GrupoUsuarioVM {

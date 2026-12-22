@@ -23,7 +23,7 @@ Pantalla que abre el firmante desde el enlace del correo. Diseño propio, mobile
 - Accesibilidad: foco visible, contraste AA, etiquetas, `aria-invalid`, estados con `role="status"/"alert"`, foco al título tras firmar, `prefers-reduced-motion`. La página añade `noindex` y `referrer: no-referrer`.
 
 ## Cómo se compone el enlace
-El backend guarda `Solicitud.UrlFirma = {base}{id}` al crear una solicitud individual (`POST /api/equisigner/solicitud`), donde `id` es el GUID de la solicitud y `base` es `Firma:UrlBasePaginaFirma` (config. del backend, p. ej. `https://firma.ejemplo.com/firmar/`) o, si está vacía, la `Url` de la credencial `EQUISIGNERFIRMASIMPLE`. Ese enlace se inserta en el correo en el marcador `[LINK]`. La ruta del frontend debe coincidir: `/firmar/:guid`. Las solicitudes masivas y maestras siguen usando las credenciales heredadas.
+El backend guarda `Solicitud.UrlFirma = {base}{id}` al crear una solicitud individual (`POST /api/equisigner/solicitud`), donde `id` es el GUID de la solicitud y `base` es `Firma:UrlBasePaginaFirma` (config. del backend, p. ej. `https://firma.ejemplo.com/firmar/`) o, si está vacía, la `Url` de la credencial `EQUISIGNERFIRMASIMPLE`. Ese enlace se inserta en el correo en el marcador `[LINK]`. La ruta del frontend debe coincidir: `/firmar/:guid`.
 
 ## Seguridad
 Sin autenticación (decisión del proyecto): el único secreto es el GUID del enlace (no adivinable) y la vigencia. Recomendado: límite de intentos, enlaces de un solo uso, verificación real del OTP, caducidad corta.

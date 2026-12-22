@@ -18,6 +18,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { ToolbarModule } from 'primeng/toolbar';
 import { forkJoin } from 'rxjs';
 import { errorDetail } from '../../../core/api/api-error';
+import { Catalogo } from '../../../shared/models/api.models';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 import { EstadoTagComponent } from '../../../shared/ui/estado-tag.component';
 import { ESTADO_OPTIONS } from '../../../shared/utils/table.utils';
@@ -123,26 +124,17 @@ export class GrupoEntidadesDialogComponent {
 
   private mapAsignadas(
     datos:
-      | ReadonlyArray<{ entidadId: number; descripcion: string; conexionActiva: boolean }>
+      | ReadonlyArray<{ entidadId: string; descripcion: string; conexionActiva: boolean }>
       | undefined,
   ): GrupoEntidadVM[] {
     return (datos ?? []).map((e) => ({
       entidadId: e.entidadId,
       descripcion: e.descripcion,
       activo: e.conexionActiva,
-      display: `${e.descripcion} - ${e.entidadId}`,
     }));
   }
 
-  private mapNoAsignadas(
-    datos: ReadonlyArray<{ id: number; descipcion: string }> | undefined,
-  ): EntidadOpcionVM[] {
-    return Array.isArray(datos)
-      ? datos.map((e) => ({
-          ...e,
-          descripcion: e.descipcion,
-          display: `${e.descipcion} - ${e.id}`,
-        }))
-      : [];
+  private mapNoAsignadas(datos: ReadonlyArray<Catalogo> | undefined): EntidadOpcionVM[] {
+    return Array.isArray(datos) ? [...datos] : [];
   }
 }

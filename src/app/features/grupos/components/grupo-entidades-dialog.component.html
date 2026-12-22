@@ -12,13 +12,13 @@
         <p-select
           inputId="entidad-select"
           [options]="entidadesNoAsignadas()"
-          optionLabel="display"
+          optionLabel="descripcion"
           [ngModel]="entidadSeleccionada()"
           (ngModelChange)="entidadSeleccionada.set($event)"
           placeholder="Seleccione entidad"
           appendTo="body"
           [filter]="true"
-          filterBy="display,descripcion,id"
+          filterBy="descripcion"
           [showClear]="true"
         />
       </div>
@@ -38,7 +38,7 @@
     [value]="entidades()"
     [paginator]="true"
     [rows]="10"
-    [globalFilterFields]="['descripcion', 'entidadId', 'display']"
+    [globalFilterFields]="['descripcion']"
   >
     <ng-template #caption>
       <div class="dialog-caption">
@@ -63,7 +63,6 @@
 
     <ng-template #header>
       <tr>
-        <th>ID</th>
         <th>Entidad</th>
         <th>Estado</th>
         <th>Asignación</th>
@@ -72,7 +71,6 @@
 
     <ng-template #body let-item>
       <tr>
-        <td>{{ item.entidadId }}</td>
         <td>{{ item.descripcion }}</td>
         <td><app-estado-tag [activo]="item.activo" /></td>
         <td>

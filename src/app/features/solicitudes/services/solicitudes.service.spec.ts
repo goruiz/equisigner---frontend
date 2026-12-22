@@ -18,7 +18,7 @@ describe('SolicitudesService', () => {
     service
       .getPaged(2, 20, {
         identificacion: '123',
-        estadoId: 3,
+        estadoId: '00000000-0000-0000-0000-000000000003',
         UsuarioEntidadId: 9,
         UsuarioEntidadEmail: 'a@b.c',
       })
@@ -29,7 +29,7 @@ describe('SolicitudesService', () => {
       page: 2,
       pageSize: 20,
       identificacion: '123',
-      estadoId: 3,
+      estadoId: '00000000-0000-0000-0000-000000000003',
       UsuarioEntidadId: 9,
       UsuarioEntidadEmail: 'a@b.c',
     });

@@ -18,6 +18,7 @@ describe('ShellComponent', () => {
     ) as HTMLAnchorElement[];
     expect(links.map((a) => [a.textContent?.trim(), a.getAttribute('href')])).toEqual([
       ['Consulta de Solicitudes', '/visualizador-solicitudes-equisigner'],
+      ['Nueva solicitud', '/nueva-solicitud-equisigner'],
       ['Usuarios Entidad', '/gestion-usuarios-entidad-equisigner'],
       ['Grupos', '/gestion-grupos-equisigner'],
     ]);

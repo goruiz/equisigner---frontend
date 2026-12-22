@@ -36,10 +36,10 @@ describe('SolicitudesPageComponent', () => {
   function flushCatalogos() {
     http
       .expectOne(`${TEST_API_URL}/Estado/Buscar`)
-      .flush(envelope([{ id: 1, descipcion: 'Firmado' }]));
+      .flush(envelope([{ id: '00000000-0000-0000-0000-000000000001', descripcion: 'Firmado' }]));
     http
       .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
-      .flush(envelope([{ id: 5, descipcion: 'Entidad Cinco' }]));
+      .flush(envelope([{ id: '00000000-0000-0000-0000-000000000005', descripcion: 'Entidad Cinco' }]));
   }
 
   beforeEach(async () => {

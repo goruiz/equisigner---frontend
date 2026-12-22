@@ -18,11 +18,15 @@ describe('GrupoEntidadesDialogComponent', () => {
   let http: HttpTestingController;
   const state = () => fixture.componentInstance as unknown as Internals;
 
+  const E1 = '00000000-0000-0000-0000-000000000001';
+  const E2 = '00000000-0000-0000-0000-000000000002';
+  const E3 = '00000000-0000-0000-0000-000000000003';
+
   const asignadas = envelope([
-    { entidadId: 1, descripcion: 'Entidad Uno', conexionActiva: true },
-    { entidadId: 2, descripcion: 'Entidad Dos', conexionActiva: false },
+    { entidadId: E1, descripcion: 'Entidad Uno', conexionActiva: true },
+    { entidadId: E2, descripcion: 'Entidad Dos', conexionActiva: false },
   ]);
-  const noAsignadas = envelope([{ id: 3, descipcion: 'Entidad Tres' }]);
+  const noAsignadas = envelope([{ id: E3, descripcion: 'Entidad Tres' }]);
 
   const params = (path: string) => {
     const req = http.expectOne((r) => r.url === `${TEST_API_URL}/${path}`);
@@ -59,20 +63,13 @@ describe('GrupoEntidadesDialogComponent', () => {
     http.expectNone(() => true);
   });
 
-  it('al abrir carga asignadas y no asignadas, mapeando descripcion/descipcion', async () => {
+  it('al abrir carga asignadas y no asignadas, con sus ids Guid', async () => {
     await abrir();
     expect(state().entidades()).toEqual([
-      { entidadId: 1, descripcion: 'Entidad Uno', activo: true, display: 'Entidad Uno - 1' },
-      { entidadId: 2, descripcion: 'Entidad Dos', activo: false, display: 'Entidad Dos - 2' },
+      { entidadId: E1, descripcion: 'Entidad Uno', activo: true },
+      { entidadId: E2, descripcion: 'Entidad Dos', activo: false },
     ]);
-    expect(state().entidadesNoAsignadas()).toEqual([
-      {
-        id: 3,
-        descipcion: 'Entidad Tres',
-        descripcion: 'Entidad Tres',
-        display: 'Entidad Tres - 3',
-      },
-    ]);
+    expect(state().entidadesNoAsignadas()).toEqual([{ id: E3, descripcion: 'Entidad Tres' }]);
   });
 
   it('agregar: POST AgregarEntidad con grupoId y entidadId y recarga ambas listas', async () => {
@@ -82,7 +79,7 @@ describe('GrupoEntidadesDialogComponent', () => {
 
     const req = http.expectOne(`${TEST_API_URL}/Grupo/AgregarEntidad`);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ grupoId: 10, entidadId: 3 });
+    expect(req.request.body).toEqual({ grupoId: 10, entidadId: E3 });
     req.flush(envelope(null));
     expect(state().entidadSeleccionada()).toBeNull();
     flushListas();
@@ -95,14 +92,14 @@ describe('GrupoEntidadesDialogComponent', () => {
     state().toggleEntidad(dos, true);
     const alta = http.expectOne(`${TEST_API_URL}/Grupo/AgregarEntidad`);
     expect(alta.request.method).toBe('POST');
-    expect(alta.request.body).toEqual({ grupoId: 10, entidadId: 2 });
+    expect(alta.request.body).toEqual({ grupoId: 10, entidadId: E2 });
     alta.flush(envelope(null));
     params('Entidad/BuscarPorGrupo').flush(asignadas);
 
     state().toggleEntidad(uno, false);
     const baja = http.expectOne(`${TEST_API_URL}/Grupo/QuitarEntidad`);
     expect(baja.request.method).toBe('DELETE');
-    expect(baja.request.body).toEqual({ grupoId: 10, entidadId: 1 });
+    expect(baja.request.body).toEqual({ grupoId: 10, entidadId: E1 });
     baja.flush(envelope(null));
     params('Entidad/BuscarPorGrupo').flush(asignadas);
   });

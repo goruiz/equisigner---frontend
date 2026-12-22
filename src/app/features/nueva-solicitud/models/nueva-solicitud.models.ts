@@ -1,6 +1,6 @@
-/** Cuerpo de `POST /api/equisigner/solicitud` (contrato heredado; `archivo` son PDF en Base64). */
+/** Cuerpo de `POST /api/equisigner/solicitud` (`entidadId` es un Guid; `archivo` son PDF en Base64). */
 export interface CrearSolicitudPeticion {
-  entidad: number;
+  entidadId: string;
   identificacion: string;
   email: string;
   celular: string;
@@ -10,19 +10,15 @@ export interface CrearSolicitudPeticion {
   archivo: string[];
 }
 
-/** Solicitud creada (subconjunto de la respuesta que usa la pantalla). */
+/**
+ * Solicitud creada: respuesta directa (HTTP 201) del endpoint. Los errores de validación o de negocio llegan
+ * como HTTP 400/404 con `{ mensaje, errores? }`.
+ */
 export interface SolicitudCreada {
   id: string;
   urlFirma: string | null;
   email: string | null;
   fechaVigencia: string;
-}
-
-/** Sobre de respuesta: HTTP 200 con `codigo` 200 (éxito) o 500 (regla de negocio/validación). */
-export interface CrearSolicitudRespuesta {
-  codigo: number;
-  mensaje: string | null;
-  datos: SolicitudCreada | null;
 }
 
 export const MAX_ARCHIVOS = 10;

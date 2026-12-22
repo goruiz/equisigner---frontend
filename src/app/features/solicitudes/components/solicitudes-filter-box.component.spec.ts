@@ -30,28 +30,28 @@ describe('SolicitudesFilterBoxComponent', () => {
     fixture.detectChanges();
     http.expectOne(`${TEST_API_URL}/Estado/Buscar`).flush(
       envelope([
-        { id: 1, descipcion: 'Pendiente' },
-        { id: 2, descipcion: 'Firmado' },
+        { id: '00000000-0000-0000-0000-000000000001', descripcion: 'Pendiente' },
+        { id: '00000000-0000-0000-0000-000000000002', descripcion: 'Firmado' },
       ]),
     );
     http
       .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
-      .flush(envelope([{ id: 10, descipcion: 'Entidad A' }]));
+      .flush(envelope([{ id: '00000000-0000-0000-0000-000000000010', descripcion: 'Entidad A' }]));
     await fixture.whenStable();
   });
 
   afterEach(() => http.verify());
 
-  it('carga los catálogos de estados y entidades mapeando `descipcion` a etiquetas', () => {
+  it('carga los catálogos de estados y entidades mapeando `descripcion` a etiquetas', () => {
     const state = component as unknown as {
-      estados: () => { label: string; value: number }[];
-      entidades: () => { label: string; value: number }[];
+      estados: () => { label: string; value: string }[];
+      entidades: () => { label: string; value: string }[];
     };
     expect(state.estados()).toEqual([
-      { label: 'Pendiente', value: 1 },
-      { label: 'Firmado', value: 2 },
+      { label: 'Pendiente', value: '00000000-0000-0000-0000-000000000001' },
+      { label: 'Firmado', value: '00000000-0000-0000-0000-000000000002' },
     ]);
-    expect(state.entidades()).toEqual([{ label: 'Entidad A', value: 10 }]);
+    expect(state.entidades()).toEqual([{ label: 'Entidad A', value: '00000000-0000-0000-0000-000000000010' }]);
   });
 
   it('Buscar sin datos emite un objeto vacío', () => {
@@ -60,20 +60,20 @@ describe('SolicitudesFilterBoxComponent', () => {
   });
 
   it('omite valores vacíos o en blanco y conserva los informados', () => {
-    form().patchValue({ solicitudId: '   ', identificacion: '0912', estadoId: 2, entidadId: null });
+    form().patchValue({ solicitudId: '   ', identificacion: '0912', estadoId: '00000000-0000-0000-0000-000000000002', entidadId: null });
     component.aplicar();
-    expect(emitted).toEqual([{ identificacion: '0912', estadoId: 2 }]);
+    expect(emitted).toEqual([{ identificacion: '0912', estadoId: '00000000-0000-0000-0000-000000000002' }]);
   });
 
   it('el rango de fechas se envía como ISO en fechaInicio y fechaFin', () => {
     const inicio = new Date(2026, 0, 5);
     const fin = new Date(2026, 0, 20);
-    form().patchValue({ rangoFechas: [inicio, fin], solicitudId: 'S-1', entidadId: 10 });
+    form().patchValue({ rangoFechas: [inicio, fin], solicitudId: 'S-1', entidadId: '00000000-0000-0000-0000-000000000010' });
     component.aplicar();
     expect(emitted).toEqual([
       {
         solicitudId: 'S-1',
-        entidadId: 10,
+        entidadId: '00000000-0000-0000-0000-000000000010',
         fechaInicio: inicio.toISOString(),
         fechaFin: fin.toISOString(),
       },
@@ -88,7 +88,7 @@ describe('SolicitudesFilterBoxComponent', () => {
   });
 
   it('Limpiar restablece el formulario y emite limpiarFiltros', () => {
-    form().patchValue({ identificacion: 'x', estadoId: 1, rangoFechas: [new Date(), new Date()] });
+    form().patchValue({ identificacion: 'x', estadoId: '00000000-0000-0000-0000-000000000001', rangoFechas: [new Date(), new Date()] });
     component.limpiar();
     expect(cleared).toBe(1);
     expect(form().getRawValue()).toEqual({
