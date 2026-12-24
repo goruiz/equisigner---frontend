@@ -6,11 +6,11 @@ import { esOtpValido, normalizarOtp } from '../utils/firma.utils';
   selector: 'app-firma-otp',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="otp">
-      <label for="firma-otp" class="otp__etiqueta">Código de verificación</label>
+    <div class="field">
+      <label for="firma-otp">Código de verificación</label>
       <input
         id="firma-otp"
-        class="otp__campo"
+        class="input input--otp"
         type="text"
         inputmode="numeric"
         autocomplete="one-time-code"
@@ -21,18 +21,14 @@ import { esOtpValido, normalizarOtp } from '../utils/firma.utils';
         (input)="alCambiar($event)"
         (blur)="tocado.set(true)"
       />
-      <p id="firma-otp-ayuda" class="otp__ayuda" [class.otp__ayuda--error]="mostrarError()">
-        {{ mostrarError() ? 'Ingrese el código de 4 a 8 dígitos.' : 'Ingrese el código de 4 a 8 dígitos que recibió.' }}
+      <p id="firma-otp-ayuda" [class]="mostrarError() ? 'field__error' : 'field__hint'">
+        {{
+          mostrarError()
+            ? 'Ingrese el código de 4 a 8 dígitos.'
+            : 'Ingrese el código de 4 a 8 dígitos que recibió.'
+        }}
       </p>
     </div>
-  `,
-  styles: `
-    .otp { display: grid; gap: .35rem; }
-    .otp__etiqueta { font-weight: 600; }
-    .otp__campo { font: inherit; font-size: 1.4rem; letter-spacing: .35em; padding: .65rem .8rem; border: 1px solid var(--firma-borde-fuerte); border-radius: .6rem; max-width: 14rem; background: #fff; color: inherit; }
-    .otp__campo[aria-invalid='true'] { border-color: var(--firma-error); }
-    .otp__ayuda { margin: 0; font-size: .85rem; color: var(--firma-suave); }
-    .otp__ayuda--error { color: var(--firma-error); }
   `,
 })
 export class FirmaOtpComponent {

@@ -15,7 +15,7 @@ describe('SolicitudDetalleDialogService', () => {
       SolicitudDetalleDialogComponent,
       expect.objectContaining({
         header: 'Detalle de Solicitud: g-9',
-        width: '50%',
+        styleClass: 'dialog--md',
         data: { guid: 'g-9', parametros: { IDFIRMA: 'g-9' } },
       }),
     );

@@ -30,13 +30,9 @@ import { GruposService } from '../services/grupos.service';
       <app-page-header
         title="Grupos"
         subtitle="Agrupe entidades y usuarios: un Visualizador solo ve las solicitudes de las entidades de sus grupos."
-        icon="pi pi-sitemap"
       >
         <p-button label="Nuevo grupo" icon="pi pi-plus" (onClick)="nuevo()" />
       </app-page-header>
-
-      <app-grupo-entidades-dialog [grupo]="grupoEntidades()" (closed)="grupoEntidades.set(null)" />
-      <app-grupo-usuarios-dialog [grupo]="grupoUsuarios()" (closed)="grupoUsuarios.set(null)" />
 
       <section class="card card--flush" aria-label="Listado de grupos">
         <app-grupos-table
@@ -46,20 +42,23 @@ import { GruposService } from '../services/grupos.service';
           (manageUsers)="grupoUsuarios.set($event)"
         />
       </section>
-
-      <p-dialog
-        [header]="idGrupo() ? 'Editar grupo' : 'Nuevo grupo'"
-        [visible]="displayModal()"
-        (visibleChange)="!$event && cerrarModal()"
-        [modal]="true"
-        [draggable]="false"
-        [style]="{ width: '30rem', maxWidth: '95vw' }"
-      >
-        @if (displayModal()) {
-          <app-grupo-form [idGrupo]="idGrupo()" (closed)="cerrarModal()" />
-        }
-      </p-dialog>
     </div>
+
+    <app-grupo-entidades-dialog [grupo]="grupoEntidades()" (closed)="grupoEntidades.set(null)" />
+    <app-grupo-usuarios-dialog [grupo]="grupoUsuarios()" (closed)="grupoUsuarios.set(null)" />
+
+    <p-dialog
+      [header]="idGrupo() ? 'Editar grupo' : 'Nuevo grupo'"
+      [visible]="displayModal()"
+      (visibleChange)="!$event && cerrarModal()"
+      [modal]="true"
+      [draggable]="false"
+      styleClass="dialog--sm"
+    >
+      @if (displayModal()) {
+        <app-grupo-form [idGrupo]="idGrupo()" (closed)="cerrarModal()" />
+      }
+    </p-dialog>
   `,
 })
 export class GruposPageComponent {

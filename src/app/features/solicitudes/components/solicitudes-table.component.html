@@ -1,5 +1,4 @@
 <p-table
-  styleClass="p-datatable-sm"
   [value]="items()"
   [lazy]="true"
   [lazyLoadOnInit]="false"
@@ -27,7 +26,7 @@
 
   <ng-template #body let-row>
     <tr>
-      <td class="cell-id" [attr.title]="row.solicitudId">{{ row.solicitudId }}</td>
+      <td class="table-id" [attr.title]="row.solicitudId">{{ row.solicitudId }}</td>
       <td class="table-primary">{{ row.solicitud.identificacion }}</td>
       <td class="table-muted">{{ row.solicitud.email }}</td>
       <td>{{ row.solicitud.entidad.descripcion }}</td>

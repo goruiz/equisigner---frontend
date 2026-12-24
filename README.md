@@ -1,7 +1,7 @@
 # Equisigner - Frontend
 
 Aplicación Angular 21 independiente para consultar solicitudes de firma electrónica (Equisigner) y gestionar
-usuarios con permiso de visualización y grupos de entidades. Usa PrimeNG 21 (tema Lara personalizado), standalone
+usuarios con permiso de visualización y grupos de entidades. Usa PrimeNG 21 (tema Aura personalizado; ver [docs/SISTEMA_DE_DISENO.md](docs/SISTEMA_DE_DISENO.md)), standalone
 components, signals y detección de cambios `OnPush` (sin zone.js).
 
 Documentación:

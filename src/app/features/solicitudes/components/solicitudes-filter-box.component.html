@@ -1,5 +1,5 @@
-<form class="filters" [formGroup]="form" (ngSubmit)="aplicar()">
-  <div class="filters__grid">
+<form [formGroup]="form" (ngSubmit)="aplicar()" class="stack">
+  <div class="form-grid">
     <div class="field">
       <label for="f-solicitud">Solicitud ID</label>
       <input
@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <div class="filters__actions">
+  <div class="actions actions--end">
     <p-button
       type="button"
       label="Limpiar"

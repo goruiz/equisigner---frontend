@@ -23,50 +23,57 @@ import { describirErrorFirma } from '../utils/firma.utils';
   selector: 'app-firma-visor-pdf',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="visor" [attr.aria-label]="titulo()">
+    <section class="viewer" [attr.aria-label]="titulo()">
       @if (documentos().length > 1) {
-        <div class="visor__selector" role="group" aria-label="Documentos">
+        <div class="segmented" role="group" aria-label="Documentos">
           @for (doc of documentos(); track doc.id; let i = $index) {
-            <button type="button" class="visor__tab" [attr.aria-pressed]="i === indice()" (click)="indice.set(i)">
+            <button
+              type="button"
+              class="segmented__item"
+              [attr.aria-pressed]="i === indice()"
+              (click)="indice.set(i)"
+            >
               Documento {{ i + 1 }}
             </button>
           }
         </div>
       }
-      <div class="visor__marco">
+      <div class="viewer__frame">
         @if (cargando()) {
-          <p class="visor__estado" role="status"><span class="spinner" aria-hidden="true"></span> Cargando documento…</p>
+          <p class="viewer__status" role="status">
+            <span class="spinner" aria-hidden="true"></span> Cargando documento…
+          </p>
         } @else if (error()) {
-          <div class="visor__estado" role="alert">
+          <div class="viewer__status" role="alert">
             <p>{{ error() }}</p>
-            <button type="button" class="btn btn--secundario" (click)="recargar()">Reintentar</button>
+            <button type="button" class="btn btn--secondary" (click)="recargar()">
+              Reintentar
+            </button>
           </div>
         } @else if (urlSegura()) {
-          <object class="visor__objeto" [data]="urlSegura()" type="application/pdf" [attr.aria-label]="titulo()">
-            <p class="visor__estado">Su navegador no puede mostrar el PDF aquí. Use “Abrir documento” o “Descargar PDF”.</p>
+          <object
+            class="viewer__object"
+            [data]="urlSegura()"
+            type="application/pdf"
+            [attr.aria-label]="titulo()"
+          >
+            <p class="viewer__status">
+              Su navegador no puede mostrar el PDF aquí. Use “Abrir documento” o “Descargar PDF”.
+            </p>
           </object>
         }
       </div>
       @if (urlSegura(); as url) {
-        <div class="visor__acciones">
-          <a class="btn btn--secundario" [href]="url" target="_blank" rel="noopener">Abrir documento</a>
-          <a class="btn btn--secundario" [href]="url" [attr.download]="nombreArchivo()">Descargar PDF</a>
+        <div class="actions">
+          <a class="btn btn--secondary" [href]="url" target="_blank" rel="noopener"
+            ><i class="pi pi-external-link" aria-hidden="true"></i> Abrir documento</a
+          >
+          <a class="btn btn--secondary" [href]="url" [attr.download]="nombreArchivo()"
+            ><i class="pi pi-download" aria-hidden="true"></i> Descargar PDF</a
+          >
         </div>
       }
     </section>
-  `,
-  styles: `
-    .visor { display: grid; gap: .6rem; }
-    .visor__selector { display: flex; gap: .4rem; flex-wrap: wrap; }
-    .visor__tab { font: inherit; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--firma-borde-fuerte); background: #fff; cursor: pointer; min-height: 2.5rem; }
-    .visor__tab[aria-pressed='true'] { background: var(--firma-acento); border-color: var(--firma-acento); color: #fff; }
-    .visor__marco { border: 1px solid var(--firma-borde); border-radius: var(--firma-radio); background: #e2e8f0; min-height: 22rem; height: 65vh; max-height: 46rem; overflow: hidden; display: grid; }
-    .visor__objeto { width: 100%; height: 100%; border: 0; }
-    .visor__estado { place-self: center; text-align: center; padding: 1rem; margin: 0; }
-    .visor__acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
-    .spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--firma-borde-fuerte); border-top-color: var(--firma-acento); border-radius: 50%; vertical-align: -.15rem; animation: giro .8s linear infinite; }
-    @keyframes giro { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
   `,
 })
 export class FirmaVisorPdfComponent {

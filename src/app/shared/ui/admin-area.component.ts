@@ -18,32 +18,21 @@ import { EmptyStateComponent } from './empty-state.component';
       @if (isAdmin()) {
         <router-outlet />
       } @else {
-        <div class="card card--pad page" role="alert">
-          <app-empty-state
-            icon="pi pi-lock"
-            title="Necesita ser un administrador para usar esta vista"
-            text="Su usuario no tiene permisos de administración. Si cree que es un error, solicite el acceso a un administrador."
-          >
-            <a class="back-link" routerLink="/visualizador-solicitudes-equisigner">
-              <i class="pi pi-arrow-left"></i> Volver a Consulta de Solicitudes
-            </a>
-          </app-empty-state>
+        <div class="page page--narrow">
+          <div class="card card--pad" role="alert">
+            <app-empty-state
+              icon="pi pi-lock"
+              tone="warn"
+              title="Necesita ser un administrador para usar esta vista"
+              text="Su usuario no tiene permisos de administración. Si cree que es un error, solicite el acceso a un administrador."
+            >
+              <a class="link" routerLink="/visualizador-solicitudes-equisigner">
+                <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver a Consulta de Solicitudes
+              </a>
+            </app-empty-state>
+          </div>
         </div>
       }
-    }
-  `,
-  styles: `
-    .back-link {
-      margin-top: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 600;
-      color: var(--p-primary-color);
-      text-decoration: none;
-    }
-    .back-link:hover {
-      text-decoration: underline;
     }
   `,
 })

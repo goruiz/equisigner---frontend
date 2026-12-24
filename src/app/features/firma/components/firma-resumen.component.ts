@@ -7,35 +7,36 @@ import { formatearFecha, vigenciaRestante } from '../utils/firma.utils';
   selector: 'app-firma-resumen',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="resumen" aria-labelledby="resumen-titulo">
-      <h2 id="resumen-titulo" class="resumen__titulo">{{ solicitud().entidad || 'Documento para firmar' }}</h2>
-      <dl class="resumen__lista">
+    <section class="card card--pad" aria-labelledby="resumen-titulo">
+      <h2 id="resumen-titulo" class="card__title">
+        {{ solicitud().entidad || 'Documento para firmar' }}
+      </h2>
+      <dl class="detail-list">
         @if (solicitud().nombreFirmante) {
-          <div><dt>Firmante</dt><dd>{{ solicitud().nombreFirmante }}</dd></div>
+          <div>
+            <dt>Firmante</dt>
+            <dd>{{ solicitud().nombreFirmante }}</dd>
+          </div>
         }
-        <div><dt>Identificación</dt><dd>{{ solicitud().identificacionEnmascarada }}</dd></div>
-        <div><dt>Correo</dt><dd>{{ solicitud().emailEnmascarado }}</dd></div>
+        <div>
+          <dt>Identificación</dt>
+          <dd>{{ solicitud().identificacionEnmascarada }}</dd>
+        </div>
+        <div>
+          <dt>Correo</dt>
+          <dd>{{ solicitud().emailEnmascarado }}</dd>
+        </div>
         <div>
           <dt>Vigente hasta</dt>
           <dd>
             {{ vigencia() }}
             @if (restante()) {
-              <span class="resumen__chip">{{ restante() }}</span>
+              <span class="badge badge--warn">{{ restante() }}</span>
             }
           </dd>
         </div>
       </dl>
     </section>
-  `,
-  styles: `
-    .resumen { background: var(--firma-card); border: 1px solid var(--firma-borde); border-radius: var(--firma-radio); padding: 1rem 1.1rem; }
-    .resumen__titulo { margin: 0 0 .75rem; font-size: 1.15rem; line-height: 1.3; }
-    .resumen__lista { margin: 0; display: grid; gap: .6rem; grid-template-columns: 1fr; }
-    .resumen__lista div { display: flex; flex-direction: column; gap: .1rem; }
-    dt { font-size: .78rem; letter-spacing: .02em; text-transform: uppercase; color: var(--firma-suave); }
-    dd { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
-    .resumen__chip { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border-radius: 999px; background: var(--firma-aviso-fondo); color: var(--firma-aviso-texto); font-size: .8rem; }
-    @media (min-width: 640px) { .resumen__lista { grid-template-columns: 1fr 1fr; } }
   `,
 })
 export class FirmaResumenComponent {

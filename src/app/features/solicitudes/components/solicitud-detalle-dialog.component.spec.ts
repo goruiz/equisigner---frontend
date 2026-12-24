@@ -19,6 +19,14 @@ describe('SolicitudDetalleDialogComponent', () => {
   }
 
   const text = (f: { nativeElement: HTMLElement }) => f.nativeElement.textContent ?? '';
+  /** Pares término → valor de las listas de detalle (`<dt>`/`<dd>`). */
+  const datos = (f: { nativeElement: HTMLElement }) =>
+    Object.fromEntries(
+      [...f.nativeElement.querySelectorAll('dl > div')].map((d) => [
+        d.querySelector('dt')?.textContent?.trim(),
+        d.querySelector('dd')?.textContent?.trim(),
+      ]),
+    );
   const GUID_URL = `${TEST_API_URL}/Solicitud/Buscar/Unico/Guid`;
 
   afterEach(() => http.verify());
@@ -57,14 +65,15 @@ describe('SolicitudDetalleDialogComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const t = text(fixture);
-    expect(t).toContain('Agente: Agente X');
-    expect(t).toContain('Póliza: P-9');
-    expect(t).toContain('Estado: Firmado');
-    expect(t).toContain('Entidad: Entidad Uno');
-    expect(t).toContain('Fecha Ingreso: 2026-03-10');
-    expect(t).toContain('URL Firma: https://firma.example/x');
-    expect(t).not.toContain('Cargando');
+    expect(datos(fixture)).toMatchObject({
+      Agente: 'Agente X',
+      Póliza: 'P-9',
+      Estado: 'Firmado',
+      Entidad: 'Entidad Uno',
+      'Fecha Ingreso': '2026-03-10',
+      'URL Firma': 'https://firma.example/x',
+    });
+    expect(text(fixture)).not.toContain('Cargando');
   });
 
   it('muestra "Solicitud no encontrada" si la API no devuelve solicitud', async () => {

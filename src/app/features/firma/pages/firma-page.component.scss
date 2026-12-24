@@ -1,0 +1,35 @@
+// Composición de la página pública de firma. Todo lo demás (tarjetas, botones, avisos…) es del sistema de diseño global.
+.sign {
+  min-height: 100vh;
+  background: var(--eq-bg);
+
+  &__bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--eq-space-3);
+    padding: var(--eq-space-3) var(--eq-space-4);
+    background: var(--eq-surface);
+    border-bottom: 1px solid var(--eq-border);
+  }
+
+  &__content {
+    display: grid;
+    gap: var(--eq-space-5);
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: var(--eq-space-6) var(--eq-space-4) var(--eq-space-4);
+  }
+
+  &__footer {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: var(--eq-space-4) var(--eq-space-4) var(--eq-space-8);
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+    text-align: center;
+  }
+}

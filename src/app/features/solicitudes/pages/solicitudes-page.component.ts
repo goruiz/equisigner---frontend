@@ -25,7 +25,6 @@ import { SolicitudFiltros } from '../models/solicitud.models';
       <app-page-header
         title="Consulta de Solicitudes"
         subtitle="Busque solicitudes de firma, revise su estado y descargue los documentos."
-        icon="pi pi-search"
       >
         <p-button
           label="Nueva solicitud"

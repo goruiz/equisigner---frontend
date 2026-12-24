@@ -14,6 +14,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { errorDetail } from '../../../core/api/api-error';
+import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 import { UsuarioEntidadActualizar, UsuarioEntidadCrear } from '../models/usuario-entidad.models';
 import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
@@ -25,10 +26,16 @@ interface PermisoOpcion {
 
 @Component({
   selector: 'app-usuario-form',
-  imports: [ReactiveFormsModule, InputTextModule, SelectModule, ButtonModule, ToggleSwitchModule],
+  imports: [
+    ReactiveFormsModule,
+    InputTextModule,
+    SelectModule,
+    ButtonModule,
+    ToggleSwitchModule,
+    FieldErrorComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './usuario-form.component.html',
-  styleUrl: '../../../shared/ui/form-layout.scss',
 })
 export class UsuarioFormComponent implements OnInit {
   private readonly service = inject(UsuariosEntidadService);

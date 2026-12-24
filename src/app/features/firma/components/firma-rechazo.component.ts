@@ -6,34 +6,44 @@ import { MOTIVO_MAXIMO } from '../utils/firma.utils';
   selector: 'app-firma-rechazo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="rechazo" aria-labelledby="rechazo-titulo">
-      <h3 id="rechazo-titulo" class="rechazo__titulo">Rechazar la solicitud</h3>
-      <p class="rechazo__texto">Indique el motivo. Al confirmar, la solicitud quedará rechazada y no podrá firmarla después.</p>
-      <label for="rechazo-motivo" class="rechazo__etiqueta">Motivo del rechazo</label>
-      <textarea
-        id="rechazo-motivo"
-        class="rechazo__campo"
-        rows="3"
-        [attr.maxlength]="maximo"
-        [value]="motivo()"
-        (input)="motivo.set($any($event.target).value)"
-      ></textarea>
-      <p class="rechazo__contador" aria-live="polite">{{ restantes() }} caracteres disponibles</p>
-      <div class="rechazo__acciones">
-        <button type="button" class="btn btn--peligro" [disabled]="!valido() || enviando()" (click)="confirmar.emit(motivo().trim())">
+    <section class="panel panel--danger stack" aria-labelledby="rechazo-titulo">
+      <h3 id="rechazo-titulo" class="panel__title">Rechazar la solicitud</h3>
+      <p class="text-muted">
+        Indique el motivo. Al confirmar, la solicitud quedará rechazada y no podrá firmarla después.
+      </p>
+      <div class="field">
+        <label for="rechazo-motivo">Motivo del rechazo</label>
+        <textarea
+          id="rechazo-motivo"
+          class="input"
+          rows="3"
+          [attr.maxlength]="maximo"
+          [value]="motivo()"
+          (input)="motivo.set($any($event.target).value)"
+        ></textarea>
+        <small class="field__hint" aria-live="polite"
+          >{{ restantes() }} caracteres disponibles</small
+        >
+      </div>
+      <div class="actions">
+        <button
+          type="button"
+          class="btn btn--danger"
+          [disabled]="!valido() || enviando()"
+          (click)="confirmar.emit(motivo().trim())"
+        >
           {{ enviando() ? 'Rechazando…' : 'Confirmar rechazo' }}
         </button>
-        <button type="button" class="btn btn--secundario" [disabled]="enviando()" (click)="cancelar.emit()">Cancelar</button>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="enviando()"
+          (click)="cancelar.emit()"
+        >
+          Cancelar
+        </button>
       </div>
     </section>
-  `,
-  styles: `
-    .rechazo { border: 1px solid var(--firma-error-borde); background: var(--firma-error-fondo); border-radius: var(--firma-radio); padding: 1rem; display: grid; gap: .5rem; }
-    .rechazo__titulo { margin: 0; font-size: 1.05rem; }
-    .rechazo__texto, .rechazo__contador { margin: 0; font-size: .9rem; color: var(--firma-suave); }
-    .rechazo__etiqueta { font-weight: 600; }
-    .rechazo__campo { font: inherit; padding: .6rem .7rem; border: 1px solid var(--firma-borde-fuerte); border-radius: .6rem; resize: vertical; width: 100%; box-sizing: border-box; }
-    .rechazo__acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .25rem; }
   `,
 })
 export class FirmaRechazoComponent {

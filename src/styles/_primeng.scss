@@ -1,0 +1,74 @@
+@use 'mixins' as m;
+
+// Ajustes sobre PrimeNG que los tokens del preset no pueden expresar (ver `equisigner.preset.ts`).
+// Los colores, radios y espaciados de los componentes ya llegan del preset; aquí solo hay estructura.
+
+// ───── Tablas ─────
+.p-datatable {
+  // Cabeceras compactas en versalitas: la jerarquía la marca el cuerpo, no la cabecera.
+  .p-datatable-thead > tr > th {
+    font-size: var(--eq-text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  // La segunda fila de cabecera aloja los filtros de columna: texto normal y fondo de tarjeta.
+  .p-datatable-thead > tr:not(:first-child) > th {
+    font-size: var(--eq-text-sm);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    background: var(--eq-surface);
+
+    :is(.p-inputtext, .p-select) {
+      width: 100%;
+    }
+  }
+
+  // En pantallas estrechas la tabla se desplaza horizontalmente dentro de su contenedor.
+  .p-datatable-table-container {
+    overflow-x: auto;
+  }
+}
+
+// ───── Controles: misma tipografía y altura (input, select, selector de fechas y botón) ─────
+:is(.p-inputtext, .p-textarea, .p-select-label, .p-datepicker-input) {
+  font-size: var(--eq-text-md);
+  line-height: 1.25;
+}
+
+.p-button {
+  font-size: var(--eq-text-md);
+}
+
+// ───── Campos inválidos ─────
+// PrimeNG solo marca el error con `[invalid]`; con formularios reactivos basta el estado del control.
+:is(.p-inputtext, .p-select).ng-invalid.ng-touched {
+  border-color: var(--p-form-field-invalid-border-color);
+}
+
+// ───── Diálogos: tamaños estándar (se aplican con `styleClass`) ─────
+.p-dialog {
+  max-width: 95vw;
+
+  &.dialog--sm {
+    width: 30rem;
+  }
+
+  &.dialog--md {
+    width: 36rem;
+  }
+
+  &.dialog--lg {
+    width: 56rem;
+  }
+}
+
+// ───── Botones de icono en filas de tabla ─────
+.table-actions .p-button {
+  color: var(--eq-text-muted);
+
+  &.p-button-danger {
+    color: var(--eq-danger);
+  }
+}

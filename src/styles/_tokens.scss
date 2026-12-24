@@ -1,0 +1,113 @@
+// ═════════════════════════════════════════════════════════════════════════════
+//  TOKENS DE DISEÑO — única fuente de verdad visual de Equisigner.
+//
+//  · Paleta de marca y escala de neutros: `src/app/core/theme/equisigner.preset.ts`
+//    (PrimeNG las publica como `--p-primary-*` y `--p-surface-*`).
+//  · Todo lo demás (tipografía, espaciado, forma, sombras, tonos de estado, layout) vive aquí.
+//
+//  Los componentes y estilos NUNCA deben usar colores, radios ni tamaños literales: solo `var(--eq-*)`.
+//  Cambiar un valor aquí (o en el preset) se propaga a toda la aplicación, PrimeNG incluido.
+// ═════════════════════════════════════════════════════════════════════════════
+
+@use 'sass:list';
+
+// Tono de estado → (paleta de PrimeNG que lo respalda, tinte del texto). Cambiar un tono es una línea.
+// El ámbar necesita el tinte 800 para alcanzar contraste AA con texto pequeño.
+$tones: (
+  success: (
+    green,
+    700,
+  ),
+  warn: (
+    amber,
+    800,
+  ),
+  danger: (
+    red,
+    700,
+  ),
+  info: (
+    sky,
+    700,
+  ),
+);
+
+:root {
+  // ───── Tipografía ─────
+  --eq-font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --eq-text-xs: 0.75rem;
+  --eq-text-sm: 0.8125rem;
+  --eq-text-md: 0.9375rem; // cuerpo
+  --eq-text-lg: 1.0625rem;
+  --eq-text-xl: 1.25rem;
+  --eq-text-2xl: 1.625rem;
+  --eq-leading: 1.55;
+
+  // ───── Espaciado (escala de 4 px) ─────
+  --eq-space-1: 0.25rem;
+  --eq-space-2: 0.5rem;
+  --eq-space-3: 0.75rem;
+  --eq-space-4: 1rem;
+  --eq-space-5: 1.25rem;
+  --eq-space-6: 1.5rem;
+  --eq-space-8: 2rem;
+  --eq-space-10: 2.5rem;
+
+  // ───── Forma ─────
+  --eq-radius-xs: 0.25rem;
+  --eq-radius-sm: 0.5rem;
+  --eq-radius-md: 0.625rem; // controles: botones, campos
+  --eq-radius-lg: 0.875rem; // tarjetas
+  --eq-radius-xl: 1.25rem; // diálogos
+  --eq-radius-full: 999px;
+
+  // ───── Color: superficies y texto ─────
+  --eq-bg: var(--p-surface-50);
+  --eq-surface: var(--p-surface-0);
+  --eq-surface-sunken: var(--p-surface-50); // bloques hundidos dentro de una tarjeta
+  --eq-surface-hover: var(--p-surface-100);
+  --eq-border: var(--p-surface-200);
+  --eq-border-strong: var(--p-surface-300);
+  --eq-text: var(--p-surface-900);
+  --eq-text-muted: var(--p-surface-600);
+  --eq-text-subtle: var(--p-surface-500);
+
+  // ───── Color: marca ─────
+  --eq-brand: var(--p-primary-color);
+  --eq-brand-hover: var(--p-primary-hover-color);
+  --eq-brand-soft: var(--p-primary-50);
+  --eq-brand-border: var(--p-primary-200);
+  --eq-brand-ink: var(--p-primary-700); // texto de marca sobre fondo claro
+  --eq-on-brand: var(--p-primary-contrast-color);
+
+  // ───── Color: tonos de estado (neutral, a mano; marca, arriba; el resto, desde $tones) ─────
+  --eq-neutral: var(--p-surface-500);
+  --eq-neutral-soft: var(--p-surface-100);
+  --eq-neutral-border: var(--p-surface-200);
+  --eq-neutral-ink: var(--p-surface-700);
+
+  @each $tone, $spec in $tones {
+    $palette: list.nth($spec, 1);
+    --eq-#{$tone}: var(--p-#{$palette}-600);
+    --eq-#{$tone}-soft: var(--p-#{$palette}-50);
+    --eq-#{$tone}-border: var(--p-#{$palette}-200);
+    --eq-#{$tone}-ink: var(--p-#{$palette}-#{list.nth($spec, 2)});
+  }
+
+  // ───── Elevación ─────
+  --eq-shadow-xs: 0 1px 2px rgb(16 24 22 / 5%);
+  --eq-shadow-sm: 0 1px 2px rgb(16 24 22 / 6%), 0 2px 8px rgb(16 24 22 / 5%);
+
+  // ───── Movimiento ─────
+  --eq-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --eq-duration: 150ms;
+
+  // ───── Layout ─────
+  --eq-sidebar-w: 16.5rem;
+  --eq-topbar-h: 3.75rem;
+  --eq-bottomnav-h: 4.25rem;
+  --eq-content-max: 76rem;
+  // Desplazamiento de los elementos `sticky` inferiores (p. ej. sobre la barra de navegación móvil).
+  --eq-sticky-offset: 0px;
+}

@@ -1,35 +1,79 @@
-@if (infoMensaje(); as info) {
-  <section class="bloque">
-    <h3><i class="pi pi-envelope"></i> Información del Mensaje</h3>
-    <p class="fila"><strong>ID Solicitud:</strong> {{ info.guid }}</p>
-    <p class="fila"><strong>Agente:</strong> {{ info.agente }}</p>
-    <p class="fila"><strong>Nombres:</strong> {{ info.nombres }}</p>
-    <p class="fila"><strong>Póliza:</strong> {{ info.poliza }}</p>
-    <p class="fila"><strong>Endoso:</strong> {{ info.endoso }}</p>
-    <p class="fila"><strong>Ramo:</strong> {{ info.ramo }}</p>
-  </section>
-}
+<div class="stack">
+  @if (infoMensaje(); as info) {
+    <section class="panel">
+      <h3 class="panel__title">
+        <i class="pi pi-envelope" aria-hidden="true"></i> Información del Mensaje
+      </h3>
+      <dl class="detail-list">
+        <div>
+          <dt>ID Solicitud</dt>
+          <dd class="mono">{{ info.guid }}</dd>
+        </div>
+        <div>
+          <dt>Agente</dt>
+          <dd>{{ info.agente }}</dd>
+        </div>
+        <div>
+          <dt>Nombres</dt>
+          <dd>{{ info.nombres }}</dd>
+        </div>
+        <div>
+          <dt>Póliza</dt>
+          <dd>{{ info.poliza }}</dd>
+        </div>
+        <div>
+          <dt>Endoso</dt>
+          <dd>{{ info.endoso }}</dd>
+        </div>
+        <div>
+          <dt>Ramo</dt>
+          <dd>{{ info.ramo }}</dd>
+        </div>
+      </dl>
+    </section>
+  }
 
-@if (loading()) {
-  <div class="estado" role="status">
-    <i class="pi pi-spin pi-spinner"></i>
-    <h2>Cargando información de la solicitud...</h2>
-  </div>
-}
+  @if (loading()) {
+    <div class="empty-state" role="status">
+      <span class="empty-state__icon" aria-hidden="true"
+        ><i class="pi pi-spin pi-spinner"></i
+      ></span>
+      <h2 class="empty-state__title">Cargando información de la solicitud...</h2>
+    </div>
+  }
 
-@if (!loading() && error(); as mensaje) {
-  <div class="estado estado--error" role="alert">
-    <i class="pi pi-exclamation-triangle"></i>
-    <h2>{{ mensaje }}</h2>
-  </div>
-}
+  @if (!loading() && error(); as mensaje) {
+    <div class="empty-state empty-state--danger" role="alert">
+      <span class="empty-state__icon" aria-hidden="true"
+        ><i class="pi pi-exclamation-triangle"></i
+      ></span>
+      <h2 class="empty-state__title">{{ mensaje }}</h2>
+    </div>
+  }
 
-@if (!loading() && solicitud(); as sol) {
-  <section class="bloque">
-    <h3><i class="pi pi-file"></i> Información de la Solicitud</h3>
-    <p class="fila"><strong>Estado:</strong> {{ sol.estado }}</p>
-    <p class="fila"><strong>Entidad:</strong> {{ sol.entidad }}</p>
-    <p class="fila"><strong>Fecha Ingreso:</strong> {{ sol.fechaIngreso }}</p>
-    <p class="fila"><strong>URL Firma:</strong> {{ sol.urlFirma }}</p>
-  </section>
-}
+  @if (!loading() && solicitud(); as sol) {
+    <section class="panel">
+      <h3 class="panel__title">
+        <i class="pi pi-file" aria-hidden="true"></i> Información de la Solicitud
+      </h3>
+      <dl class="detail-list">
+        <div>
+          <dt>Estado</dt>
+          <dd>{{ sol.estado }}</dd>
+        </div>
+        <div>
+          <dt>Entidad</dt>
+          <dd>{{ sol.entidad }}</dd>
+        </div>
+        <div>
+          <dt>Fecha Ingreso</dt>
+          <dd>{{ sol.fechaIngreso }}</dd>
+        </div>
+        <div>
+          <dt>URL Firma</dt>
+          <dd class="mono">{{ sol.urlFirma }}</dd>
+        </div>
+      </dl>
+    </section>
+  }
+</div>

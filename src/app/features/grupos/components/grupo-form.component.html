@@ -1,6 +1,6 @@
-<form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
-  <div class="form-field">
-    <label for="grupo-nombre">Nombre *</label>
+<form class="stack" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <div class="field">
+    <label for="grupo-nombre">Nombre <span class="field__req">*</span></label>
     <input
       id="grupo-nombre"
       pInputText
@@ -9,16 +9,14 @@
       autocomplete="off"
     />
     @if (form.controls.nombreGrupo.invalid && form.controls.nombreGrupo.touched) {
-      <small class="form-error"
-        ><i class="pi pi-exclamation-circle"></i> Ingrese el nombre del grupo.</small
-      >
+      <app-field-error>Ingrese el nombre del grupo.</app-field-error>
     }
   </div>
 
-  <div class="form-switch">
-    <span class="form-switch__text">
-      <label class="form-switch__title" for="grupo-activo">Estado</label>
-      <span class="form-switch__hint">
+  <div class="panel switch-row">
+    <span class="switch-row__text">
+      <label class="switch-row__title" for="grupo-activo">Estado</label>
+      <span class="switch-row__hint">
         {{
           form.controls.estaActivo.value
             ? 'Activo: el grupo aplica sus permisos.'
@@ -29,7 +27,7 @@
     <p-toggleswitch inputId="grupo-activo" formControlName="estaActivo" />
   </div>
 
-  <div class="form-actions">
+  <div class="actions actions--end actions--divided">
     <p-button
       type="button"
       label="Cancelar"

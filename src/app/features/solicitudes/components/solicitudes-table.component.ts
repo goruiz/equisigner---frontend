@@ -37,17 +37,6 @@ import { SolicitudesService } from '../services/solicitudes.service';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './solicitudes-table.component.html',
-  styles: `
-    .cell-id {
-      max-width: 9rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-      font-size: 0.8125rem;
-      color: var(--eq-muted);
-    }
-  `,
 })
 export class SolicitudesTableComponent {
   private readonly solicitudes = inject(SolicitudesService);

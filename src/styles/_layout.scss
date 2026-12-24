@@ -1,0 +1,90 @@
+@use 'mixins' as m;
+
+// Contenedor de página: ancho máximo centrado y ritmo vertical uniforme.
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-5);
+  width: 100%;
+  max-width: var(--eq-content-max);
+  margin-inline: auto;
+
+  &--narrow {
+    max-width: 52rem;
+  }
+}
+
+// Cabecera de pantalla: título, subtítulo y acciones principales.
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--eq-space-4);
+
+  &__text {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--eq-text-2xl);
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    max-width: 44rem;
+    margin-top: var(--eq-space-1);
+    color: var(--eq-text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--eq-space-2);
+  }
+
+  @include m.down(m.$bp-md) {
+    &__title {
+      font-size: var(--eq-text-xl);
+    }
+
+    // Acciones apiladas a todo el ancho.
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    &__actions .p-button {
+      width: 100%;
+    }
+  }
+}
+
+// Marca (logotipo + nombre): barra lateral, barra superior móvil y página de firma.
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eq-space-3);
+  color: var(--eq-brand-ink);
+  text-decoration: none;
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--eq-radius-md);
+    background: linear-gradient(135deg, var(--p-primary-400), var(--eq-brand));
+    color: var(--eq-on-brand);
+    font-size: 1.05rem;
+    box-shadow: var(--eq-shadow-sm);
+  }
+
+  &__name {
+    font-size: var(--eq-text-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}

@@ -25,7 +25,6 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
       <app-page-header
         title="Usuarios Entidad"
         subtitle="Defina quién puede entrar y qué permiso tiene: Administrador (ve todo) o Visualizador (solo lo suyo)."
-        icon="pi pi-id-card"
       >
         <p-button label="Nuevo usuario" icon="pi pi-plus" (onClick)="nuevo()" />
       </app-page-header>
@@ -33,20 +32,20 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
       <section class="card card--flush" aria-label="Listado de usuarios">
         <app-usuarios-table (edit)="editar($event)" (remove)="confirmarEliminar($event)" />
       </section>
-
-      <p-dialog
-        [header]="idUsuario() ? 'Editar usuario' : 'Nuevo usuario'"
-        [visible]="displayModal()"
-        (visibleChange)="!$event && cerrarModal()"
-        [modal]="true"
-        [draggable]="false"
-        [style]="{ width: '36rem', maxWidth: '95vw' }"
-      >
-        @if (displayModal()) {
-          <app-usuario-form [idUsuario]="idUsuario()" (closed)="cerrarModal()" />
-        }
-      </p-dialog>
     </div>
+
+    <p-dialog
+      [header]="idUsuario() ? 'Editar usuario' : 'Nuevo usuario'"
+      [visible]="displayModal()"
+      (visibleChange)="!$event && cerrarModal()"
+      [modal]="true"
+      [draggable]="false"
+      styleClass="dialog--md"
+    >
+      @if (displayModal()) {
+        <app-usuario-form [idUsuario]="idUsuario()" (closed)="cerrarModal()" />
+      }
+    </p-dialog>
   `,
 })
 export class UsuariosEntidadPageComponent {

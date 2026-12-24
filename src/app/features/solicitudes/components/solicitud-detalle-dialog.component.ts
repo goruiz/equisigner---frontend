@@ -35,7 +35,6 @@ interface SolicitudVm {
   selector: 'app-solicitud-detalle-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './solicitud-detalle-dialog.component.html',
-  styleUrl: './solicitud-detalle-dialog.component.scss',
 })
 export class SolicitudDetalleDialogComponent implements OnInit {
   private readonly service = inject(SolicitudesService);

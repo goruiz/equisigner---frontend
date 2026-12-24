@@ -3,34 +3,46 @@
 
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<header class="topbar">
-  <a class="topbar__brand" routerLink="/" aria-label="Equisigner, ir al inicio">
-    <span class="topbar__logo" aria-hidden="true"><i class="pi pi-file-edit"></i></span>
-    <span class="topbar__name">Equisigner</span>
-  </a>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" aria-label="Equisigner, ir al inicio">
+      <span class="brand__logo" aria-hidden="true"><i class="pi pi-file-edit"></i></span>
+      <span class="brand__name">Equisigner</span>
+    </a>
 
-  <nav class="topbar__nav" aria-label="Navegación principal">
-    @for (item of navItems(); track item.path) {
-      <a class="topbar__link" [routerLink]="item.path" routerLinkActive="topbar__link--active">
-        <i [class]="item.icon" aria-hidden="true"></i>
-        <span>{{ item.label }}</span>
-      </a>
+    <nav class="sidenav" aria-label="Navegación principal">
+      @for (grupo of grupos(); track grupo.label) {
+        <div class="sidenav__group">
+          <span class="sidenav__label">{{ grupo.label }}</span>
+          @for (item of grupo.items; track item.path) {
+            <a
+              class="sidenav__link"
+              [routerLink]="item.path"
+              routerLinkActive="sidenav__link--active"
+              ariaCurrentWhenActive="page"
+            >
+              <i [class]="item.icon" aria-hidden="true"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          }
+        </div>
+      }
+    </nav>
+
+    @if (email) {
+      <div class="sidebar__user" [attr.title]="email">
+        <span class="sidebar__avatar" aria-hidden="true">{{ inicial }}</span>
+        <span class="sidebar__who">
+          <span class="sidebar__email">{{ email }}</span>
+          @if (rol(); as r) {
+            <span class="sidebar__role">{{ r }}</span>
+          }
+        </span>
+      </div>
     }
-  </nav>
+  </aside>
 
-  @if (email) {
-    <div class="topbar__user" [attr.title]="email">
-      <span class="topbar__avatar" aria-hidden="true">{{ inicial }}</span>
-      <span class="topbar__who">
-        <span class="topbar__email">{{ email }}</span>
-        @if (rol(); as r) {
-          <span class="topbar__role">{{ r }}</span>
-        }
-      </span>
-    </div>
-  }
-</header>
-
-<main class="content" id="contenido" tabindex="-1">
-  <router-outlet />
-</main>
+  <main class="content" id="contenido" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

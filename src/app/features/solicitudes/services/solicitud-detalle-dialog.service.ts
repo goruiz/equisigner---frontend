@@ -18,7 +18,7 @@ export class SolicitudDetalleDialogService {
     const data: SolicitudDetalleDialogData = { guid, parametros };
     return this.dialogs.open(SolicitudDetalleDialogComponent, {
       header: `Detalle de Solicitud: ${guid}`,
-      width: '50%',
+      styleClass: 'dialog--md',
       closable: true,
       data,
     });

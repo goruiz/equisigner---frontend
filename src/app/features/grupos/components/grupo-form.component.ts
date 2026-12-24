@@ -5,14 +5,20 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
 import { GruposService } from '../services/grupos.service';
 
 @Component({
   selector: 'app-grupo-form',
-  imports: [ReactiveFormsModule, InputTextModule, ButtonModule, ToggleSwitchModule],
+  imports: [
+    ReactiveFormsModule,
+    InputTextModule,
+    ButtonModule,
+    ToggleSwitchModule,
+    FieldErrorComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './grupo-form.component.html',
-  styleUrl: '../../../shared/ui/form-layout.scss',
 })
 export class GrupoFormComponent {
   private readonly service = inject(GruposService);

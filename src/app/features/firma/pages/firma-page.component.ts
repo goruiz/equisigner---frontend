@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -8,7 +15,6 @@ import { FirmaRechazoComponent } from '../components/firma-rechazo.component';
 import { FirmaResumenComponent } from '../components/firma-resumen.component';
 import { FirmaVisorPdfComponent } from '../components/firma-visor-pdf.component';
 import { FirmaFlowStore } from '../services/firma-flow.store';
-import { FirmaPageStyles } from './firma-page.styles';
 
 /**
  * Página pública de firma (`/firmar/:guid`). Mobile-first. El firmante se identifica solo por el Guid del enlace:
@@ -16,12 +22,17 @@ import { FirmaPageStyles } from './firma-page.styles';
  */
 @Component({
   selector: 'app-firma-page',
-  imports: [FirmaEstadoComponent, FirmaOtpComponent, FirmaRechazoComponent, FirmaResumenComponent, FirmaVisorPdfComponent],
+  imports: [
+    FirmaEstadoComponent,
+    FirmaOtpComponent,
+    FirmaRechazoComponent,
+    FirmaResumenComponent,
+    FirmaVisorPdfComponent,
+  ],
   providers: [FirmaFlowStore],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: FirmaPageStyles.encapsulation,
-  styles: FirmaPageStyles.css,
   templateUrl: './firma-page.component.html',
+  styleUrl: './firma-page.component.scss',
 })
 export class FirmaPageComponent implements OnInit {
   protected readonly store = inject(FirmaFlowStore);

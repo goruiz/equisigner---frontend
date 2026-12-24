@@ -15,7 +15,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { ToolbarModule } from 'primeng/toolbar';
 import { forkJoin } from 'rxjs';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
@@ -41,14 +40,12 @@ import { GruposService } from '../services/grupos.service';
     SelectModule,
     ButtonModule,
     ToggleSwitchModule,
-    ToolbarModule,
     InputTextModule,
     EstadoTagComponent,
     EmptyStateComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './grupo-usuarios-dialog.component.html',
-  styleUrl: './grupo-dialog.shared.scss',
 })
 export class GrupoUsuariosDialogComponent {
   private readonly service = inject(GruposService);

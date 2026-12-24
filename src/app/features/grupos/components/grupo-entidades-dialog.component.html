@@ -4,16 +4,16 @@
   (visibleChange)="!$event && closed.emit()"
   [modal]="true"
   [draggable]="false"
-  [style]="{ width: '56rem', maxWidth: '95vw' }"
+  styleClass="dialog--lg"
 >
-  <p class="dialog-help">
-    Agregue las entidades cuyas solicitudes podrán ver los usuarios de este grupo. Use el
-    interruptor de cada fila para activar o desactivar la asignación.
-  </p>
+  <div class="stack">
+    <p class="text-muted">
+      Agregue las entidades cuyas solicitudes podrán ver los usuarios de este grupo. Use el
+      interruptor de cada fila para activar o desactivar la asignación.
+    </p>
 
-  <p-toolbar>
-    <div class="dialog-toolbar">
-      <div class="dialog-toolbar__field">
+    <div class="panel toolbar">
+      <div class="field">
         <label for="entidad-select">Entidad</label>
         <p-select
           inputId="entidad-select"
@@ -36,69 +36,70 @@
         (onClick)="agregarEntidad()"
       />
     </div>
-  </p-toolbar>
 
-  <p-table
-    #dt
-    [value]="entidades()"
-    [paginator]="true"
-    [rows]="10"
-    [globalFilterFields]="['descripcion']"
-  >
-    <ng-template #caption>
-      <div class="dialog-caption">
-        <span class="dialog-caption__search">
-          <i class="pi pi-search"></i>
-          <input
-            pInputText
-            type="text"
-            placeholder="Buscar entidad..."
-            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+    <p-table
+      #dt
+      [value]="entidades()"
+      [paginator]="true"
+      [rows]="10"
+      [globalFilterFields]="['descripcion']"
+    >
+      <ng-template #caption>
+        <div class="toolbar">
+          <span class="search-input">
+            <i class="pi pi-search" aria-hidden="true"></i>
+            <input
+              pInputText
+              type="text"
+              placeholder="Buscar entidad..."
+              aria-label="Buscar entidad"
+              (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+            />
+          </span>
+
+          <p-select
+            [options]="estadoOptions"
+            placeholder="Estado"
+            [showClear]="true"
+            appendTo="body"
+            (onChange)="dt.filter($event.value, 'activo', 'equals')"
           />
-        </span>
+        </div>
+      </ng-template>
 
-        <p-select
-          [options]="estadoOptions"
-          placeholder="Estado"
-          [showClear]="true"
-          appendTo="body"
-          (onChange)="dt.filter($event.value, 'activo', 'equals')"
-        />
-      </div>
-    </ng-template>
+      <ng-template #header>
+        <tr>
+          <th>Entidad</th>
+          <th>Estado</th>
+          <th>Asignación</th>
+        </tr>
+      </ng-template>
 
-    <ng-template #header>
-      <tr>
-        <th>Entidad</th>
-        <th>Estado</th>
-        <th>Asignación</th>
-      </tr>
-    </ng-template>
+      <ng-template #body let-item>
+        <tr>
+          <td class="table-primary">{{ item.descripcion }}</td>
+          <td><app-estado-tag [activo]="item.activo" /></td>
+          <td>
+            <p-toggleswitch
+              [ngModel]="item.activo"
+              [ariaLabel]="'Asignación de ' + item.descripcion"
+              (onChange)="toggleEntidad(item, $event.checked)"
+            />
+          </td>
+        </tr>
+      </ng-template>
 
-    <ng-template #body let-item>
-      <tr>
-        <td class="table-primary">{{ item.descripcion }}</td>
-        <td><app-estado-tag [activo]="item.activo" /></td>
-        <td>
-          <p-toggleswitch
-            [ngModel]="item.activo"
-            [ariaLabel]="'Asignación de ' + item.descripcion"
-            (onChange)="toggleEntidad(item, $event.checked)"
-          />
-        </td>
-      </tr>
-    </ng-template>
-
-    <ng-template #emptymessage>
-      <tr>
-        <td colspan="3">
-          <app-empty-state
-            icon="pi pi-sitemap"
-            title="Este grupo aún no tiene entidades"
-            text="Seleccione una entidad arriba y pulse «Agregar»."
-          />
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="3">
+            <app-empty-state
+              icon="pi pi-sitemap"
+              title="Este grupo aún no tiene entidades"
+              text="Seleccione una entidad arriba y pulse «Agregar»."
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
 </p-dialog>

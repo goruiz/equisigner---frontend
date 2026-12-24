@@ -1,0 +1,27 @@
+// Puntos de ruptura y mixins compartidos. Los componentes con estilos propios los importan con
+// `@use '../../styles/mixins' as m;`. Las media queries no admiten variables CSS, por eso viven aquí.
+$bp-sm: 40rem; // 640 px  · móvil grande
+$bp-md: 48rem; // 768 px  · tablet
+$bp-lg: 64rem; // 1024 px · escritorio (aparece la barra lateral)
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.0625rem)) {
+    @content;
+  }
+}
+
+// Define las variables locales de un tono de estado; las consumen badge, alert, empty-state y panel.
+@mixin tone($name) {
+  --tone: var(--eq-#{$name});
+  --tone-soft: var(--eq-#{$name}-soft);
+  --tone-border: var(--eq-#{$name}-border);
+  --tone-ink: var(--eq-#{$name}-ink);
+}
+
+$tones: (success, warn, danger, info, neutral, brand);

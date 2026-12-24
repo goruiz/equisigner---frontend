@@ -7,6 +7,7 @@ import { SelectModule } from 'primeng/select';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { errorDetail } from '../../../core/api/api-error';
 import { NotificationService } from '../../../shared/notifications/notification.service';
+import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
 import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
 import { SolicitudesService } from '../../solicitudes/services/solicitudes.service';
 import {
@@ -32,10 +33,10 @@ interface Opcion {
     SelectModule,
     ToggleSwitchModule,
     PageHeaderComponent,
+    FieldErrorComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nueva-solicitud-page.component.html',
-  styleUrl: './nueva-solicitud-page.component.scss',
 })
 export class NuevaSolicitudPageComponent implements OnInit {
   private readonly servicio = inject(NuevaSolicitudService);

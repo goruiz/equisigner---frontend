@@ -24,7 +24,6 @@ const toOpciones = (items: Catalogo[] | undefined | null): Opcion[] =>
   imports: [ReactiveFormsModule, ButtonModule, InputTextModule, DatePickerModule, SelectModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './solicitudes-filter-box.component.html',
-  styleUrl: './solicitudes-filter-box.component.scss',
 })
 export class SolicitudesFilterBoxComponent implements OnInit {
   private readonly solicitudes = inject(SolicitudesService);

@@ -17,11 +17,19 @@ interface NavItem {
   label: string;
   icon: string;
   path: string;
+}
+
+interface NavGroup {
+  label: string;
+  items: readonly NavItem[];
   /** Solo se ofrece a administradores. */
   admin?: boolean;
 }
 
-/** Shell: barra superior con marca, navegación entre pantallas, usuario actual y el toast/confirmación globales. */
+/**
+ * Shell: barra lateral (en móvil, barra superior + navegación inferior) con la marca, la navegación por
+ * secciones, el usuario actual y el toast/confirmación globales.
+ */
 @Component({
   selector: 'app-shell',
   imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastModule, ConfirmDialogModule],
@@ -45,24 +53,34 @@ export class ShellComponent implements OnInit {
     return admin === null ? '' : admin ? 'Administrador' : 'Visualizador';
   });
 
-  private readonly todos: readonly NavItem[] = [
+  private readonly todos: readonly NavGroup[] = [
     {
-      label: 'Consulta de Solicitudes',
-      icon: 'pi pi-search',
-      path: '/visualizador-solicitudes-equisigner',
+      label: 'Solicitudes',
+      items: [
+        {
+          label: 'Consulta de Solicitudes',
+          icon: 'pi pi-search',
+          path: '/visualizador-solicitudes-equisigner',
+        },
+        { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-equisigner' },
+      ],
     },
-    { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-equisigner' },
     {
-      label: 'Usuarios Entidad',
-      icon: 'pi pi-id-card',
-      path: '/gestion-usuarios-entidad-equisigner',
+      label: 'Administración',
       admin: true,
+      items: [
+        {
+          label: 'Usuarios Entidad',
+          icon: 'pi pi-id-card',
+          path: '/gestion-usuarios-entidad-equisigner',
+        },
+        { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-equisigner' },
+      ],
     },
-    { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-equisigner', admin: true },
   ];
 
-  protected readonly navItems = computed(() =>
-    this.esAdmin() === false ? this.todos.filter((i) => !i.admin) : this.todos,
+  protected readonly grupos = computed(() =>
+    this.esAdmin() === false ? this.todos.filter((g) => !g.admin) : this.todos,
   );
 
   ngOnInit(): void {

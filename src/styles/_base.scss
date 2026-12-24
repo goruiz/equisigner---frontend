@@ -1,0 +1,132 @@
+// Reinicio, tipografía base y utilidades mínimas.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--eq-font-sans);
+  font-size: var(--eq-text-md);
+  line-height: var(--eq-leading);
+  color: var(--eq-text);
+  background: var(--eq-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--eq-brand-ink);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--eq-brand-soft);
+  color: var(--eq-brand-ink);
+}
+
+// Foco visible y coherente en todo lo que no sea un componente de PrimeNG (estos usan su propio anillo,
+// configurado con los mismos valores en el preset).
+:focus-visible {
+  outline: 2px solid var(--eq-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// PrimeIcons fija `font-size: 1rem` en cada icono; los contenedores de icono controlan su tamaño con su propio `font-size`.
+:is(.brand__logo, [class$='__icon']) > .pi {
+  font-size: inherit;
+}
+
+// ───── Utilidades ─────
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-muted {
+  color: var(--eq-text-muted);
+}
+
+.text-sm {
+  font-size: var(--eq-text-sm);
+}
+
+.mono {
+  font-family: var(--eq-font-mono);
+  font-size: 0.875em;
+}
+
+.break-all {
+  overflow-wrap: anywhere;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-4);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eq-space-2);
+  font-weight: 600;
+  color: var(--eq-brand-ink);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

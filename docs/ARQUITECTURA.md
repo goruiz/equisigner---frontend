@@ -3,9 +3,9 @@
 ## Visión general
 
 SPA Angular 21 sin zone.js (change detection por signals/eventos), con componentes standalone y rutas
-con carga diferida. UI con PrimeNG 21 y tema Lara (`@primeuix/themes`) con la paleta verde corporativa del portal
-de origen. No hay librería de utilidades CSS: los pocos estilos necesarios están en SCSS de cada componente
-(`shell`, caja de filtros, diálogos, formularios) y en `styles.scss`.
+con carga diferida. UI con PrimeNG 21 y tema Aura (`@primeuix/themes`) con la paleta verde corporativa del portal
+de origen. Los estilos están centralizados en un sistema de diseño (tokens + clases reutilizables, ver
+[`SISTEMA_DE_DISENO.md`](SISTEMA_DE_DISENO.md)); no hay librería de utilidades CSS.
 
 ```
 src/app
@@ -17,14 +17,14 @@ src/app
 │   ├── interceptors/error.interceptor.ts   normaliza errores HTTP a ApiError
 │   ├── user/current-user.service.ts  usuario actual (punto de integración SSO)
 │   ├── permissions/                  PermissionsService + modelos (admin / filtros de seguridad)
-│   └── theme/equisigner.preset.ts    preset Lara con la paleta corporativa
+│   └── theme/equisigner.preset.ts    preset Aura con la paleta corporativa (fuente de verdad junto a `src/styles/_tokens.scss`)
 ├── shared/
 │   ├── models/api.models.ts          ApiResponse, PagedData, Catalogo
 │   ├── notifications/notification.service.ts   toast único (clave 'alert', 5 s)
 │   ├── files/pdf-download.ts         base64 -> Blob -> descarga
 │   ├── utils/table.utils.ts          opciones de estado, página lazy, valor de filtro
-│   └── ui/                           EstadoTagComponent, AdminAreaComponent, form-layout.scss
-├── layout/shell.component.*          barra superior, navegación, <p-toast>, <router-outlet>
+│   └── ui/                           PageHeader, EmptyState, EstadoTag, SolicitudEstadoTag, FieldError, AdminArea
+├── layout/shell.component.*          barra lateral (móvil: barra superior + navegación inferior), <p-toast>, <router-outlet>
 └── features/
     ├── solicitudes/      models, services, components, pages, solicitudes.routes.ts
     ├── usuarios-entidad/ models, services, components, pages, usuarios-entidad.routes.ts
@@ -75,10 +75,10 @@ src/app
   `gestion-grupos-equisigner`) y se cargan de forma diferida.
 
 ### Estilos
-El origen usaba primeflex + tailwind 3 + el tema Sakai. Se dejó solo lo imprescindible: `primeicons`, el preset
-Lara con la paleta corporativa, las variables `--p-*` de color que el portal sobrescribía y SCSS local para
-disposición (flex/gap) de formularios, caja de filtros, diálogos y shell. La paleta `secondary` del preset
-original no es un token válido de PrimeNG 21 y no tenía efecto, por lo que no se migró.
+El origen usaba primeflex + tailwind 3 + el tema Sakai. Ahora: `primeicons`, tipografía Inter autoalojada, el preset
+Aura con la paleta corporativa y `src/styles/` (tokens CSS `--eq-*`, base, layout y biblioteca de componentes BEM).
+Los componentes no definen colores ni tamaños propios: consumen los tokens. Guía completa en
+[`SISTEMA_DE_DISENO.md`](SISTEMA_DE_DISENO.md).
 
 ### Pruebas
 Vitest vía `ng test`. `src/testing/test-providers.ts` ofrece un entorno de prueba (`TEST_API_URL`), HTTP simulado,

@@ -1,0 +1,768 @@
+@use 'mixins' as m;
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  BIBLIOTECA DE COMPONENTES — clases reutilizables (BEM) que consumen solo `var(--eq-*)`.
+//  Índice: tonos · tarjeta/panel · formularios · botones · acciones · avisos · insignias ·
+//          estado vacío · detalle · pasos · carga de archivos · selector segmentado · visor ·
+//          barras de herramientas · tablas · carga (spinner/skeleton)
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────── Tonos ─────────────────────────
+// Neutral por defecto (especificidad 0); cada modificador `--tone` lo sustituye.
+:where(.badge, .alert, .empty-state, .panel) {
+  @include m.tone(neutral);
+}
+
+@each $t in m.$tones {
+  .badge--#{$t},
+  .alert--#{$t},
+  .empty-state--#{$t},
+  .panel--#{$t} {
+    @include m.tone($t);
+  }
+}
+
+// ───────────────────────── Tarjeta y panel ─────────────────────────
+.card {
+  background: var(--eq-surface);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-lg);
+  box-shadow: var(--eq-shadow-xs);
+
+  &--pad {
+    padding: var(--eq-space-6);
+
+    @include m.down(m.$bp-sm) {
+      padding: var(--eq-space-4);
+    }
+  }
+
+  // La tabla ocupa toda la tarjeta; en pantallas estrechas se desplaza dentro de ella.
+  &--flush {
+    overflow: hidden;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--eq-space-2);
+    margin-bottom: var(--eq-space-4);
+    font-size: var(--eq-text-lg);
+  }
+}
+
+// Bloque hundido dentro de una tarjeta o diálogo (agrupa datos o controles relacionados).
+.panel {
+  padding: var(--eq-space-4) var(--eq-space-5);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-md);
+  background: var(--eq-surface-sunken);
+
+  &--danger {
+    border-color: var(--tone-border);
+    background: var(--tone-soft);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--eq-space-2);
+    margin-bottom: var(--eq-space-3);
+    font-size: var(--eq-text-md);
+
+    i {
+      color: var(--eq-brand);
+    }
+  }
+}
+
+// Dentro de un `.stack` el hueco lo marca el propio apilado: los títulos no suman margen propio.
+.stack > :is(.step-title, .panel__title) {
+  margin-bottom: 0;
+}
+
+// ───────────────────────── Formularios ─────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-2);
+  min-width: 0;
+
+  > label {
+    font-size: var(--eq-text-sm);
+    font-weight: 600;
+  }
+
+  &__hint {
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+  }
+
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    font-size: var(--eq-text-sm);
+    font-weight: 500;
+    color: var(--eq-danger-ink);
+
+    i {
+      margin-top: 0.15em;
+    }
+  }
+
+  &__req {
+    margin-left: 0.125rem;
+    color: var(--eq-danger);
+  }
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  // Los controles de PrimeNG ocupan siempre el ancho del campo.
+  :is(input.p-inputtext, textarea.p-textarea, .p-select, .p-datepicker, .p-inputnumber) {
+    width: 100%;
+  }
+}
+
+// Rejilla de campos: se adapta sola (filtros) o fija a N columnas (formularios largos).
+.form-grid {
+  display: grid;
+  gap: var(--eq-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.25rem), 1fr));
+
+  &--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include m.down(m.$bp-sm) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+// Fila con interruptor y explicación (estado activo/inactivo, enviar enlace por correo…).
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eq-space-4);
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__hint {
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+  }
+}
+
+// Campo de texto nativo (páginas sin PrimeNG): mismo aspecto que `pInputText`.
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  color: var(--eq-text);
+  background: var(--eq-surface);
+  border: 1px solid var(--eq-border-strong);
+  border-radius: var(--eq-radius-md);
+  transition: border-color var(--eq-duration) var(--eq-ease);
+
+  &:hover {
+    border-color: var(--p-surface-400);
+  }
+
+  &:focus-visible {
+    border-color: var(--eq-brand);
+    outline-offset: 0;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--eq-danger);
+  }
+
+  &--otp {
+    max-width: 15rem;
+    font-size: var(--eq-text-xl);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.35em;
+  }
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+// Casilla de confirmación en formato de tarjeta clicable.
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--eq-space-3);
+  padding: var(--eq-space-4);
+  background: var(--eq-surface);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--eq-duration) var(--eq-ease),
+    background var(--eq-duration) var(--eq-ease);
+
+  &:hover,
+  &:has(input:checked) {
+    border-color: var(--eq-brand-border);
+    background: var(--eq-brand-soft);
+  }
+
+  input {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.1rem;
+    accent-color: var(--eq-brand);
+  }
+}
+
+// ───────────────────────── Botones nativos ─────────────────────────
+// Para páginas que no usan PrimeNG (firma pública). Mismos colores y radios que `p-button`.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--eq-space-2);
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--eq-radius-md);
+  transition:
+    background var(--eq-duration) var(--eq-ease),
+    border-color var(--eq-duration) var(--eq-ease),
+    color var(--eq-duration) var(--eq-ease);
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--eq-brand);
+    color: var(--eq-on-brand);
+
+    &:hover:not(:disabled) {
+      background: var(--eq-brand-hover);
+    }
+  }
+
+  &--secondary {
+    background: var(--eq-surface);
+    color: var(--eq-text);
+    border-color: var(--eq-border-strong);
+
+    &:hover:not(:disabled) {
+      background: var(--eq-surface-hover);
+    }
+  }
+
+  &--danger {
+    background: var(--eq-danger);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: var(--eq-danger-ink);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--eq-text-muted);
+
+    &:hover:not(:disabled) {
+      background: var(--eq-surface-hover);
+      color: var(--eq-text);
+    }
+  }
+
+  &--ghost-danger {
+    background: transparent;
+    color: var(--eq-danger-ink);
+
+    &:hover:not(:disabled) {
+      background: var(--eq-danger-soft);
+    }
+  }
+
+  &--lg {
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--eq-text-lg);
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+// ───────────────────────── Barra de acciones ─────────────────────────
+// Agrupa botones. En móvil se apilan a todo el ancho (acción principal siempre a mano).
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eq-space-2);
+
+  // Diálogos y formularios: [Cancelar, Guardar] alineados a la derecha; en móvil, Guardar arriba.
+  &--end {
+    justify-content: flex-end;
+  }
+
+  &--center {
+    justify-content: center;
+  }
+
+  // Línea separadora sobre los botones del pie de un formulario.
+  &--divided {
+    margin-top: var(--eq-space-2);
+    padding-top: var(--eq-space-5);
+    border-top: 1px solid var(--eq-border);
+  }
+
+  // Siempre visible al pie de la pantalla (por encima de la barra de navegación móvil).
+  &--sticky {
+    position: sticky;
+    bottom: var(--eq-sticky-offset);
+    z-index: 5;
+    padding-block: var(--eq-space-3);
+    background: linear-gradient(to top, var(--eq-bg) 65%, transparent);
+  }
+
+  @include m.down(m.$bp-sm) {
+    flex-direction: column;
+    align-items: stretch;
+
+    &--end {
+      flex-direction: column-reverse;
+    }
+
+    .btn,
+    .p-button {
+      width: 100%;
+    }
+  }
+}
+
+// ───────────────────────── Aviso ─────────────────────────
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eq-space-3);
+  padding: var(--eq-space-3) var(--eq-space-4);
+  color: var(--tone-ink);
+  background: var(--tone-soft);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--eq-radius-md);
+
+  > p {
+    flex: 1 1 14rem;
+  }
+}
+
+// ───────────────────────── Insignia (estado) ─────────────────────────
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: var(--eq-text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--tone-ink);
+  background: var(--tone-soft);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--eq-radius-full);
+
+  // Punto de color: refuerza el estado sin depender solo del tono.
+  &--dot::before {
+    content: '';
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+}
+
+// ───────────────────────── Estado vacío / mensaje de estado ─────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--eq-space-2);
+  padding: var(--eq-space-10) var(--eq-space-4);
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: var(--eq-space-1);
+    font-size: 1.5rem;
+    color: var(--tone-ink);
+    background: var(--tone-soft);
+    border: 1px solid var(--tone-border);
+    border-radius: 50%;
+  }
+
+  &__title {
+    font-size: var(--eq-text-lg);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    // Recibe el foco por código al terminar una acción (lectores de pantalla): sin recuadro.
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__text {
+    max-width: 28rem;
+    color: var(--eq-text-muted);
+  }
+
+  // Contenido adicional bajo el mensaje (p. ej. el visor del documento firmado).
+  &__extra {
+    align-self: stretch;
+    margin-top: var(--eq-space-4);
+    text-align: left;
+  }
+
+  // Variante en tarjeta, para estados terminales de pantalla completa (firma pública).
+  &--card {
+    padding-inline: var(--eq-space-5);
+    background: var(--eq-surface);
+    border: 1px solid var(--eq-border);
+    border-radius: var(--eq-radius-lg);
+    box-shadow: var(--eq-shadow-xs);
+
+    .empty-state__title {
+      font-size: var(--eq-text-xl);
+    }
+  }
+}
+
+// ───────────────────────── Lista de detalle (término / valor) ─────────────────────────
+.detail-list {
+  display: grid;
+  gap: var(--eq-space-4) var(--eq-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+
+  > div {
+    min-width: 0;
+  }
+
+  dt {
+    font-size: var(--eq-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--eq-text-muted);
+  }
+
+  dd {
+    margin-top: 0.125rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ───────────────────────── Encabezado de paso numerado ─────────────────────────
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: var(--eq-space-3);
+  margin-bottom: var(--eq-space-4);
+  font-size: var(--eq-text-lg);
+
+  &__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: var(--eq-text-sm);
+    font-weight: 700;
+    color: var(--eq-on-brand);
+    background: var(--eq-brand);
+    border-radius: 50%;
+  }
+}
+
+// ───────────────────────── Carga de archivos ─────────────────────────
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--eq-space-1);
+  padding: var(--eq-space-8) var(--eq-space-4);
+  text-align: center;
+  cursor: pointer;
+  background: var(--eq-surface-sunken);
+  border: 2px dashed var(--eq-border-strong);
+  border-radius: var(--eq-radius-lg);
+  transition:
+    border-color var(--eq-duration) var(--eq-ease),
+    background var(--eq-duration) var(--eq-ease);
+
+  &:hover,
+  &:focus-within,
+  &--active {
+    background: var(--eq-brand-soft);
+    border-color: var(--eq-brand);
+  }
+
+  &--error {
+    border-color: var(--eq-danger);
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: var(--eq-space-1);
+    font-size: 1.4rem;
+    color: var(--eq-brand);
+    background: var(--eq-surface);
+    border-radius: 50%;
+    box-shadow: var(--eq-shadow-sm);
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__hint {
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+  }
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--eq-space-3);
+  padding: var(--eq-space-2) var(--eq-space-2) var(--eq-space-2) var(--eq-space-4);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-md);
+
+  &__icon {
+    font-size: 1.25rem;
+    color: var(--eq-danger);
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__size {
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+  }
+}
+
+// ───────────────────────── Selector segmentado ─────────────────────────
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--eq-space-1);
+  padding: var(--eq-space-1);
+  background: var(--eq-surface-hover);
+  border-radius: var(--eq-radius-md);
+
+  &__item {
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    font: inherit;
+    font-size: var(--eq-text-sm);
+    font-weight: 600;
+    color: var(--eq-text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--eq-radius-sm);
+
+    &[aria-pressed='true'] {
+      color: var(--eq-text);
+      background: var(--eq-surface);
+      box-shadow: var(--eq-shadow-xs);
+    }
+  }
+}
+
+// ───────────────────────── Visor de PDF ─────────────────────────
+.viewer {
+  display: grid;
+  gap: var(--eq-space-3);
+
+  &__frame {
+    display: grid;
+    height: 65vh;
+    min-height: 22rem;
+    max-height: 46rem;
+    overflow: hidden;
+    background: var(--p-surface-200);
+    border: 1px solid var(--eq-border);
+    border-radius: var(--eq-radius-lg);
+  }
+
+  &__object {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  &__status {
+    display: grid;
+    gap: var(--eq-space-3);
+    place-content: center;
+    justify-items: center;
+    padding: var(--eq-space-4);
+    text-align: center;
+  }
+}
+
+// ───────────────────────── Barra de herramientas y búsqueda ─────────────────────────
+// Fila de controles sobre una tabla o dentro de un diálogo (selector + botón, búsqueda + filtro).
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--eq-space-4);
+
+  > .field {
+    flex: 1 1 16rem;
+  }
+}
+
+.search-input {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  > i {
+    position: absolute;
+    left: 0.875rem;
+    color: var(--eq-text-subtle);
+    pointer-events: none;
+  }
+
+  > input {
+    width: 100%;
+    padding-left: 2.5rem;
+  }
+}
+
+// ───────────────────────── Tablas ─────────────────────────
+.table-primary {
+  font-weight: 600;
+}
+
+.table-muted {
+  color: var(--eq-text-muted);
+}
+
+.table-id {
+  max-width: 9rem;
+  overflow: hidden;
+  font-family: var(--eq-font-mono);
+  font-size: var(--eq-text-sm);
+  color: var(--eq-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--eq-space-1);
+  white-space: nowrap;
+}
+
+.col-actions {
+  text-align: right !important;
+}
+
+// ───────────────────────── Carga ─────────────────────────
+.spinner {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--eq-border-strong);
+  border-top-color: var(--eq-brand);
+  border-radius: 50%;
+  animation: eq-spin 0.8s linear infinite;
+}
+
+.skeleton {
+  height: 5rem;
+  background: linear-gradient(
+    90deg,
+    var(--eq-surface-hover),
+    var(--eq-surface-sunken),
+    var(--eq-surface-hover)
+  );
+  background-size: 200% 100%;
+  border-radius: var(--eq-radius-lg);
+  animation: eq-shimmer 1.4s ease infinite;
+
+  &--tall {
+    height: 14rem;
+  }
+}
+
+@keyframes eq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eq-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

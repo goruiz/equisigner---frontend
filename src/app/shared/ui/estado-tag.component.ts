@@ -1,15 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { TagModule } from 'primeng/tag';
 
-/** Etiqueta Activo/Inactivo reutilizada por las tablas. */
+/** Insignia Activo/Inactivo reutilizada por las tablas. «Inactivo» es neutro: no es un error. */
 @Component({
   selector: 'app-estado-tag',
-  imports: [TagModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<p-tag
-    [severity]="activo() ? 'success' : 'danger'"
-    [value]="activo() ? 'Activo' : 'Inactivo'"
-  />`,
+  template: `<span [class]="'badge badge--dot badge--' + (activo() ? 'success' : 'neutral')">{{
+    activo() ? 'Activo' : 'Inactivo'
+  }}</span>`,
 })
 export class EstadoTagComponent {
   readonly activo = input.required<boolean>();
