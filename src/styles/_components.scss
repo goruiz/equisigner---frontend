@@ -496,6 +496,11 @@ textarea.input {
   margin-bottom: var(--eq-space-4);
   font-size: var(--eq-text-lg);
 
+  // Recibe el foco por código al cambiar de paso: sin recuadro.
+  &:focus {
+    outline: none;
+  }
+
   &__num {
     display: grid;
     place-items: center;
@@ -507,6 +512,99 @@ textarea.input {
     color: var(--eq-on-brand);
     background: var(--eq-brand);
     border-radius: 50%;
+  }
+}
+
+// ───────────────────────── Indicador de pasos (asistente) ─────────────────────────
+// Lista de pasos con progreso. Los ya recorridos son botones que permiten volver atrás.
+.stepper {
+  display: flex;
+  gap: var(--eq-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    flex: 1;
+    min-width: 0;
+
+    // Línea de progreso bajo cada paso.
+    &::after {
+      content: '';
+      display: block;
+      height: 0.25rem;
+      margin-top: var(--eq-space-2);
+      background: var(--eq-border);
+      border-radius: var(--eq-radius-full);
+    }
+
+    &--done::after,
+    &--current::after {
+      background: var(--eq-brand);
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: var(--eq-space-2);
+    width: 100%;
+    padding: var(--eq-space-1) 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--eq-text-muted);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--eq-radius-sm);
+
+    &:enabled {
+      cursor: pointer;
+
+      &:hover .stepper__label {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    font-size: var(--eq-text-sm);
+    color: var(--eq-text-muted);
+    background: var(--eq-surface);
+    border: 1px solid var(--eq-border-strong);
+    border-radius: 50%;
+  }
+
+  &__item--current &__button {
+    color: var(--eq-text);
+  }
+
+  &__item--current &__num {
+    color: var(--eq-on-brand);
+    background: var(--eq-brand);
+    border-color: var(--eq-brand);
+  }
+
+  &__item--done &__num {
+    color: var(--eq-brand-ink);
+    background: var(--eq-brand-soft);
+    border-color: var(--eq-brand-border);
+  }
+
+  // En pantallas estrechas solo se rotula el paso actual.
+  @include m.down(m.$bp-sm) {
+    &__item:not(&__item--current) &__label {
+      display: none;
+    }
+
+    &__item--current {
+      flex: 3;
+    }
   }
 }
 

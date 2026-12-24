@@ -99,6 +99,25 @@ describe('UsuarioFormComponent', () => {
       expect(lastToast().summary).toBe('Formulario inválido');
     });
 
+    it('los nombres y apellidos solo admiten letras', async () => {
+      await create();
+      llenar();
+      form().patchValue({ nombres: 'Juan123' });
+      expect(form().controls['nombres'].errors).toHaveProperty('nombre');
+      form().patchValue({ nombres: 'María José', apellidos: "O'Connor-Pérez" });
+      expect(form().controls['nombres'].errors).toBeNull();
+      expect(form().controls['apellidos'].errors).toBeNull();
+    });
+
+    it('el correo exige dominio completo', async () => {
+      await create();
+      llenar();
+      form().patchValue({ email: 'usuario@correo' });
+      expect(form().controls['email'].valid).toBe(false);
+      form().patchValue({ email: 'usuario@correo.com' });
+      expect(form().controls['email'].valid).toBe(true);
+    });
+
     it('el permiso es obligatorio', async () => {
       await create();
       llenar();

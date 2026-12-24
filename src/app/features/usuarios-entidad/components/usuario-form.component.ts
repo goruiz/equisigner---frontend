@@ -15,9 +15,36 @@ import { SelectModule } from 'primeng/select';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { errorDetail } from '../../../core/api/api-error';
 import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
+import {
+  MensajesError,
+  Validadores,
+  mensajeError,
+} from '../../../shared/validators/form-validators';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 import { UsuarioEntidadActualizar, UsuarioEntidadCrear } from '../models/usuario-entidad.models';
 import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
+
+const NOMBRE = [Validators.required, Validadores.nombrePersona, Validators.maxLength(60)];
+
+const MENSAJES: Record<'nombres' | 'apellidos' | 'email' | 'permiso', MensajesError> = {
+  nombres: {
+    required: 'Ingrese los nombres.',
+    nombre: 'Use solo letras (sin números ni símbolos).',
+    maxlength: 'Máximo 60 caracteres.',
+  },
+  apellidos: {
+    required: 'Ingrese los apellidos.',
+    nombre: 'Use solo letras (sin números ni símbolos).',
+    maxlength: 'Máximo 60 caracteres.',
+  },
+  email: {
+    required: 'Ingrese el email.',
+    correo: 'Ingrese un email válido, p. ej. nombre@empresa.com.',
+    email: 'Ingrese un email válido, p. ej. nombre@empresa.com.',
+    maxlength: 'Máximo 200 caracteres.',
+  },
+  permiso: { required: 'Seleccione un permiso.' },
+};
 
 interface PermisoOpcion {
   label: string;
@@ -49,11 +76,16 @@ export class UsuarioFormComponent implements OnInit {
   protected readonly permisos = signal<PermisoOpcion[]>([]);
 
   protected readonly form = new FormGroup({
-    nombres: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    apellidos: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    nombres: new FormControl('', { nonNullable: true, validators: NOMBRE }),
+    apellidos: new FormControl('', { nonNullable: true, validators: NOMBRE }),
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [
+        Validators.required,
+        Validators.email,
+        Validadores.correo,
+        Validators.maxLength(200),
+      ],
     }),
     permisoVisualizacionId: new FormControl<number | null>(null, Validators.required),
     estaActivo: new FormControl(true, { nonNullable: true }),
@@ -68,6 +100,12 @@ export class UsuarioFormComponent implements OnInit {
         this.form.reset();
       }
     });
+  }
+
+  /** Mensaje de error del campo (solo tras tocarlo), o `null`. */
+  protected error(campo: 'nombres' | 'apellidos' | 'email' | 'permiso'): string | null {
+    const control = this.form.controls[campo === 'permiso' ? 'permisoVisualizacionId' : campo];
+    return control.touched ? mensajeError(control, MENSAJES[campo]) : null;
   }
 
   ngOnInit(): void {
@@ -95,7 +133,7 @@ export class UsuarioFormComponent implements OnInit {
       }
       this.actualizar(payload);
     } else {
-      this.crear(this.form.getRawValue() as UsuarioEntidadCrear);
+      this.crear(this.valoresLimpios() as UsuarioEntidadCrear);
     }
   }
 
@@ -141,11 +179,23 @@ export class UsuarioFormComponent implements OnInit {
     });
   }
 
+  /** Valores del formulario sin espacios sobrantes en los textos. */
+  private valoresLimpios() {
+    const v = this.form.getRawValue();
+    return {
+      ...v,
+      nombres: v.nombres.trim(),
+      apellidos: v.apellidos.trim(),
+      email: v.email.trim(),
+    };
+  }
+
   /** `id` más únicamente los campos modificados (dirty) por el usuario. */
   private buildUpdatePayload(id: number): UsuarioEntidadActualizar {
     const payload: Record<string, unknown> = { id };
     for (const [key, control] of Object.entries(this.form.controls)) {
-      if (control.dirty) payload[key] = control.value;
+      if (control.dirty)
+        payload[key] = typeof control.value === 'string' ? control.value.trim() : control.value;
     }
     return payload as UsuarioEntidadActualizar;
   }

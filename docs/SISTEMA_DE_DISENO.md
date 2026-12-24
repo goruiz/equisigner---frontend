@@ -47,7 +47,7 @@ Inter (variable, autoalojada con `@fontsource-variable/inter`: sin peticiones a 
 | Insignia | `.badge` + `--success/warn/danger/info/neutral/brand`, `--dot` | `<app-estado-tag>`, `<app-solicitud-estado-tag>` |
 | Estado vacío / mensaje | `.empty-state` + tono, `--card`, `__extra` | `<app-empty-state [tone]>` |
 | Detalle | `dl.detail-list` | Pares término/valor responsivos |
-| Pasos | `.step-title` (`__num`) | Encabezado numerado |
+| Pasos | `.step-title` (`__num`), `.stepper` (`__item--current/--done`, `__button`) | Encabezado numerado e indicador de progreso; los pasos hechos permiten volver atrás |
 | Archivos | `.dropzone`, `.file-list`, `.file-item` | |
 | Otros | `.segmented`, `.viewer`, `.toolbar`, `.search-input`, `.spinner`, `.skeleton`, `.brand` | |
 | Tablas | `.table-primary`, `.table-muted`, `.table-id`, `.table-actions`, `.col-actions` | Estilo base en el preset |
@@ -69,3 +69,7 @@ Contraste AA en texto y estados (el ámbar usa el tinte 800); foco visible en to
 ## Modo oscuro
 
 `providePrimeNG` ya declara `darkModeSelector: '.app-dark'`. Como los tokens `--eq-*` derivan de `--p-surface-*` y `--p-primary-*`, solo hace falta definir `colorScheme.dark` en el preset para activarlo.
+
+## Validación de formularios
+
+Las reglas de cédula/RUC (con dígito verificador), celular, nombres y correos viven en un solo lugar: `src/app/shared/validators/form-validators.ts` (`Validadores`, `mensajeError`). Los formularios las reutilizan y muestran el error con `<app-field-error>`.

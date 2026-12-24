@@ -4,243 +4,298 @@
     subtitle="Complete los datos del firmante, adjunte los PDF y cree la solicitud en tres pasos."
   />
 
-  @if (creada(); as sol) {
-    <section class="card card--pad" role="status">
-      <div class="empty-state empty-state--success">
-        <span class="empty-state__icon" aria-hidden="true"><i class="pi pi-check"></i></span>
-        <h2 class="empty-state__title">Solicitud creada correctamente</h2>
-        <p class="empty-state__text">
-          El firmante ya puede firmar con el siguiente enlace. Compártalo o firme usted ahora mismo.
-        </p>
-      </div>
+  <!-- Indicador de progreso: los pasos ya recorridos son botones para volver atrás. -->
+  <ol class="stepper" aria-label="Progreso de la solicitud">
+    @for (p of pasos; track p.n) {
+      <li
+        class="stepper__item"
+        [class.stepper__item--current]="p.n === paso()"
+        [class.stepper__item--done]="p.n < paso()"
+      >
+        <button
+          type="button"
+          class="stepper__button"
+          [disabled]="p.n >= paso()"
+          [attr.aria-current]="p.n === paso() ? 'step' : null"
+          [attr.aria-label]="p.n < paso() ? 'Volver al paso ' + p.n + ': ' + p.titulo : null"
+          (click)="irAPaso(p.n)"
+        >
+          <span class="stepper__num" aria-hidden="true">
+            @if (p.n < paso()) {
+              <i class="pi pi-check"></i>
+              {{ p.n }}
+            }
+          </span>
+          <span class="stepper__label">{{ p.titulo }}</span>
+        </button>
+      </li>
+    }
+  </ol>
 
-      <dl class="panel detail-list">
-        <div>
-          <dt>ID de la solicitud</dt>
-          <dd class="mono">{{ sol.id }}</dd>
-        </div>
-        <div>
-          <dt>Enlace de firma</dt>
-          <dd class="mono break-all">{{ enlace(sol) }}</dd>
-        </div>
-      </dl>
-
-      <div class="actions actions--center actions--divided">
-        <p-button label="Firmar ahora" icon="pi pi-pencil" (onClick)="firmar(sol)" />
-        <p-button
-          label="Copiar enlace"
-          icon="pi pi-copy"
-          severity="secondary"
-          [outlined]="true"
-          (onClick)="copiar(sol)"
-        />
-        <p-button
-          label="Crear otra solicitud"
-          icon="pi pi-plus"
-          severity="secondary"
-          [text]="true"
-          (onClick)="reiniciar()"
-        />
-      </div>
-    </section>
-  } @else {
-    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate class="stack">
+  <form [formGroup]="form" (ngSubmit)="accionPrincipal()" novalidate class="stack">
+    @switch (paso()) {
       <!-- Paso 1 -->
-      <section class="card card--pad" aria-labelledby="paso1">
-        <h2 class="step-title" id="paso1"><span class="step-title__num">1</span> ¿Quién firma?</h2>
-        <div class="form-grid form-grid--2">
-          <div class="field field--full">
-            <label for="entidad">Entidad <span class="field__req">*</span></label>
-            <p-select
-              inputId="entidad"
-              [options]="entidades()"
-              optionLabel="label"
-              optionValue="value"
-              placeholder="Seleccione una entidad"
-              formControlName="entidadId"
-              [filter]="true"
-              filterMatchMode="contains"
-              filterPlaceholder="Buscar entidad"
-              appendTo="body"
-            />
-            @if (invalido('entidadId')) {
-              <app-field-error>Seleccione una entidad.</app-field-error>
-            }
-          </div>
+      @case (1) {
+        <section class="card card--pad" aria-labelledby="paso1">
+          <h2 class="step-title" id="paso1" tabindex="-1">
+            <span class="step-title__num">1</span> ¿Quién firma?
+          </h2>
+          <div class="form-grid form-grid--2">
+            <div class="field field--full">
+              <label for="entidad">Entidad <span class="field__req">*</span></label>
+              <p-select
+                inputId="entidad"
+                [options]="entidades()"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Seleccione una entidad"
+                formControlName="entidadId"
+                [filter]="true"
+                filterMatchMode="contains"
+                filterPlaceholder="Buscar entidad"
+                appendTo="body"
+              />
+              @if (error('entidadId'); as mensaje) {
+                <app-field-error>{{ mensaje }}</app-field-error>
+              }
+            </div>
 
-          <div class="field">
-            <label for="identificacion"
-              >Identificación del firmante <span class="field__req">*</span></label
-            >
-            <input
-              pInputText
-              id="identificacion"
-              formControlName="identificacion"
-              maxlength="20"
-              autocomplete="off"
-              placeholder="Cédula o RUC"
-            />
-            @if (invalido('identificacion')) {
-              <app-field-error>La identificación es obligatoria (máx. 20).</app-field-error>
-            }
-          </div>
+            <div class="field">
+              <label for="identificacion"
+                >Cédula o RUC del firmante <span class="field__req">*</span></label
+              >
+              <input
+                pInputText
+                id="identificacion"
+                formControlName="identificacion"
+                inputmode="numeric"
+                maxlength="13"
+                autocomplete="off"
+                placeholder="10 dígitos (cédula) o 13 (RUC)"
+              />
+              @if (error('identificacion'); as mensaje) {
+                <app-field-error>{{ mensaje }}</app-field-error>
+              }
+            </div>
 
-          <div class="field">
-            <label for="celular">Celular del firmante <span class="field__req">*</span></label>
-            <input
-              pInputText
-              id="celular"
-              type="tel"
-              formControlName="celular"
-              maxlength="20"
-              autocomplete="off"
-              placeholder="0999999999"
-            />
-            @if (invalido('celular')) {
-              <app-field-error>El celular es obligatorio (máx. 20).</app-field-error>
-            }
-          </div>
+            <div class="field">
+              <label for="celular">Celular del firmante <span class="field__req">*</span></label>
+              <input
+                pInputText
+                id="celular"
+                type="tel"
+                inputmode="tel"
+                formControlName="celular"
+                maxlength="20"
+                autocomplete="off"
+                placeholder="0991234567"
+              />
+              @if (error('celular'); as mensaje) {
+                <app-field-error>{{ mensaje }}</app-field-error>
+              } @else {
+                <small class="field__hint">Con 09 al inicio, o con código de país (+593…).</small>
+              }
+            </div>
 
-          <div class="field field--full">
-            <label for="email">Correo del firmante <span class="field__req">*</span></label>
-            <input
-              pInputText
-              id="email"
-              type="email"
-              formControlName="email"
-              maxlength="200"
-              autocomplete="off"
-              placeholder="firmante@correo.com"
-            />
-            @if (invalido('email')) {
-              <app-field-error>Ingrese un correo válido.</app-field-error>
-            }
+            <div class="field field--full">
+              <label for="email">Correo del firmante <span class="field__req">*</span></label>
+              <input
+                pInputText
+                id="email"
+                type="email"
+                formControlName="email"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="firmante@correo.com"
+              />
+              @if (error('email'); as mensaje) {
+                <app-field-error>{{ mensaje }}</app-field-error>
+              }
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      }
 
       <!-- Paso 2 -->
-      <section class="card card--pad" aria-labelledby="paso2">
-        <h2 class="step-title" id="paso2">
-          <span class="step-title__num">2</span> Documentos a firmar
-        </h2>
+      @case (2) {
+        <section class="card card--pad" aria-labelledby="paso2">
+          <h2 class="step-title" id="paso2" tabindex="-1">
+            <span class="step-title__num">2</span> Documentos a firmar
+          </h2>
 
-        <div class="stack">
-          <label
-            class="dropzone"
-            [class.dropzone--active]="arrastrando()"
-            [class.dropzone--error]="errorArchivos() && !archivos().length"
-            (dragover)="arrastrarSobre($event)"
-            (dragleave)="arrastrando.set(false)"
-            (drop)="soltar($event)"
-          >
-            <input
-              id="archivos"
-              class="dropzone__input"
-              type="file"
-              accept="application/pdf,.pdf"
-              multiple
-              (change)="seleccionar($event)"
-            />
-            <span class="dropzone__icon" aria-hidden="true"
-              ><i class="pi pi-cloud-upload"></i
-            ></span>
-            <span class="dropzone__title"
-              >Arrastre sus PDF aquí o <u>búsquelos en su equipo</u></span
+          <div class="stack">
+            <label
+              class="dropzone"
+              [class.dropzone--active]="arrastrando()"
+              [class.dropzone--error]="errorArchivos() && !archivos().length"
+              (dragover)="arrastrarSobre($event)"
+              (dragleave)="arrastrando.set(false)"
+              (drop)="soltar($event)"
             >
-            <span class="dropzone__hint"
-              >Hasta {{ maxArchivos }} archivos PDF, 20 MB cada uno.</span
-            >
-          </label>
+              <input
+                id="archivos"
+                class="dropzone__input"
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                (change)="seleccionar($event)"
+              />
+              <span class="dropzone__icon" aria-hidden="true"
+                ><i class="pi pi-cloud-upload"></i
+              ></span>
+              <span class="dropzone__title"
+                >Arrastre sus PDF aquí o <u>búsquelos en su equipo</u></span
+              >
+              <span class="dropzone__hint"
+                >Hasta {{ maxArchivos }} archivos PDF, 20 MB cada uno.</span
+              >
+            </label>
 
-          @if (archivos().length) {
-            <ul class="file-list">
-              @for (a of archivos(); track $index) {
-                <li class="file-item">
-                  <i class="pi pi-file-pdf file-item__icon" aria-hidden="true"></i>
-                  <span class="file-item__name">{{ a.name }}</span>
-                  <span class="file-item__size">{{ tamano(a.size) }}</span>
-                  <p-button
-                    icon="pi pi-times"
-                    severity="secondary"
-                    [text]="true"
-                    [rounded]="true"
-                    size="small"
-                    [ariaLabel]="'Quitar ' + a.name"
-                    (onClick)="quitar($index)"
-                  />
-                </li>
-              }
-            </ul>
-          }
-          @if (errorArchivos(); as msg) {
-            <app-field-error role="alert">{{ msg }}</app-field-error>
-          }
-        </div>
-      </section>
+            @if (archivos().length) {
+              <ul class="file-list">
+                @for (a of archivos(); track $index) {
+                  <li class="file-item">
+                    <i class="pi pi-file-pdf file-item__icon" aria-hidden="true"></i>
+                    <span class="file-item__name">{{ a.name }}</span>
+                    <span class="file-item__size">{{ tamano(a.size) }}</span>
+                    <p-button
+                      icon="pi pi-times"
+                      severity="secondary"
+                      [text]="true"
+                      [rounded]="true"
+                      size="small"
+                      [ariaLabel]="'Quitar ' + a.name"
+                      (onClick)="quitar($index)"
+                    />
+                  </li>
+                }
+              </ul>
+            }
+            @if (errorArchivos(); as msg) {
+              <app-field-error role="alert">{{ msg }}</app-field-error>
+            }
+          </div>
+        </section>
+      }
 
       <!-- Paso 3 -->
-      <section class="card card--pad" aria-labelledby="paso3">
-        <h2 class="step-title" id="paso3">
-          <span class="step-title__num">3</span> Opciones de envío
-          <span class="badge badge--neutral">opcional</span>
-        </h2>
-        <div class="stack">
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label for="codigo">Código / referencia</label>
-              <input
-                pInputText
-                id="codigo"
-                formControlName="codigo"
-                maxlength="100"
-                autocomplete="off"
-              />
-              <small class="field__hint"
-                >Un identificador propio para reconocer la solicitud.</small
-              >
+      @case (3) {
+        <section class="card card--pad" aria-labelledby="paso3">
+          <h2 class="step-title" id="paso3" tabindex="-1">
+            <span class="step-title__num">3</span> Opciones de envío
+            <span class="badge badge--neutral">opcional</span>
+          </h2>
+
+          <div class="stack">
+            <div class="panel">
+              <h3 class="panel__title">
+                <i class="pi pi-list-check" aria-hidden="true"></i> Resumen
+              </h3>
+              <dl class="detail-list">
+                <div>
+                  <dt>Entidad</dt>
+                  <dd>{{ entidadElegida() }}</dd>
+                </div>
+                <div>
+                  <dt>Cédula o RUC</dt>
+                  <dd>{{ form.controls.identificacion.value.trim() }}</dd>
+                </div>
+                <div>
+                  <dt>Celular</dt>
+                  <dd>{{ form.controls.celular.value.trim() }}</dd>
+                </div>
+                <div>
+                  <dt>Correo</dt>
+                  <dd>{{ form.controls.email.value.trim() }}</dd>
+                </div>
+                <div>
+                  <dt>Documentos</dt>
+                  <dd>{{ archivos().length }} PDF</dd>
+                </div>
+              </dl>
             </div>
 
-            <div class="field">
-              <label for="notificantes">Correos a notificar</label>
-              <input
-                pInputText
-                id="notificantes"
-                formControlName="emailNotificantes"
-                autocomplete="off"
-              />
-              <small class="field__hint">Reciben aviso cuando el documento se firme.</small>
-            </div>
-          </div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="codigo">Código / referencia</label>
+                <input
+                  pInputText
+                  id="codigo"
+                  formControlName="codigo"
+                  maxlength="100"
+                  autocomplete="off"
+                />
+                @if (error('codigo'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                } @else {
+                  <small class="field__hint"
+                    >Un identificador propio para reconocer la solicitud.</small
+                  >
+                }
+              </div>
 
-          <div class="panel switch-row">
-            <span class="switch-row__text">
-              <label class="switch-row__title" for="envioLink"
-                >Enviar el enlace de firma por correo</label
-              >
-              <span class="switch-row__hint">
-                {{
-                  form.controls.envioLink.value
-                    ? 'El firmante recibirá el enlace en su correo.'
-                    : 'No se enviará correo: usted podrá copiar el enlace o firmar ahora.'
-                }}
+              <div class="field">
+                <label for="notificantes">Correos a notificar</label>
+                <input
+                  pInputText
+                  id="notificantes"
+                  formControlName="emailNotificantes"
+                  autocomplete="off"
+                  placeholder="uno@correo.com, otro@correo.com"
+                />
+                @if (error('emailNotificantes'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                } @else {
+                  <small class="field__hint"
+                    >Reciben aviso cuando se firme. Sepárelos con comas.</small
+                  >
+                }
+              </div>
+            </div>
+
+            <div class="panel switch-row">
+              <span class="switch-row__text">
+                <label class="switch-row__title" for="envioLink"
+                  >Enviar el enlace de firma por correo</label
+                >
+                <span class="switch-row__hint">
+                  {{
+                    form.controls.envioLink.value
+                      ? 'El firmante recibirá el enlace en su correo.'
+                      : 'No se enviará correo: usted podrá copiar el enlace o firmar ahora.'
+                  }}
+                </span>
               </span>
-            </span>
-            <p-toggleswitch inputId="envioLink" formControlName="envioLink" />
+              <p-toggleswitch inputId="envioLink" formControlName="envioLink" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      }
+    }
 
-      <div class="actions actions--end actions--sticky">
+    <div class="actions actions--end actions--sticky">
+      @if (paso() > 1) {
+        <p-button
+          type="button"
+          label="Anterior"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          [outlined]="true"
+          [disabled]="enviando()"
+          (onClick)="anterior()"
+        />
+      }
+      @if (paso() < 3) {
+        <p-button type="submit" label="Siguiente" icon="pi pi-arrow-right" iconPos="right" />
+      } @else {
         <p-button
           type="submit"
           label="Crear solicitud"
           icon="pi pi-send"
-          size="large"
           [loading]="enviando()"
           [disabled]="enviando()"
         />
-      </div>
-    </form>
-  }
+      }
+    </div>
+  </form>
 </div>

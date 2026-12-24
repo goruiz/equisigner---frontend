@@ -1,17 +1,29 @@
 <form class="stack" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
   <div class="field">
     <label for="usuario-nombres">Nombres <span class="field__req">*</span></label>
-    <input id="usuario-nombres" pInputText formControlName="nombres" autocomplete="off" />
-    @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
-      <app-field-error>Ingrese los nombres.</app-field-error>
+    <input
+      id="usuario-nombres"
+      pInputText
+      formControlName="nombres"
+      autocomplete="off"
+      maxlength="60"
+    />
+    @if (error('nombres'); as mensaje) {
+      <app-field-error>{{ mensaje }}</app-field-error>
     }
   </div>
 
   <div class="field">
     <label for="usuario-apellidos">Apellidos <span class="field__req">*</span></label>
-    <input id="usuario-apellidos" pInputText formControlName="apellidos" autocomplete="off" />
-    @if (form.controls.apellidos.invalid && form.controls.apellidos.touched) {
-      <app-field-error>Ingrese los apellidos.</app-field-error>
+    <input
+      id="usuario-apellidos"
+      pInputText
+      formControlName="apellidos"
+      autocomplete="off"
+      maxlength="60"
+    />
+    @if (error('apellidos'); as mensaje) {
+      <app-field-error>{{ mensaje }}</app-field-error>
     }
   </div>
 
@@ -22,11 +34,12 @@
       pInputText
       type="email"
       formControlName="email"
+      maxlength="200"
       placeholder="nombre@empresa.com"
       autocomplete="off"
     />
-    @if (form.controls.email.invalid && form.controls.email.touched) {
-      <app-field-error>Ingrese un email válido.</app-field-error>
+    @if (error('email'); as mensaje) {
+      <app-field-error>{{ mensaje }}</app-field-error>
     }
   </div>
 
@@ -41,10 +54,8 @@
       placeholder="Seleccione permiso"
       appendTo="body"
     />
-    @if (
-      form.controls.permisoVisualizacionId.invalid && form.controls.permisoVisualizacionId.touched
-    ) {
-      <app-field-error>Seleccione un permiso.</app-field-error>
+    @if (error('permiso'); as mensaje) {
+      <app-field-error>{{ mensaje }}</app-field-error>
     }
   </div>
 
