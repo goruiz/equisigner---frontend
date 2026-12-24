@@ -124,6 +124,9 @@ describe('FirmaPageComponent', () => {
     await servirPdf();
     expect(texto()).toContain('Descargar PDF');
     expect(boton('Firmar documento')).toBeUndefined();
+    const volver = fixture.nativeElement.querySelector('[data-testid="volver-inicio"]');
+    expect(volver?.getAttribute('href')).toBe('/');
+    expect(volver?.textContent).toContain('Volver al inicio');
   });
 
   describe('lista para firmar', () => {
