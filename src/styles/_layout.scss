@@ -76,10 +76,10 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: var(--eq-radius-md);
-    background: linear-gradient(135deg, var(--p-primary-400), var(--eq-brand));
+    background: var(--eq-gradient-brand);
     color: var(--eq-on-brand);
     font-size: 1.05rem;
-    box-shadow: var(--eq-shadow-sm);
+    box-shadow: var(--eq-shadow-brand);
   }
 
   &__name {

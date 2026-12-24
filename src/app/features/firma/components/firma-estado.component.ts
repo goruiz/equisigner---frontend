@@ -38,6 +38,13 @@ interface Mensaje {
         </button>
       }
       <ng-content />
+      <a
+        [class]="'btn ' + (reintentable() ? 'btn--secondary' : 'btn--primary')"
+        href="/"
+        data-testid="volver-inicio"
+      >
+        <i class="pi pi-home" aria-hidden="true"></i> Volver al inicio
+      </a>
     </section>
   `,
 })

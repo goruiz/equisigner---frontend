@@ -256,11 +256,12 @@ textarea.input {
   }
 
   &--primary {
-    background: var(--eq-brand);
+    background: var(--eq-gradient-brand);
     color: var(--eq-on-brand);
+    box-shadow: var(--eq-shadow-brand);
 
     &:hover:not(:disabled) {
-      background: var(--eq-brand-hover);
+      background: var(--eq-gradient-brand-hover);
     }
   }
 

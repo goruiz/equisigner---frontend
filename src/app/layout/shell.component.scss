@@ -195,7 +195,7 @@
       calc(var(--eq-space-2) + env(safe-area-inset-bottom));
     background: var(--eq-surface);
     border-top: 1px solid var(--eq-border);
-    box-shadow: 0 -4px 16px rgb(16 24 22 / 6%);
+    box-shadow: 0 -4px 16px rgb(15 23 42 / 6%);
 
     &__group {
       display: contents;

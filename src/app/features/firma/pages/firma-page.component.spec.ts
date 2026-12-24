@@ -109,11 +109,12 @@ describe('FirmaPageComponent', () => {
     expect(texto()).toContain('No estoy de acuerdo');
   });
 
-  it('anulada', async () => {
+  it('anulada: ofrece volver al inicio', async () => {
     await abrir();
     http.expectOne(BASE).flush(solicitudDePrueba({ estado: 'Anulada', puedeFirmar: false, documentos: [] }));
     await settle();
     expect(texto()).toContain('Solicitud anulada');
+    expect(el().querySelector('[data-testid="volver-inicio"]')?.getAttribute('href')).toBe('/');
   });
 
   it('ya firmada: confirmación y documento firmado para ver/descargar', async () => {
@@ -137,6 +138,11 @@ describe('FirmaPageComponent', () => {
       expect(texto()).toContain('a***@ejemplo.test');
       expect(el().querySelector('object')).not.toBeNull();
       expect(texto()).toContain('Abrir documento');
+    });
+
+    it('permite volver al inicio sin firmar', async () => {
+      await abrirPendiente();
+      expect(el().querySelector('[data-testid="volver-inicio"]')?.getAttribute('href')).toBe('/');
     });
 
     it('el botón Firmar permanece deshabilitado hasta confirmar la revisión', async () => {

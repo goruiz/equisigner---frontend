@@ -96,8 +96,24 @@ $tones: (
   }
 
   // ───── Elevación ─────
-  --eq-shadow-xs: 0 1px 2px rgb(16 24 22 / 5%);
-  --eq-shadow-sm: 0 1px 2px rgb(16 24 22 / 6%), 0 2px 8px rgb(16 24 22 / 5%);
+  // Marca «sombreada»: degradado de claro a oscuro y sombra teñida de azul (logo, botones primarios).
+  --eq-gradient-brand: linear-gradient(
+    180deg,
+    var(--p-primary-400) 0%,
+    var(--eq-brand) 55%,
+    var(--p-primary-700) 100%
+  );
+  --eq-gradient-brand-hover: linear-gradient(
+    180deg,
+    var(--eq-brand) 0%,
+    var(--eq-brand-hover) 55%,
+    var(--p-primary-800) 100%
+  );
+  --eq-shadow-brand:
+    0 1px 2px rgb(10 26 69 / 30%), 0 4px 10px rgb(18 42 112 / 25%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
+  --eq-shadow-xs: 0 1px 2px rgb(15 23 42 / 5%);
+  --eq-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%), 0 2px 8px rgb(15 23 42 / 5%);
 
   // ───── Movimiento ─────
   --eq-ease: cubic-bezier(0.2, 0.7, 0.2, 1);

@@ -29,6 +29,11 @@
               la envió.
             </p>
           </div>
+          <div class="actions actions--center">
+            <a class="btn btn--secondary" href="/" data-testid="volver-inicio">
+              <i class="pi pi-home" aria-hidden="true"></i> Volver al inicio
+            </a>
+          </div>
         } @else {
           <section class="card card--pad" aria-labelledby="paso-revisar">
             <h2 class="step-title" id="paso-revisar">
@@ -100,6 +105,9 @@
             >
               {{ store.enviando() === 'firmar' ? 'Firmando…' : 'Firmar documento' }}
             </button>
+            <a class="btn btn--secondary" href="/" data-testid="volver-inicio">
+              <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver al inicio
+            </a>
             @if (!rechazando()) {
               <button
                 type="button"
@@ -139,11 +147,6 @@
                 />
               </div>
             }
-            <div class="actions actions--center">
-              <a class="btn btn--primary" href="/" data-testid="volver-inicio">
-                <i class="pi pi-home" aria-hidden="true"></i> Volver al inicio
-              </a>
-            </div>
           }
         </app-firma-estado>
       }

@@ -41,6 +41,27 @@
   font-size: var(--eq-text-md);
 }
 
+// Botón primario (sin severidad, ni texto/contorno/enlace): mismo degradado y sombra que `.btn--primary`.
+.p-button:not(
+  .p-button-secondary,
+  .p-button-danger,
+  .p-button-success,
+  .p-button-warn,
+  .p-button-info,
+  .p-button-help,
+  .p-button-contrast,
+  .p-button-text,
+  .p-button-outlined,
+  .p-button-link
+) {
+  background: var(--eq-gradient-brand);
+  box-shadow: var(--eq-shadow-brand);
+
+  &:not(:disabled):hover {
+    background: var(--eq-gradient-brand-hover);
+  }
+}
+
 // ───── Campos inválidos ─────
 // PrimeNG solo marca el error con `[invalid]`; con formularios reactivos basta el estado del control.
 :is(.p-inputtext, .p-select).ng-invalid.ng-touched {

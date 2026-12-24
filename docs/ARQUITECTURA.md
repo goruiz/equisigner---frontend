@@ -3,7 +3,7 @@
 ## Visión general
 
 SPA Angular 21 sin zone.js (change detection por signals/eventos), con componentes standalone y rutas
-con carga diferida. UI con PrimeNG 21 y tema Aura (`@primeuix/themes`) con la paleta verde corporativa del portal
+con carga diferida. UI con PrimeNG 21 y tema Aura (`@primeuix/themes`) con la paleta azul corporativa del portal
 de origen. Los estilos están centralizados en un sistema de diseño (tokens + clases reutilizables, ver
 [`SISTEMA_DE_DISENO.md`](SISTEMA_DE_DISENO.md)); no hay librería de utilidades CSS.
 
